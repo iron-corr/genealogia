@@ -483,6 +483,7 @@ def render_clean_graph_html(payload: dict) -> str:
           <button data-view="heraldry" class="ctrl">Heráldica &amp; Mitos</button>
         </div>
         <span id="counterPill" class="xs mono muted"></span>
+        <span class="xs muted" style="margin-left:auto;">Feito por <strong>Luca Bustamante Corradi</strong></span>
       </div>
       <div class="row" id="graphControls">
         <select id="depthSelect" class="inp">

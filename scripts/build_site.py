@@ -403,6 +403,7 @@ def build_index_html(db: dict) -> str:
         <em>XIII Comuni Cimbri</em> sob o Império Austríaco (Verona), às Astúrias medievais (1364),
         à Antuérpia flamenga (1643) e aos solares portugueses do Minho, Porto e Ilha da Madeira.
       </p>
+      <p style="margin:4px 0 10px;font-size:14px;color:var(--muted);">Pesquisa e site feitos por <strong style="color:var(--fg);">Luca Bustamante Corradi</strong></p>
       <div class="flag-bar">{all_flags}</div>
       <div class="nav-links">
         <a href="grafo_genealogico.html" class="btn primary">Explorar o Grafo &amp; Heráldica →</a>
@@ -509,6 +510,7 @@ def build_index_html(db: dict) -> str:
       <div>
         <strong>Arquivo Genealógico Corradi &amp; Bustamante</strong> · Metodologia <em>Genealogical Proof Standard (GPS)</em>:
         distinção rigorosa entre fatos confirmados, evidências prováveis e mitos/hipóteses.
+        <div style="margin-top:6px;font-size:13.5px;color:var(--fg);">Feito por <strong>Luca Bustamante Corradi</strong> ❤️</div>
       </div>
       <div class="nav-links">
         <a href="00_master/arvore_mestra.ged" download class="btn">GEDCOM 5.5.1 (.ged)</a>
@@ -615,7 +617,12 @@ def build_relatorio_html(md_text: str) -> str:
       <h4>Sumário</h4>
       {toc_links}
     </aside>
-    <article>{body_html}</article>
+    <article>{body_html}
+      <hr />
+      <p style="text-align:center;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-size:13.5px;color:var(--muted);">
+        Feito por <strong style="color:var(--fg);">Luca Bustamante Corradi</strong> ❤️ · Arquivo Genealógico Corradi &amp; Bustamante
+      </p>
+    </article>
   </div>
 
   <script>
