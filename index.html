@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Famílias Corradi &amp; Bustamante — Arquivo Histórico e Genealógico (1364–2026)</title>
+  <meta name="description" content="Árvore genealógica, atlas heráldico, linha do tempo migratória e arquivo histórico das famílias Corradi, Bustamante, Faria Sodré, Cabral, Oliveira Vilela e Caldeira Brant (1364–2026)." />
+  <style>
+    :root {
+      --bg: #f6f4ee;
+      --card: #ffffff;
+      --border: #ddd8cc;
+      --fg: #181c20;
+      --muted: #58626e;
+      --primary: #1f5c87;
+      --primary-fg: #ffffff;
+      --secondary: #ece8de;
+      --accent: #b45309;
+      --success: #1a7f37;
+    }
+    html.dark {
+      --bg: #0d1218;
+      --card: #141c24;
+      --border: #263342;
+      --fg: #e6edf3;
+      --muted: #8b98a6;
+      --primary: #58a6ff;
+      --primary-fg: #091017;
+      --secondary: #1e2834;
+      --accent: #fbbf24;
+      --success: #3fb950;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg); color: var(--fg); line-height: 1.55;
+    }
+    a { color: inherit; text-decoration: none; }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 0 18px; }
+    header.nav {
+      position: sticky; top: 0; z-index: 20;
+      background: color-mix(in srgb, var(--card) 92%, transparent);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 0; }
+    .brand { font-weight: 800; font-size: 15px; letter-spacing: -0.01em; }
+    .nav-links { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 6px; padding: 7px 13px; border-radius: 9px;
+      border: 1px solid var(--border); background: var(--secondary); color: var(--fg);
+      font-size: 13px; font-weight: 600; cursor: pointer; transition: border-color 140ms, transform 140ms;
+    }
+    .btn:hover { border-color: var(--primary); transform: translateY(-1px); }
+    .btn.primary { background: var(--primary); color: var(--primary-fg); border-color: var(--primary); }
+    .hero {
+      padding: 42px 0 28px;
+      background: radial-gradient(circle at 18% 10%, color-mix(in srgb, var(--primary) 11%, transparent), transparent 55%),
+                  radial-gradient(circle at 86% 20%, color-mix(in srgb, var(--accent) 10%, transparent), transparent 50%);
+      border-bottom: 1px solid var(--border);
+    }
+    .eyebrow { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--primary); }
+    h1 { font-size: clamp(26px, 4vw, 40px); line-height: 1.15; margin: 8px 0 12px; letter-spacing: -0.02em; }
+    .lead { font-size: 16px; color: var(--muted); max-width: 780px; margin: 0 0 18px; }
+    .flag-bar { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 22px; }
+    .flag-svg { display: inline-block; vertical-align: -2px; border-radius: 2px; box-shadow: 0 0 0 1px rgba(0,0,0,0.16); }
+    .flag-pill {
+      display: inline-flex; align-items: center; gap: 6px; background: var(--card); border: 1px solid var(--border);
+      border-radius: 999px; padding: 4px 10px; font-size: 12px; font-weight: 600;
+    }
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 10px; margin-top: 22px; }
+    .stat { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; }
+    .stat-v { font-size: 24px; font-weight: 800; color: var(--primary); line-height: 1.1; }
+    .stat-l { font-size: 12px; color: var(--muted); margin-top: 3px; }
+    section.block { padding: 34px 0; }
+    h2 { font-size: 22px; margin: 0 0 6px; letter-spacing: -0.01em; }
+    .sub { color: var(--muted); font-size: 14px; margin: 0 0 18px; }
+    .cta-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; }
+    .cta-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 20px;
+      display: flex; flex-direction: column; gap: 10px; transition: border-color 150ms, transform 150ms, box-shadow 150ms;
+    }
+    .cta-card:hover { border-color: var(--primary); transform: translateY(-2px); box-shadow: 0 10px 26px rgba(0,0,0,0.08); }
+    .tag { display: inline-block; align-self: flex-start; font-size: 11px; font-weight: 700; padding: 2px 9px; border-radius: 999px; background: var(--secondary); color: var(--primary); }
+    .cta-card h3 { margin: 0; font-size: 18px; }
+    .cta-card p { margin: 0; font-size: 13.5px; color: var(--muted); flex: 1; }
+    .houses-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 14px; }
+    .house-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px;
+      display: flex; flex-direction: column; gap: 9px; transition: transform 140ms, border-color 140ms;
+    }
+    .house-card:hover { transform: translateY(-2px); border-color: var(--primary); }
+    .house-top { display: flex; gap: 12px; align-items: flex-start; }
+    .house-top h3 { margin: 0; font-size: 15px; }
+    .house-top p { margin: 2px 0 6px; }
+    .flag-row { display: flex; gap: 5px; align-items: center; }
+    .house-route { margin: 0; border-top: 1px solid var(--border); padding-top: 8px; }
+    .muted { color: var(--muted); }
+    .xs { font-size: 12px; }
+    .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; }
+    .photo-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; }
+    .photo-card img { width: 100%; height: 220px; object-fit: cover; object-position: center top; background: var(--secondary); display: block; }
+    .photo-cap { padding: 11px 13px; }
+    .photo-cap strong { display: block; font-size: 14px; }
+    .photo-cap span { font-size: 12px; color: var(--muted); }
+    .highlight-box {
+      background: var(--card); border: 1px solid var(--border); border-left: 4px solid #dc2626;
+      border-radius: 12px; padding: 16px 18px; margin-top: 16px; font-size: 13.5px;
+    }
+    footer {
+      border-top: 1px solid var(--border); padding: 26px 0 38px; color: var(--muted); font-size: 12.5px;
+      background: var(--card);
+    }
+    .foot-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a href="index.html" class="brand">Corradi &amp; Bustamante · 1364–2026</a>
+      <nav class="nav-links">
+        <a href="grafo_genealogico.html" class="btn primary">Atlas &amp; Grafo Interativo</a>
+        <a href="visualizacao_arvore.html" class="btn">Árvore &amp; Fichas GPS</a>
+        <a href="relatorio.html" class="btn">Relatório Histórico</a>
+        <a href="00_master/arvore_mestra.ged" download class="btn">Baixar GEDCOM</a>
+        <button id="themeBtn" class="btn" type="button">Tema</button>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="wrap">
+      <div class="eyebrow">Arquivo Histórico &amp; Genealogia Documental (Padrão GPS)</div>
+      <h1>História e Raízes das Famílias Corradi &amp; Bustamante</h1>
+      <p class="lead">
+        Uma jornada documentada de <strong>662 anos</strong> conectando Itaúna (MG) às montanhas dos
+        <em>XIII Comuni Cimbri</em> sob o Império Austríaco (Verona), às Astúrias medievais (1364),
+        à Antuérpia flamenga (1643) e aos solares portugueses do Minho, Porto e Ilha da Madeira.
+      </p>
+      <div class="flag-bar"><span class="flag-pill"><svg class="flag-svg" width="18" height="12" viewBox="0 0 24 16" role="img" aria-label="Espanha (Astúrias/Cantábria)"><title>Espanha (Astúrias/Cantábria)</title><rect width="24" height="4" y="0" fill="#aa151b"/><rect width="24" height="8" y="4" fill="#f1bf00"/><rect width="24" height="4" y="12" fill="#aa151b"/><rect x="5" y="6" width="3.2" height="4" rx="0.6" fill="#aa151b"/></svg> Espanha</span><span class="flag-pill"><svg class="flag-svg" width="18" height="12" viewBox="0 0 24 16" role="img" aria-label="Portugal (Minho/Porto/Lisboa/Madeira)"><title>Portugal (Minho/Porto/Lisboa/Madeira)</title><rect width="9.6" height="16" x="0" fill="#006600"/><rect width="14.4" height="16" x="9.6" fill="#ff0000"/><circle cx="9.6" cy="8" r="3.2" fill="#ffff00" stroke="#b45309" stroke-width="0.6"/><rect x="8.3" y="6.6" width="2.6" height="2.8" rx="0.5" fill="#fff" stroke="#cc0000" stroke-width="0.6"/></svg> Portugal</span><span class="flag-pill"><svg class="flag-svg" width="18" height="12" viewBox="0 0 24 16" role="img" aria-label="Flandres / Bélgica (Antuérpia)"><title>Flandres / Bélgica (Antuérpia)</title><rect width="8" height="16" x="0" fill="#111111"/><rect width="8" height="16" x="8" fill="#fae042"/><rect width="8" height="16" x="16" fill="#ed2939"/></svg> Bélgica</span><span class="flag-pill"><svg class="flag-svg" width="18" height="12" viewBox="0 0 24 16" role="img" aria-label="Império Austríaco (Lombardo-Vêneto / Tirol)"><title>Império Austríaco (Lombardo-Vêneto / Tirol)</title><rect width="24" height="5.33" y="0" fill="#ed2939"/><rect width="24" height="5.34" y="5.33" fill="#ffffff"/><rect width="24" height="5.33" y="10.67" fill="#ed2939"/></svg> Áustria (Imp.)</span><span class="flag-pill"><svg class="flag-svg" width="18" height="12" viewBox="0 0 24 16" role="img" aria-label="Itália (Vêneto / Gênova pós-1866)"><title>Itália (Vêneto / Gênova pós-1866)</title><rect width="8" height="16" x="0" fill="#009246"/><rect width="8" height="16" x="8" fill="#ffffff"/><rect width="8" height="16" x="16" fill="#ce2b37"/></svg> Itália</span><span class="flag-pill"><svg class="flag-svg" width="18" height="12" viewBox="0 0 24 16" role="img" aria-label="Brasil (SP / RJ / Minas Gerais)"><title>Brasil (SP / RJ / Minas Gerais)</title><rect width="24" height="16" fill="#009c3b"/><polygon points="12,2 22,8 12,14 2,8" fill="#ffdf00"/><circle cx="12" cy="8" r="3.4" fill="#002776"/><path d="M8.8,7.4 Q12,6.4 15.2,8.4" stroke="#fff" stroke-width="0.9" fill="none"/></svg> Brasil</span></div>
+      <div class="nav-links">
+        <a href="grafo_genealogico.html" class="btn primary">Explorar o Grafo &amp; Heráldica →</a>
+        <a href="visualizacao_arvore.html" class="btn">Abrir Navegador de Dossiês</a>
+        <a href="relatorio.html" class="btn">Ler Relatório Executivo</a>
+      </div>
+
+      <div class="stats">
+        <div class="stat"><div class="stat-v">249</div><div class="stat-l">Ancestrais mapeados (78 confirmados)</div></div>
+        <div class="stat"><div class="stat-v">22</div><div class="stat-l">Gerações documentadas (1364–2026)</div></div>
+        <div class="stat"><div class="stat-v">127</div><div class="stat-l">Núcleos familiares estruturados</div></div>
+        <div class="stat"><div class="stat-v">7</div><div class="stat-l">Grandes Casas ascendentes</div></div>
+        <div class="stat"><div class="stat-v">36</div><div class="stat-l">Fontes primárias e arquivísticas</div></div>
+        <div class="stat"><div class="stat-v">6</div><div class="stat-l">Países &amp; soberanias históricas</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <h2>Explore o Acervo Familiar</h2>
+      <p class="sub">Escolha a melhor forma de navegar pela árvore no computador ou celular.</p>
+      <div class="cta-grid">
+        <a href="grafo_genealogico.html" class="cta-card">
+          <span class="tag">Visualização Principal</span>
+          <h3>Atlas &amp; Grafo Interativo por Casas</h3>
+          <p>Nós flutuantes divididos em 7 faixas ascendentes limpas, escudos heráldicos clicáveis, bandeirinhas por geração, mapa Europa ↔ Brasil (1364–2026) e mitos fundacionais.</p>
+          <span class="btn primary" style="align-self:flex-start;">Abrir Grafo Interativo →</span>
+        </a>
+        <a href="visualizacao_arvore.html" class="cta-card">
+          <span class="tag">Pesquisa &amp; Provas GPS</span>
+          <h3>Árvore Completa &amp; Dossiês</h3>
+          <p>Busque qualquer um dos 249 indivíduos por nome, geração, ramo ou cidade; consulte eventos, notas críticas, conflitos resolvidos e citações exatas de fontes.</p>
+          <span class="btn" style="align-self:flex-start;">Abrir Navegador de Fichas →</span>
+        </a>
+        <a href="relatorio.html" class="cta-card">
+          <span class="tag">Leitura &amp; Impressão PDF</span>
+          <h3>Relatório Histórico Narrativo</h3>
+          <p>A narrativa completa por ramo familiar: a chegada no Vapor <em>Tibet</em> (02/05/1888), o legado médico do Dr. Antônio Bustamante em Itaúna, os Fortes Bustamante (1364) e os Caldeira Brant.</p>
+          <span class="btn" style="align-self:flex-start;">Ler Relatório Completo →</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" style="padding-top:8px;">
+    <div class="wrap">
+      <h2>As 7 Casas Ascendentes &amp; Heráldica</h2>
+      <p class="sub">Clique em qualquer Casa para abrir o grafo interativo com os brasões detalhados, mitos fundacionais e avaliação crítica GPS.</p>
+      <div class="houses-grid">
+        
+          <a href="grafo_genealogico.html" class="house-card" style="border-top:4px solid #1d4ed8;">
+            <div class="house-top">
+              <svg width="52" height="58" viewBox="0 0 64 72" style="flex-shrink:0;filter:drop-shadow(0 2px 4px rgba(0,0,0,0.2));"><defs><clipPath id="idx_sh_corradi"><path d="M8,6 H56 V34 C56,50 42,60 32,66 C22,60 8,50 8,34 Z"/></clipPath></defs><g clip-path="url(#idx_sh_corradi)">
+          <rect x="6" y="4" width="52" height="64" fill="#1e3a8a"/>
+          <path d="M12,10 H52 V14 H48 V20 H44 V14 H34 V20 H30 V14 H20 V20 H16 V14 H12 Z" fill="#dc2626"/>
+          <g fill="#facc15"><circle cx="25" cy="17" r="2.2"/><path d="M25,13 L27,18 L23,18 Z"/><circle cx="39" cy="17" r="2.2"/><path d="M39,13 L41,18 L37,18 Z"/></g>
+          <line x1="8" y1="22" x2="56" y2="22" stroke="#facc15" stroke-width="1"/>
+          <path d="M22,34 C22,30 17,30 17,34 C17,38 22,41 22,42 C22,41 27,38 27,34 C27,30 22,30 22,34 Z" fill="#dc2626" stroke="#fde047" stroke-width="0.7"/>
+          <path d="M35,56 L33,47 L28,44 L29,39 L26,36 L30,34 L33,29 C35,27 40,28 40,32 C40,34 38,36 39,39 L44,44 L47,36 C49,33 52,35 50,39 L46,48 L43,56 L39,55 L40,49 L37,49 L38,56 Z" fill="#facc15" stroke="#92400e" stroke-width="0.7"/>
+        </g><path d="M8,6 H56 V34 C56,50 42,60 32,66 C22,60 8,50 8,34 Z" fill="none" stroke="#b45309" stroke-width="2.4"/></svg>
+              <div>
+                <h3>Casa Corradi &amp; Corlaiti</h3>
+                <p class="muted xs">Roverè Veronese (XIII Comuni Cimbri / Áustria → Itália → MG)</p>
+                <div class="flag-row"><svg class="flag-svg" width="16" height="11" viewBox="0 0 24 16" role="img" aria-label="Império Austríaco (Lombardo-Vêneto / Tirol)"><title>Império Austríaco (Lombardo-Vêneto / Tirol)</title><rect width="24" height="5.33" y="0" fill="#ed2939"/><rect width="24" height="5.34" y="5.33" fill="#ffffff"/><rect width="24" height="5.33" y="10.67" fill="#ed2939"/></svg><svg class="flag-svg" width="16" height="11" viewBox="0 0 24 16" role="img" aria-label="Itália (Vêneto / Gênova pós-1866)"><title>Itália (Vêneto / Gênova pós-1866)</title><rect width="8" height="16" x="0" fill="#009246"/><rect width="8" height="16" x="8" fill="#ffffff"/><rect width="8" height="16" x="16" fill="#ce2b37"/></svg><svg class="flag-svg" width="16" height="11" viewBox="0 0 24 16" role="img" aria-label="Brasil (SP / RJ / Minas Gerais)"><title>Brasil (SP / RJ / Minas Gerais)</title><rect width="24" height="16" fill="#009c3b"/><polygon points="12,2 22,8 12,14 2,8" fill="#ffdf00"/><circle cx="12" cy="8" r="3.4" fill="#002776"/><path d="M8.8,7.4 Q12,6.4 15.2,8.4" stroke="#fff" stroke-width="0.9" fill="none"/></svg></div>
+              </div>
+            </div>
+            <p class="xs muted house-route">🇦🇹 Império Austríaco (Roverè Veronese / XIII Comuni Cimbri, c.1800–1866) → 🇮🇹 Reino da Itália (Verona / Gênova, 1866–1888) → 🇧🇷 Rio de Janeiro (Vapor Tibet, 02/05/1888) → Carandaí / Itabirito → Itaúna (MG)</p>
+          </a>
+        
+          <a href="grafo_genealogico.html" class="house-card" style="border-top:4px solid #475569;">
+            <div class="house-top">
+              <svg width="52" height="58" viewBox="0 0 64 72" style="flex-shrink:0;filter:drop-shadow(0 2px 4px rgba(0,0,0,0.2));"><defs><clipPath id="idx_sh_oliveira_nog"><path d="M8,6 H56 V34 C56,50 42,60 32,66 C22,60 8,50 8,34 Z"/></clipPath></defs><g clip-path="url(#idx_sh_oliveira_nog)">
+          <rect x="6" y="4" width="52" height="64" fill="#991b1b"/>
+          <path d="M32,46 C27,48 22,52 19,56 M32,46 C32,51 32,55 32,59 M32,46 C37,48 42,52 45,56" stroke="#d97706" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+          <rect x="29.5" y="34" width="5" height="14" fill="#92400e"/>
+          <circle cx="32" cy="24" r="11" fill="#15803d" stroke="#bbf7d0" stroke-width="0.7"/>
+          <circle cx="22" cy="29" r="7.5" fill="#166534"/><circle cx="42" cy="29" r="7.5" fill="#166534"/>
+          <g fill="#facc15"><circle cx="26" cy="22" r="1.8"/><circle cx="35" cy="19" r="1.8"/><circle cx="39" cy="28" r="1.8"/><circle cx="23" cy="30" r="1.8"/><circle cx="32" cy="28" r="1.8"/></g>
+        </g><path d="M8,6 H56 V34 C56,50 42,60 32,66 C22,60 8,50 8,34 Z" fill="none" stroke="#b45309" stroke-width="2.4"/></svg>
+              <div>
+                <h3>Casa Oliveira &amp; Nogueira</h3>
+                <p class="muted xs">Raízes Luso-Mineiras em Itaúna (MG)</p>
+                <div class="flag-row"><svg class="flag-svg" width="16" height="11" viewBox="0 0 24 16" role="img" aria-label="Portugal (Minho/Porto/Lisboa/Madeira)"><title>Portugal (Minho/Porto/Lisboa/Madeira)</title><rect width="9.6" height="16" x="0" fill="#006600"/><rect width="14.4" height="16" x="9.6" fill="#ff0000"/><circle cx="9.6" cy="8" r="3.2" fill="#ffff00" stroke="#b45309" stroke-width="0.6"/><rect x="8.3" y="6.6" width="2.6" height="2.8" rx="0.5" fill="#fff" stroke="#cc0000" stroke-width="0.6"/></svg><svg class="flag-svg" width="16" height="11" viewBox="0 0 24 16" role="img" aria-label="Brasil (SP / RJ / Minas Gerais)"><title>Brasil (SP / RJ / Minas Gerais)</title><rect width="24" height="16" fill="#009c3b"/><polygon points="12,2 22,8 12,14 2,8" fill="#ffdf00"/><circle cx="12" cy="8" r="3.4" fill="#002776"/><path d="M8.8,7.4 Q12,6.4 15.2,8.4" stroke="#fff" stroke-width="0.9" fill="none"/></svg></div>
+              </div>
+            </div>
+            <p class="xs muted house-route">🇵🇹 Tradição luso-minhota → 🇧🇷 Sant&#x27;Ana de São João Acima / Itaúna (MG, séc. XIX–XXI)</p>
+          </a>
+        
+          <a href="grafo_genealogico.html" class="house-card" style="border-top:4px solid #15803d;">
+            <div class="house-top">
+              <svg width="52" height="58" viewBox="0 0 64 72" style="flex-shrink:0;filter:drop-shadow(0 2px 4px rgba(0,0,0,0.2));"><defs><clipPath id="idx_sh_faria"><path d="M8,6 H56 V34 C56,50 42,60 32,66 C22,60 8,50 8,34 Z"/></clipPath></defs><g clip-path="url(#idx_sh_faria)">
+          <rect x="6" y="4" width="52" height="64" fill="#b91c1c"/>
+          <g fill="#f8fafc" stroke="#475569" stroke-width="0.4">
+            <path d="M18,12 L20,17 L16,17 Z M15,16 H21 M18,17 L18,21"/>
+            <path d="M32,10 L34,15 L30,15 Z M29,14 H35 M32,15 L32,19"/>
+            <path d="M46,12 L48,17 L44,17 Z M43,16 H49 M46,17 L46,21"/>
+            <path d="M15,34 L17,39 L13,39 Z M12,38 H18 M15,39 L15,43"/>
+            <path d="M49,34 L51,39 L47,39 Z M46,38 H52 M49,39 L49,43"/>
+          </g>
+          <path d="M23,28 H27 V24 H30 V28 H34 V24 H37 V28 H41 V54 H23 Z" fill="#f1f5f9" stroke="#1e293b" stroke-width="1"/>
+          <path d="M29,54 V44 C29,41 35,41 35,44 V54 Z" fill="#1e293b"/>
+          <rect x="26.5" y="33" width="3" height="4.5" fill="#1e293b"/><rect x="34.5" y="33" width="3" height="4.5" fill="#1e293b"/>
+        </g><path d="M8,6 H56 V34 C56,50 42,60 32,66 C22,60 8,50 8,34 Z" fill="none" stroke="#b45309" stroke-width="2.4"/></svg>
+              <div>
+                <h3>Casa Faria Sodré &amp; Paulistas</h3>
+                <p class="muted xs">Braga &amp; Madeira (c.1470) → São Vicente → Pitangui → Itaúna</p>
+                <div class="flag-row"><svg class="flag-svg" width="16" height="11" viewBox="0 0 24 16" role="img" aria-label="Portugal (Minho/Porto/Lisboa/Madeira)"><title>Portugal (Minho/Porto/Lisboa/Madeira)</title><rect width="9.6" height="16" x="0" fill="#006600"/><rect width="14.4" height="16" x="9.6" fill="#ff0000"/><circle cx="9.6" cy="8" r="3.2" fill="#ffff00" stroke="#b45309" stroke-width="0.6"/><rect x="8.3" y="6.6" width="2.6" height="2.8" rx="0.5" fill="#fff" stroke="#cc0000" stroke-width="0.6"/></svg><svg class="flag-svg" width="16" height="11" viewBox="0 0 24 16" role="img" aria-label="Brasil (SP / RJ / Minas Gerais)"><title>Brasil (SP / RJ / Minas Gerais)</title><rect width="24" height="16" fill="#009c3b"/><polygon points="12,2 22,8 12,14 2,8" fill="#ffdf00"/><circle cx="12" cy="8" r="3.4" fill="#002776"/><path d="M8.8,7.4 Q12,6.4 15.2,8.4" stroke="#fff" stroke-width="0.9" fill="none"/></svg></div>
+              </div>
+            </div>
+            <p class="xs muted house-route">🇵🇹 Braga / Funchal (Madeira) / Abrantes (c.1470–1580) → 🇧🇷 São Vicente / Vila de São Paulo / Mogi (1560–1720) → Pitangui / Igaratinga → Itaúna (MG)</p>
+          </a>
+        
+          <a href="grafo_genealogico.html" class="house-card" style="border-top:4px solid #6d28d9;">
+            <div class="house-top">
+              <svg width="52" height="58" viewBox="0 0 64 72" style="flex-shrink:0;filter:drop-shadow(0 2px 4px rgba(0,0,0,0.2));"><defs><clipPath id="idx_sh_cabral"><path d="M8,6 H56 V34 C56,50 42,60 32,66 C22,60 8,50 8,34 Z"/></clipPath></defs><g clip-path="url(#idx_sh_cabral)">
+          <rect x="6" y="4" width="52" height="64" fill="#f1f5f9"/>
+          <g fill="#7e22ce" stroke="#4c1d95" stroke-width="0.6">
+            <path d="M18,26 C21,22 25,22 28,24 H42 C45,24 46,27 44,29 L45,35 H42 L41,30 H27 L25,35 H22 L23,29 L18,27 Z"/>
+            <path d="M20,23 C18,18 22,16 24,20" fill="none" stroke="#4c1d95" stroke-width="1.6"/>
+            <path d="M19,44 C22,40 26,40 29,42 H41 C44,42 45,45 43,47 L44,53 H41 L40,48 H28 L26,53 H23 L24,47 L19,45 Z"/>
+            <path d="M21,41 C19,36 23,34 25,38" fill="none" stroke="#4c1d95" stroke-width="1.6"/>
+          </g>
+        </g><path d="M8,6 H56 V34 C56,50 42,60 32,66 C22,60 8,50 8,34 Z" fill="none" stroke="#b45309" stroke-width="2.4"/></svg>
+              <div>
+                <h3>Casa Cabral &amp; Mattos Pimenta</h3>
+                <p class="muted xs">Campanhã / Porto (1645) → Campos (RJ) → Itaúna</p>
+                <div class="flag-row"><svg class="flag-svg" width="16" height="11" viewBox="0 0 24 16" role="img" aria-label="Portugal (Minho/Porto/Lisboa/Madeira)"><title>Portugal (Minho/Porto/Lisboa/Madeira)</title><rect width="9.6" height="16" x="0" fill="#006600"/><rect width="14.4" height="16" x="9.6" fill="#ff0000"/><circle cx="9.6" cy="8" r="3.2" fill="#ffff00" stroke="#b45309" stroke-width="0.6"/><rect x="8.3" y="6.6" width="2.6" height="2.8" rx="0.5" fill="#fff" stroke="#cc0000" stroke-width="0.6"/></svg><svg class="flag-svg" width="16" height="11" viewBox="0 0 24 16" role="img" aria-label="Brasil (SP / RJ / Minas Gerais)"><title>Brasil (SP / RJ / Minas Gerais)</title><rect width="24" height="16" fill="#009c3b"/><polygon points="12,2 22,8 12,14 2,8" fill="#ffdf00"/><circle cx="12" cy="8" r="3.4" fill="#002776"/><path d="M8.8,7.4 Q12,6.4 15.2,8.4" stroke="#fff" stroke-width="0.9" fill="none"/></svg></div>
+              </div>
+            </div>
+            <p class="xs muted house-route">🇵🇹 Campanhã / Porto (1645–1760) → 🇧🇷 Campos dos Goytacazes (RJ, séc. XVIII–XIX) → Itaúna (MG)</p>
+          </a>
+        
+          <a href="grafo_genealogico.html" class="house-card" style="border-top:4px solid #9f1239;">
+            <div class="house-top">
+              <svg width="52" height="58" viewBox="0 0 64 72" style="flex-shrink:0;filter:drop-shadow(0 2px 4px rgba(0,0,0,0.2));"><defs><clipPath id="idx_sh_bustamante"><path d="M8,6 H56 V34 C56,50 42,60 32,66 C22,60 8,50 8,34 Z"/></clipPath></defs><g clip-path="url(#idx_sh_bustamante)"><rect x="6" y="4" width="52" height="64" fill="#facc15"/><rect x="8" y="6" width="48" height="12" fill="#1d4ed8"/><path d="M32,8 L34.5,13 L29.5,13 Z M28,12.5 H36 M32,13 L32,16.5" fill="#facc15" stroke="#facc15" stroke-width="1"/><circle cx="20" cy="24" r="3.4" fill="#1d4ed8" stroke="#1e3a8a" stroke-width="0.6"/><circle cx="20" cy="33" r="3.4" fill="#1d4ed8" stroke="#1e3a8a" stroke-width="0.6"/><circle cx="20" cy="42" r="3.4" fill="#1d4ed8" stroke="#1e3a8a" stroke-width="0.6"/><circle cx="20" cy="51" r="3.4" fill="#1d4ed8" stroke="#1e3a8a" stroke-width="0.6"/><circle cx="32" cy="22" r="3.4" fill="#1d4ed8" stroke="#1e3a8a" stroke-width="0.6"/><circle cx="32" cy="31" r="3.4" fill="#1d4ed8" stroke="#1e3a8a" stroke-width="0.6"/><circle cx="32" cy="40" r="3.4" fill="#1d4ed8" stroke="#1e3a8a" stroke-width="0.6"/><circle cx="32" cy="49" r="3.4" fill="#1d4ed8" stroke="#1e3a8a" stroke-width="0.6"/><circle cx="32" cy="58" r="3.4" fill="#1d4ed8" stroke="#1e3a8a" stroke-width="0.6"/><circle cx="44" cy="24" r="3.4" fill="#1d4ed8" stroke="#1e3a8a" stroke-width="0.6"/><circle cx="44" cy="33" r="3.4" fill="#1d4ed8" stroke="#1e3a8a" stroke-width="0.6"/><circle cx="44" cy="42" r="3.4" fill="#1d4ed8" stroke="#1e3a8a" stroke-width="0.6"/><circle cx="44" cy="51" r="3.4" fill="#1d4ed8" stroke="#1e3a8a" stroke-width="0.6"/></g><path d="M8,6 H56 V34 C56,50 42,60 32,66 C22,60 8,50 8,34 Z" fill="none" stroke="#b45309" stroke-width="2.4"/></svg>
+              <div>
+                <h3>Casa Fortes Bustamante</h3>
+                <p class="muted xs">Astúrias / Cantábria (1364) → Portugal → Barbacena → Itaúna</p>
+                <div class="flag-row"><svg class="flag-svg" width="16" height="11" viewBox="0 0 24 16" role="img" aria-label="Espanha (Astúrias/Cantábria)"><title>Espanha (Astúrias/Cantábria)</title><rect width="24" height="4" y="0" fill="#aa151b"/><rect width="24" height="8" y="4" fill="#f1bf00"/><rect width="24" height="4" y="12" fill="#aa151b"/><rect x="5" y="6" width="3.2" height="4" rx="0.6" fill="#aa151b"/></svg><svg class="flag-svg" width="16" height="11" viewBox="0 0 24 16" role="img" aria-label="Portugal (Minho/Porto/Lisboa/Madeira)"><title>Portugal (Minho/Porto/Lisboa/Madeira)</title><rect width="9.6" height="16" x="0" fill="#006600"/><rect width="14.4" height="16" x="9.6" fill="#ff0000"/><circle cx="9.6" cy="8" r="3.2" fill="#ffff00" stroke="#b45309" stroke-width="0.6"/><rect x="8.3" y="6.6" width="2.6" height="2.8" rx="0.5" fill="#fff" stroke="#cc0000" stroke-width="0.6"/></svg><svg class="flag-svg" width="16" height="11" viewBox="0 0 24 16" role="img" aria-label="Brasil (SP / RJ / Minas Gerais)"><title>Brasil (SP / RJ / Minas Gerais)</title><rect width="24" height="16" fill="#009c3b"/><polygon points="12,2 22,8 12,14 2,8" fill="#ffdf00"/><circle cx="12" cy="8" r="3.4" fill="#002776"/><path d="M8.8,7.4 Q12,6.4 15.2,8.4" stroke="#fff" stroke-width="0.9" fill="none"/></svg></div>
+              </div>
+            </div>
+            <p class="xs muted house-route">🇪🇸 Astúrias &amp; Cantábria (Cangas del Narcea, Navia, Andés, 1364–1600) → 🇵🇹 Portugal (séc. XVII) → 🇧🇷 Barbacena / Borda do Campo (MG) → Itanhandu → Itaúna (Dr. Antônio Bustamante)</p>
+          </a>
+        
+          <a href="grafo_genealogico.html" class="house-card" style="border-top:4px solid #b45309;">
+            <div class="house-top">
+              <svg width="52" height="58" viewBox="0 0 64 72" style="flex-shrink:0;filter:drop-shadow(0 2px 4px rgba(0,0,0,0.2));"><defs><clipPath id="idx_sh_mendes_nog"><path d="M8,6 H56 V34 C56,50 42,60 32,66 C22,60 8,50 8,34 Z"/></clipPath></defs><g clip-path="url(#idx_sh_mendes_nog)"><rect x="6" y="4" width="52" height="64" fill="#facc15"/><g transform="rotate(4 32 32)"><rect x="-9.0" y="-16.0" width="7.5" height="7.5" fill="#15803d"/><rect x="-16.5" y="-9.0" width="7.5" height="7.5" fill="#f8fafc"/><rect x="-1.5" y="-8.5" width="7.5" height="7.5" fill="#f8fafc"/><rect x="-9.0" y="-1.5" width="7.5" height="7.5" fill="#15803d"/><rect x="6.0" y="-1.0" width="7.5" height="7.5" fill="#15803d"/><rect x="-1.5" y="6.0" width="7.5" height="7.5" fill="#f8fafc"/><rect x="13.5" y="6.5" width="7.5" height="7.5" fill="#f8fafc"/><rect x="6.0" y="13.5" width="7.5" height="7.5" fill="#15803d"/><rect x="21.0" y="14.0" width="7.5" height="7.5" fill="#15803d"/><rect x="13.5" y="21.0" width="7.5" height="7.5" fill="#f8fafc"/><rect x="28.5" y="21.5" width="7.5" height="7.5" fill="#f8fafc"/><rect x="21.0" y="28.5" width="7.5" height="7.5" fill="#15803d"/><rect x="36.0" y="29.0" width="7.5" height="7.5" fill="#15803d"/><rect x="28.5" y="36.0" width="7.5" height="7.5" fill="#f8fafc"/><rect x="43.5" y="36.5" width="7.5" height="7.5" fill="#f8fafc"/><rect x="36.0" y="43.5" width="7.5" height="7.5" fill="#15803d"/><rect x="51.0" y="44.0" width="7.5" height="7.5" fill="#15803d"/><rect x="43.5" y="51.0" width="7.5" height="7.5" fill="#f8fafc"/><rect x="58.5" y="51.5" width="7.5" height="7.5" fill="#f8fafc"/><rect x="51.0" y="58.5" width="7.5" height="7.5" fill="#15803d"/></g><line x1="8" y1="8" x2="56" y2="56" stroke="#dc2626" stroke-width="3.6"/></g><path d="M8,6 H56 V34 C56,50 42,60 32,66 C22,60 8,50 8,34 Z" fill="none" stroke="#b45309" stroke-width="2.4"/></svg>
+              <div>
+                <h3>Casa Nogueira de Faria / Mendes</h3>
+                <p class="muted xs">Tradição Minhota → Praça João Nogueira, Itaúna (MG)</p>
+                <div class="flag-row"><svg class="flag-svg" width="16" height="11" viewBox="0 0 24 16" role="img" aria-label="Portugal (Minho/Porto/Lisboa/Madeira)"><title>Portugal (Minho/Porto/Lisboa/Madeira)</title><rect width="9.6" height="16" x="0" fill="#006600"/><rect width="14.4" height="16" x="9.6" fill="#ff0000"/><circle cx="9.6" cy="8" r="3.2" fill="#ffff00" stroke="#b45309" stroke-width="0.6"/><rect x="8.3" y="6.6" width="2.6" height="2.8" rx="0.5" fill="#fff" stroke="#cc0000" stroke-width="0.6"/></svg><svg class="flag-svg" width="16" height="11" viewBox="0 0 24 16" role="img" aria-label="Brasil (SP / RJ / Minas Gerais)"><title>Brasil (SP / RJ / Minas Gerais)</title><rect width="24" height="16" fill="#009c3b"/><polygon points="12,2 22,8 12,14 2,8" fill="#ffdf00"/><circle cx="12" cy="8" r="3.4" fill="#002776"/><path d="M8.8,7.4 Q12,6.4 15.2,8.4" stroke="#fff" stroke-width="0.9" fill="none"/></svg></div>
+              </div>
+            </div>
+            <p class="xs muted house-route">🇵🇹 Tradição luso-minhota → 🇧🇷 Minas Gerais → Itaúna (Praça João Nogueira, séc. XIX–XXI)</p>
+          </a>
+        
+          <a href="grafo_genealogico.html" class="house-card" style="border-top:4px solid #0f766e;">
+            <div class="house-top">
+              <svg width="52" height="58" viewBox="0 0 64 72" style="flex-shrink:0;filter:drop-shadow(0 2px 4px rgba(0,0,0,0.2));"><defs><clipPath id="idx_sh_vilela"><path d="M8,6 H56 V34 C56,50 42,60 32,66 C22,60 8,50 8,34 Z"/></clipPath></defs><g clip-path="url(#idx_sh_vilela)"><rect x="6" y="4" width="52" height="64" fill="#facc15"/><polygon points="32,10 33.8,14 38,14 34.6,16.5 35.8,20.5 32,18 28.2,20.5 29.4,16.5 26,14 30.2,14" fill="#b91c1c"/><path d="M15,27 C15,22 27,22 27,27" fill="none" stroke="#111827" stroke-width="1.6"/><path d="M14,28 H28 C28,37 25,40 21,40 C17,40 14,37 14,28 Z" fill="#111827"/><line x1="16" y1="32" x2="26" y2="32" stroke="#facc15" stroke-width="1.2"/><path d="M37,27 C37,22 49,22 49,27" fill="none" stroke="#111827" stroke-width="1.6"/><path d="M36,28 H50 C50,37 47,40 43,40 C39,40 36,37 36,28 Z" fill="#111827"/><line x1="38" y1="32" x2="48" y2="32" stroke="#facc15" stroke-width="1.2"/><path d="M26,46 C26,41 38,41 38,46" fill="none" stroke="#111827" stroke-width="1.6"/><path d="M25,47 H39 C39,56 36,59 32,59 C28,59 25,56 25,47 Z" fill="#111827"/><line x1="27" y1="51" x2="37" y2="51" stroke="#facc15" stroke-width="1.2"/></g><path d="M8,6 H56 V34 C56,50 42,60 32,66 C22,60 8,50 8,34 Z" fill="none" stroke="#b45309" stroke-width="2.4"/></svg>
+              <div>
+                <h3>Casa Oliveira Vilela &amp; Caldeira Brant</h3>
+                <p class="muted xs">Antuérpia (1605) &amp; Braga → Ouro Preto → Itaguara → Itaúna</p>
+                <div class="flag-row"><svg class="flag-svg" width="16" height="11" viewBox="0 0 24 16" role="img" aria-label="Flandres / Bélgica (Antuérpia)"><title>Flandres / Bélgica (Antuérpia)</title><rect width="8" height="16" x="0" fill="#111111"/><rect width="8" height="16" x="8" fill="#fae042"/><rect width="8" height="16" x="16" fill="#ed2939"/></svg><svg class="flag-svg" width="16" height="11" viewBox="0 0 24 16" role="img" aria-label="Portugal (Minho/Porto/Lisboa/Madeira)"><title>Portugal (Minho/Porto/Lisboa/Madeira)</title><rect width="9.6" height="16" x="0" fill="#006600"/><rect width="14.4" height="16" x="9.6" fill="#ff0000"/><circle cx="9.6" cy="8" r="3.2" fill="#ffff00" stroke="#b45309" stroke-width="0.6"/><rect x="8.3" y="6.6" width="2.6" height="2.8" rx="0.5" fill="#fff" stroke="#cc0000" stroke-width="0.6"/></svg><svg class="flag-svg" width="16" height="11" viewBox="0 0 24 16" role="img" aria-label="Brasil (SP / RJ / Minas Gerais)"><title>Brasil (SP / RJ / Minas Gerais)</title><rect width="24" height="16" fill="#009c3b"/><polygon points="12,2 22,8 12,14 2,8" fill="#ffdf00"/><circle cx="12" cy="8" r="3.4" fill="#002776"/><path d="M8.8,7.4 Q12,6.4 15.2,8.4" stroke="#fff" stroke-width="0.9" fill="none"/></svg></div>
+              </div>
+            </div>
+            <p class="xs muted house-route">🇧🇪 Antuérpia / Flandres (1605–1660) &amp; 🇵🇹 Braga / Guimarães / Lisboa (1600–1730) → 🇧🇷 Congonhas / Ouro Preto / Pouso Alto → Itaguara → Itaúna (MG)</p>
+          </a>
+        
+      </div>
+
+      <div class="highlight-box">
+        <strong>🇦🇹 Destaque Histórico — A Raiz Austríaca dos Corradi:</strong>
+        A memória familiar de que os Corradi vieram da <strong>Áustria</strong> tem lastro geopolítico real:
+        <strong>Roverè Veronese</strong> (<em>Roverè di Velo</em>), onde nasceram Marcellino Corradi (*21/02/1857),
+        Maria Vereconda Corlaiti (*16/01/1860), seus pais (*1830–1835) e avós, foi o 1º dos <em>Tredici Comuni Cimbri</em>
+        (colônia germânica bávaro-tirolesa de 1287) e integrou o <strong>Império Austríaco (1815–1866)</strong>!
+        Em <strong>02/05/1888</strong> (11 dias antes da Lei Áurea), desembarcaram no Rio de Janeiro a bordo do <strong>Vapor <em>Tibet</em></strong>.
+      </div>
+    </div>
+  </section>
+
+  <section class="block" style="padding-top:8px;">
+    <div class="wrap">
+      <h2>Retratos &amp; Documentos Primários do Acervo</h2>
+      <p class="sub">Fotografias históricas verificadas e documento original de desembarque preservados no repositório.</p>
+      <div class="gallery">
+        <figure class="photo-card" style="margin:0;">
+          <img src="01_fontes_brutas/certidoes_e_registros/retratos_historicos/I005_glaucio_bustamante_crop.jpg" alt="Gláucio Nogueira Bustamante" />
+          <figcaption class="photo-cap">
+            <strong>Gláucio Nogueira Bustamante (I005)</strong>
+            <span>Itaúna, MG · Mapa da Diversidade Cultural (S012)</span>
+          </figcaption>
+        </figure>
+        <figure class="photo-card" style="margin:0;">
+          <img src="01_fontes_brutas/certidoes_e_registros/retratos_historicos/I181_dr_antonio_bustamante_1933_crop.jpg" alt="Dr. Antônio Bustamante da Costa" />
+          <figcaption class="photo-cap">
+            <strong>Dr. Antônio Bustamante da Costa (I181)</strong>
+            <span>Médico em Itaúna · Foto de 10/11/1933, ITA VOX (S033)</span>
+          </figcaption>
+        </figure>
+        <figure class="photo-card" style="margin:0;">
+          <img src="01_fontes_brutas/certidoes_e_registros/retratos_historicos/I192_major_antonio_luiz_1919_crop.jpg" alt="Major Antônio Luiz de Oliveira Vilela" />
+          <figcaption class="photo-cap">
+            <strong>Major Antônio Luiz de Oliveira Vilela (I192)</strong>
+            <span>Itaguara / Itaúna · Out/1919, SECULT-MG (S022)</span>
+          </figcaption>
+        </figure>
+        <figure class="photo-card" style="margin:0;">
+          <img src="01_fontes_brutas/imigracao_e_arquivos/acervo_familiar_imigracao_corradi/manifesto_bordo_marcellino_corradi_1888.png" alt="Manifesto do Vapor Tibet 1888" style="object-position:center;" />
+          <figcaption class="photo-cap">
+            <strong>Manifesto do Vapor <em>Tibet</em> (02/05/1888)</strong>
+            <span>Marcellino Corradi (31), Vereconda (28), Teresa, Virgílio e Orázio (S036)</span>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap foot-row">
+      <div>
+        <strong>Arquivo Genealógico Corradi &amp; Bustamante</strong> · Metodologia <em>Genealogical Proof Standard (GPS)</em>:
+        distinção rigorosa entre fatos confirmados, evidências prováveis e mitos/hipóteses.
+      </div>
+      <div class="nav-links">
+        <a href="00_master/arvore_mestra.ged" download class="btn">GEDCOM 5.5.1 (.ged)</a>
+        <a href="00_master/database.json" class="btn">Banco JSON</a>
+        <a href="https://github.com/iron-corr/genealogia" target="_blank" rel="noopener" class="btn">Repositório GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const btn = document.getElementById('themeBtn');
+    if (localStorage.getItem('theme') === 'dark') document.documentElement.classList.add('dark');
+    btn.addEventListener('click', () => {
+      document.documentElement.classList.toggle('dark');
+      localStorage.setItem('theme', document.documentElement.classList.contains('dark') ? 'dark' : 'light');
+    });
+  </script>
+</body>
+</html>
