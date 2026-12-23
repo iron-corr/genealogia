@@ -466,9 +466,33 @@ def render_clean_graph_html(payload: dict) -> str:
     .gen-row {{ display: grid; grid-template-columns: 145px 1fr 220px; gap: 10px; align-items: center; padding: 7px 10px; border-bottom: 1px solid var(--border); cursor: pointer; border-radius: 8px; }}
     .gen-row:hover {{ background: var(--secondary); }}
     .bar-track {{ height: 18px; border-radius: 999px; overflow: hidden; display: flex; background: var(--secondary); border: 1px solid var(--border); }}
+    .mobile-only {{ display: none; }}
+    .hidden-view {{ display: none !important; }}
     @media (max-width: 760px) {{
-      .gen-row {{ grid-template-columns: 1fr; gap: 4px; }}
+      .gen-row {{ grid-template-columns: minmax(0, 1fr); gap: 4px; }}
+      .gen-row > * {{ min-width: 0; overflow-wrap: anywhere; }}
+      .mobile-only {{ display: inline-flex; }}
+      .topbar {{ padding: 6px 10px; gap: 6px; }}
+      .title {{ display: none; }}
+      #modeTabs {{ order: 3; width: 100%; flex-wrap: nowrap; overflow-x: auto; }}
+      #modeTabs .ctrl {{ flex: 1 0 auto; justify-content: center; }}
+      .credit {{ font-size: 11px; order: 4; flex: 1 1 100%; margin-left: 0 !important; text-align: center; }}
+      #controlsToggle {{ margin-left: auto; }}
+      #graphControls {{ display: none; width: 100%; }}
+      #graphControls.open {{ display: flex; }}
+      #graphControls .inp {{ flex: 1 1 140px; min-width: 0; }}
+      #counterPill {{ display: none; }}
+      .ctrl {{ padding: 7px 11px; font-size: 12.5px; }}
+      .legend {{ left: 8px; bottom: 8px; padding: 6px 9px; max-width: calc(100vw - 120px); }}
+      .legend .hint {{ display: none; }}
+      .zoom {{ right: 8px; bottom: 8px; }}
+      .zoom .ctrl {{ width: 42px; height: 42px; justify-content: center; font-size: 18px; }}
+      .drawer {{ width: 100vw; max-width: 100vw; }}
+      .view-panel {{ padding: 12px; }}
+      .grid-cards {{ grid-template-columns: 1fr; }}
     }}
+    .grid-cards {{ grid-template-columns: repeat(auto-fill, minmax(min(340px, 100%), 1fr)); }}
+    .drawer-body, .subcard, .house-card {{ overflow-wrap: anywhere; }}
   </style>
 </head>
 <body>
@@ -483,7 +507,8 @@ def render_clean_graph_html(payload: dict) -> str:
           <button data-view="heraldry" class="ctrl">Heráldica &amp; Mitos</button>
         </div>
         <span id="counterPill" class="xs mono muted"></span>
-        <span class="xs muted" style="margin-left:auto;">Feito por <strong>Luca Bustamante Corradi</strong></span>
+        <span class="xs muted credit" style="margin-left:auto;">Feito por <strong>Luca Bustamante Corradi</strong></span>
+        <button id="controlsToggle" class="ctrl mobile-only" type="button" aria-label="Mostrar controles">⚙ Controles</button>
       </div>
       <div class="row" id="graphControls">
         <select id="depthSelect" class="inp">
@@ -510,7 +535,7 @@ def render_clean_graph_html(payload: dict) -> str:
           <span><strong style="color:var(--primary);">│</strong> Vertical: Pais → Filhos</span>
           <span><strong style="color:#0ea5a4;">┄┄</strong> Lateral: Irmãos</span>
           <span><strong style="color:#d97706;">═</strong> Lateral: Cônjuges</span>
-          <span>Clique no <strong>Escudo da Casa</strong> para heráldica/mito ou num <strong>Nó</strong> para biografia</span>
+          <span class="hint">Clique no <strong>Escudo da Casa</strong> para heráldica/mito ou num <strong>Nó</strong> para biografia</span>
         </div>
       </div>
       <div id="graphZoom" class="zoom">
@@ -774,6 +799,7 @@ def render_clean_graph_html(payload: dict) -> str:
     const laneBar = document.getElementById('laneBar');
     const graphLegend = document.getElementById('graphLegend');
     const graphZoom = document.getElementById('graphZoom');
+    const controlsToggle = document.getElementById('controlsToggle');
 
     function switchView(v) {{
       currentView = v;
@@ -782,11 +808,17 @@ def render_clean_graph_html(payload: dict) -> str:
       heraldryView.classList.toggle('active', v === 'heraldry');
       const isG = v === 'graph';
       laneBar.style.display = isG ? 'flex' : 'none';
-      graphControls.style.display = isG ? 'flex' : 'none';
+      graphControls.classList.toggle('hidden-view', !isG);
+      if (controlsToggle) controlsToggle.classList.toggle('hidden-view', !isG);
       graphLegend.style.display = isG ? 'block' : 'none';
       graphZoom.style.display = isG ? 'flex' : 'none';
       if (isG) {{ resize(); fitView(false); }}
     }}
+    if (controlsToggle) controlsToggle.addEventListener('click', () => {{
+      const open = graphControls.classList.toggle('open');
+      controlsToggle.classList.toggle('active', open);
+      setTimeout(() => {{ resize(); }}, 0);
+    }});
     document.getElementById('modeTabs').addEventListener('click', e => {{
       const b = e.target.closest('[data-view]');
       if (b) switchView(b.getAttribute('data-view'));
@@ -1193,7 +1225,10 @@ def render_clean_graph_html(payload: dict) -> str:
         minY = Math.min(minY, b.topY); maxY = Math.max(maxY, b.botY);
       }});
       const pad = 34;
-      const k = Math.min(1.0, Math.max(0.14, Math.min((W - pad*2) / Math.max(300, maxX - minX), (H - pad*2) / Math.max(260, maxY - minY))));
+      const kW = (W - pad*2) / Math.max(300, maxX - minX), kH = (H - pad*2) / Math.max(260, maxY - minY);
+      let k = Math.min(1.0, Math.max(0.14, Math.min(kW, kH)));
+      // Celular em retrato: prioriza legibilidade (ajusta pela altura, arrasta-se para os lados)
+      if (W < 600) k = Math.min(1.0, Math.max(k, Math.min(kH, 0.5)));
       const target = {{ x: W/2 - ((minX+maxX)/2)*k, y: H/2 - ((minY+maxY)/2)*k, k }};
       if (smooth) camTarget = target; else {{ cam = target; camTarget = null; }}
     }}
@@ -1496,7 +1531,23 @@ def render_clean_graph_html(payload: dict) -> str:
       return null;
     }}
 
+    // Pinça (2 dedos) para zoom em telas de toque
+    const activePointers = new Map();
+    let pinch = null;
+    function pinchMetrics() {{
+      const rc = canvas.getBoundingClientRect();
+      const [a, b] = [...activePointers.values()];
+      return {{ d: Math.hypot(a.x - b.x, a.y - b.y), mx: (a.x + b.x) / 2 - rc.left, my: (a.y + b.y) / 2 - rc.top }};
+    }}
     canvas.addEventListener('pointerdown', e => {{
+      activePointers.set(e.pointerId, {{ x: e.clientX, y: e.clientY }});
+      if (activePointers.size === 2) {{
+        draggedNode = null; isPanning = false; moved = true; camTarget = null;
+        const m = pinchMetrics();
+        pinch = {{ d0: Math.max(10, m.d), k0: cam.k, w: s2w(m.mx, m.my) }};
+        canvas.setPointerCapture(e.pointerId);
+        return;
+      }}
       const rc = canvas.getBoundingClientRect(), sx = e.clientX - rc.left, sy = e.clientY - rc.top;
       downPos = {{x:sx, y:sy}}; moved = false; camTarget = null;
       if (hitHeader(sx, sy)) return;
@@ -1505,6 +1556,13 @@ def render_clean_graph_html(payload: dict) -> str:
       else {{ isPanning = true; panStart = {{ x: sx - cam.x, y: sy - cam.y }}; canvas.setPointerCapture(e.pointerId); canvas.style.cursor = 'grabbing'; }}
     }});
     canvas.addEventListener('pointermove', e => {{
+      if (activePointers.has(e.pointerId)) activePointers.set(e.pointerId, {{ x: e.clientX, y: e.clientY }});
+      if (pinch && activePointers.size >= 2) {{
+        const m = pinchMetrics();
+        cam.k = Math.min(2.5, Math.max(0.12, pinch.k0 * (m.d / pinch.d0)));
+        cam.x = m.mx - pinch.w.x * cam.k; cam.y = m.my - pinch.w.y * cam.k;
+        return;
+      }}
       const rc = canvas.getBoundingClientRect(), sx = e.clientX - rc.left, sy = e.clientY - rc.top;
       if (Math.hypot(sx - downPos.x, sy - downPos.y) > 4) moved = true;
       if (draggedNode) {{ const w = s2w(sx, sy); draggedNode.x = w.x; draggedNode.y = w.y; }}
@@ -1516,7 +1574,15 @@ def render_clean_graph_html(payload: dict) -> str:
         canvas.style.cursor = (hh || h) ? 'pointer' : 'grab';
       }}
     }});
+    const endPointer = e => {{
+      activePointers.delete(e.pointerId);
+      if (activePointers.size < 2) pinch = null;
+    }};
+    canvas.addEventListener('pointercancel', e => {{ endPointer(e); draggedNode = null; isPanning = false; }});
     canvas.addEventListener('pointerup', e => {{
+      const wasPinch = !!pinch || activePointers.size > 1;
+      endPointer(e);
+      if (wasPinch) {{ draggedNode = null; isPanning = false; return; }}
       const rc = canvas.getBoundingClientRect(), sx = e.clientX - rc.left, sy = e.clientY - rc.top;
       if (!moved) {{
         const hh = hitHeader(sx, sy);

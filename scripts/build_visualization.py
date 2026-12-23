@@ -211,8 +211,20 @@ def render_html(payload: dict, mode: str = "standalone_offline") -> str:
     .hidden { display: none !important; }
     .modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.55); z-index: 50; display: flex; align-items: flex-end; justify-content: center; padding: 12px; }
     .modal-sheet { background: var(--card); border: 1px solid var(--border); border-radius: 14px; width: 100%; max-width: 640px; max-height: 88vh; overflow-y: auto; padding: 16px; }
+    .input, select { max-width: 100%; min-width: 0; text-overflow: ellipsis; }
+    .flex-wrap > .flex, .flex-wrap > div { max-width: 100%; min-width: 0; }
+    @media (max-width: 640px) { #treeRootSelect { flex: 1 1 100%; width: 100%; } }
+    .tree-node-card, .modal-sheet, main, aside { overflow-wrap: anywhere; }
+    html, body { overflow-x: hidden; }
+    @media (max-width: 640px) {
+      .px-4 { padding-left: 10px; padding-right: 10px; }
+      .p-4 { padding: 12px; }
+      .text-2xl { font-size: 19px; }
+      .pedigree-line { padding-left: 8px; margin-left: 4px; }
+      .btn, .input { font-size: 13px; padding: 8px 11px; }
+    }
   </style>"""
-        theme_btn = '<button id="themeToggle" class="btn text-xs">Alternar Tema</button>'
+        theme_btn = '<a href="index.html" class="btn text-xs" style="text-decoration:none;color:inherit;">← Portal</a><button id="themeToggle" class="btn text-xs">Alternar Tema</button>'
         body_cls = ""
 
     # Classes compatíveis tanto com Tailwind (artifact) quanto com utilitários locais (offline)

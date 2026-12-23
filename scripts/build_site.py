@@ -309,7 +309,7 @@ def build_index_html(db: dict) -> str:
       backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--border);
     }}
-    .nav-inner {{ display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 0; }}
+    .nav-inner {{ display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding-top: 12px; padding-bottom: 12px; }}
     .brand {{ font-weight: 800; font-size: 15px; letter-spacing: -0.01em; }}
     .nav-links {{ display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }}
     .btn {{
@@ -378,6 +378,17 @@ def build_index_html(db: dict) -> str:
       background: var(--card);
     }}
     .foot-row {{ display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }}
+    img {{ max-width: 100%; }}
+    @media (max-width: 640px) {{
+      header.nav {{ position: static; }}
+      .nav-inner {{ padding-top: 10px; padding-bottom: 10px; gap: 8px; }}
+      header.nav .nav-links {{ flex-wrap: nowrap; overflow-x: auto; width: 100%; padding-bottom: 2px; -webkit-overflow-scrolling: touch; scrollbar-width: none; }}
+      header.nav .nav-links .btn {{ flex: 0 0 auto; }}
+      .hero {{ padding: 26px 0 20px; }}
+      .lead {{ font-size: 15px; }}
+      .hero .nav-links .btn {{ flex: 1 1 100%; justify-content: center; }}
+      .foot-row .nav-links .btn {{ flex: 1 1 auto; justify-content: center; }}
+    }}
   </style>
 </head>
 <body>
@@ -535,7 +546,7 @@ def build_index_html(db: dict) -> str:
 
 def build_relatorio_html(md_text: str) -> str:
     body_html, toc = markdown_to_html(md_text)
-    toc_links = "".join(f'<a href="#{a}">{html.escape(t)}</a>' for a, t in toc)
+    toc_links = "".join(f'<a href="#{a}">{html.escape(t.replace('`', ''))}</a>' for a, t in toc)
     return f"""<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -575,6 +586,8 @@ def build_relatorio_html(md_text: str) -> str:
     aside.toc a {{ display: block; padding: 4px 0; font-size: 12.5px; color: var(--fg); text-decoration: none; border-bottom: 1px dashed var(--border); }}
     aside.toc a:hover {{ color: var(--primary); }}
     article {{ background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 28px 34px; min-width: 0; }}
+    article, article code, article a, article em {{ overflow-wrap: anywhere; word-break: normal; }}
+    article img {{ max-width: 100%; height: auto; }}
     h1, h2, h3, h4 {{ font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; line-height: 1.25; }}
     h1 {{ font-size: 28px; margin-top: 0; }}
     h2 {{ font-size: 20px; margin-top: 32px; padding-bottom: 6px; border-bottom: 2px solid var(--border); color: var(--primary); }}
@@ -590,7 +603,12 @@ def build_relatorio_html(md_text: str) -> str:
     @media (max-width: 860px) {{
       .layout {{ grid-template-columns: 1fr; }}
       aside.toc {{ position: static; max-height: none; }}
-      article {{ padding: 20px 18px; }}
+      article {{ padding: 20px 16px; }}
+      .layout {{ margin: 12px auto; padding: 0 10px 32px; gap: 12px; }}
+      h1 {{ font-size: 23px; }}
+      header.nav {{ position: static; }}
+      header.nav > div {{ flex-wrap: nowrap !important; overflow-x: auto; max-width: 100%; }}
+      header.nav .btn {{ flex: 0 0 auto; }}
     }}
     @media print {{
       header.nav, aside.toc {{ display: none !important; }}
