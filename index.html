@@ -2,394 +2,339 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Famílias Corradi &amp; Bustamante — Arquivo Histórico e Genealógico (1364–2026)</title>
-  <meta name="description" content="Árvore genealógica, atlas heráldico, linha do tempo migratória e arquivo histórico das famílias Corradi, Bustamante, Faria Sodré, Cabral, Oliveira Vilela e Caldeira Brant (1364–2026)." />
-  <style>
-    :root {
-      --bg: #f6f4ee;
-      --card: #ffffff;
-      --border: #ddd8cc;
-      --fg: #181c20;
-      --muted: #58626e;
-      --primary: #1f5c87;
-      --primary-fg: #ffffff;
-      --secondary: #ece8de;
-      --accent: #b45309;
-      --success: #1a7f37;
-    }
-    html.dark {
-      --bg: #0d1218;
-      --card: #141c24;
-      --border: #263342;
-      --fg: #e6edf3;
-      --muted: #8b98a6;
-      --primary: #58a6ff;
-      --primary-fg: #091017;
-      --secondary: #1e2834;
-      --accent: #fbbf24;
-      --success: #3fb950;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-      background: var(--bg); color: var(--fg); line-height: 1.55;
-    }
-    a { color: inherit; text-decoration: none; }
-    .wrap { max-width: 1180px; margin: 0 auto; padding: 0 18px; }
-    header.nav {
-      position: sticky; top: 0; z-index: 20;
-      background: color-mix(in srgb, var(--card) 92%, transparent);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--border);
-    }
-    .nav-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding-top: 12px; padding-bottom: 12px; }
-    .brand { font-weight: 800; font-size: 15px; letter-spacing: -0.01em; }
-    .nav-links { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-    .btn {
-      display: inline-flex; align-items: center; gap: 6px; padding: 7px 13px; border-radius: 9px;
-      border: 1px solid var(--border); background: var(--secondary); color: var(--fg);
-      font-size: 13px; font-weight: 600; cursor: pointer; transition: border-color 140ms, transform 140ms;
-    }
-    .btn:hover { border-color: var(--primary); transform: translateY(-1px); }
-    .btn.primary { background: var(--primary); color: var(--primary-fg); border-color: var(--primary); }
-    .hero {
-      padding: 42px 0 28px;
-      background: radial-gradient(circle at 18% 10%, color-mix(in srgb, var(--primary) 11%, transparent), transparent 55%),
-                  radial-gradient(circle at 86% 20%, color-mix(in srgb, var(--accent) 10%, transparent), transparent 50%);
-      border-bottom: 1px solid var(--border);
-    }
-    .eyebrow { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--primary); }
-    h1 { font-size: clamp(26px, 4vw, 40px); line-height: 1.15; margin: 8px 0 12px; letter-spacing: -0.02em; }
-    .lead { font-size: 16px; color: var(--muted); max-width: 780px; margin: 0 0 18px; }
-    .flag-bar { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 22px; }
-    .flag-svg { display: inline-block; vertical-align: -2px; border-radius: 2px; box-shadow: 0 0 0 1px rgba(0,0,0,0.16); }
-    .flag-pill {
-      display: inline-flex; align-items: center; gap: 6px; background: var(--card); border: 1px solid var(--border);
-      border-radius: 999px; padding: 4px 10px; font-size: 12px; font-weight: 600;
-    }
-    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 10px; margin-top: 22px; }
-    .stat { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; }
-    .stat-v { font-size: 24px; font-weight: 800; color: var(--primary); line-height: 1.1; }
-    .stat-l { font-size: 12px; color: var(--muted); margin-top: 3px; }
-    section.block { padding: 34px 0; }
-    h2 { font-size: 22px; margin: 0 0 6px; letter-spacing: -0.01em; }
-    .sub { color: var(--muted); font-size: 14px; margin: 0 0 18px; }
-    .cta-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; }
-    .cta-card {
-      background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 20px;
-      display: flex; flex-direction: column; gap: 10px; transition: border-color 150ms, transform 150ms, box-shadow 150ms;
-    }
-    .cta-card:hover { border-color: var(--primary); transform: translateY(-2px); box-shadow: 0 10px 26px rgba(0,0,0,0.08); }
-    .tag { display: inline-block; align-self: flex-start; font-size: 11px; font-weight: 700; padding: 2px 9px; border-radius: 999px; background: var(--secondary); color: var(--primary); }
-    .cta-card h3 { margin: 0; font-size: 18px; }
-    .cta-card p { margin: 0; font-size: 13.5px; color: var(--muted); flex: 1; }
-    .houses-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 14px; }
-    .house-card {
-      background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px;
-      display: flex; flex-direction: column; gap: 9px; transition: transform 140ms, border-color 140ms;
-    }
-    .house-card:hover { transform: translateY(-2px); border-color: var(--primary); }
-    .house-top { display: flex; gap: 12px; align-items: flex-start; }
-    .house-top h3 { margin: 0; font-size: 15px; }
-    .house-top p { margin: 2px 0 6px; }
-    .flag-row { display: flex; gap: 5px; align-items: center; }
-    .house-route { margin: 0; border-top: 1px solid var(--border); padding-top: 8px; }
-    .muted { color: var(--muted); }
-    .xs { font-size: 12px; }
-    .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; }
-    .photo-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; }
-    .photo-card img { width: 100%; height: 220px; object-fit: cover; object-position: center top; background: var(--secondary); display: block; }
-    .photo-cap { padding: 11px 13px; }
-    .photo-cap strong { display: block; font-size: 14px; }
-    .photo-cap span { font-size: 12px; color: var(--muted); }
-    .highlight-box {
-      background: var(--card); border: 1px solid var(--border); border-left: 4px solid #dc2626;
-      border-radius: 12px; padding: 16px 18px; margin-top: 16px; font-size: 13.5px;
-    }
-    footer {
-      border-top: 1px solid var(--border); padding: 26px 0 38px; color: var(--muted); font-size: 12.5px;
-      background: var(--card);
-    }
-    .foot-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
-    img { max-width: 100%; }
-    @media (max-width: 640px) {
-      header.nav { position: static; }
-      .nav-inner { padding-top: 10px; padding-bottom: 10px; gap: 8px; }
-      header.nav .nav-links { flex-wrap: nowrap; overflow-x: auto; width: 100%; padding-bottom: 2px; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
-      header.nav .nav-links .btn { flex: 0 0 auto; }
-      .hero { padding: 26px 0 20px; }
-      .lead { font-size: 15px; }
-      .hero .nav-links .btn { flex: 1 1 100%; justify-content: center; }
-      .foot-row .nav-links .btn { flex: 1 1 auto; justify-content: center; }
-    }
-  </style>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Famílias Corradi &amp; Bustamante — Árvore Genealógica (1364–2026)</title>
+  <meta name="description" content="Arquivo genealógico interativo de 22 gerações (1364–2026) das famílias Corradi &amp; Bustamante: leque radial, artefatos primários, linha do tempo, mapa histórico e monografia ilustrada. Feito por Luca Bustamante Corradi." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+  <link rel="stylesheet" href="assets/app.css" />
 </head>
 <body>
-  <header class="nav">
-    <div class="wrap nav-inner">
-      <a href="index.html" class="brand">Corradi &amp; Bustamante · 1364–2026</a>
-      <nav class="nav-links">
-        <a href="grafo_genealogico.html" class="btn primary">Atlas &amp; Grafo Interativo</a>
-        <a href="visualizacao_arvore.html" class="btn">Árvore &amp; Fichas GPS</a>
-        <a href="relatorio.html" class="btn">Relatório Histórico</a>
-        <a href="00_master/arvore_mestra.ged" download class="btn">Baixar GEDCOM</a>
-        <button id="themeBtn" class="btn" type="button">Tema</button>
-      </nav>
+  <div id="app" class="app-shell">
+    <!-- ================================================================
+         FLOATING TOP CHROME
+         ================================================================ -->
+    <header class="chrome-top" aria-label="Navegação superior">
+      <div class="chrome-left">
+        <div class="popover-anchor">
+          <button id="treeMenuBtn" class="pill pill-brand" type="button" aria-haspopup="true" aria-expanded="false">
+            <span class="brand-serif">Árvore Familiar</span>
+            <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 6.5L8 10l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div id="treeMenuPopover" class="popover hidden" role="menu">
+            <div class="popover-section-label">Famílias Corradi &amp; Bustamante · 1364–2026</div>
+            <button class="popover-item active" data-root="COUPLE" role="menuitem">
+              <span><strong>Corradi &amp; Bustamante</strong> <small>Casal Gen 0 · 22 gerações</small></span>
+              <span class="check-dot"></span>
+            </button>
+            <button class="popover-item" data-root="I001" role="menuitem">
+              <span><strong>Alberto Corradi Junior</strong> <small>Lado paterno (I001)</small></span>
+            </button>
+            <button class="popover-item" data-root="I002" role="menuitem">
+              <span><strong>Gláucia O. Bustamante Corradi</strong> <small>Lado materno (I002)</small></span>
+            </button>
+            <button class="popover-item" data-root="I181" role="menuitem">
+              <span><strong>Dr. Antônio Bustamante</strong> <small>Astúrias 1364 → Itaúna</small></span>
+            </button>
+            <button class="popover-item" data-root="I011" role="menuitem">
+              <span><strong>Marcellino Corradi</strong> <small>Roverè Veronese → Vapor Tibet</small></span>
+            </button>
+            <div class="popover-divider"></div>
+            <div class="popover-section-label">Visualizações Complementares</div>
+            <a class="popover-item" href="grafo_genealogico.html">
+              <span>Grafo por 7 Casas &amp; Heráldica</span>
+              <span class="ext-arrow">↗</span>
+            </a>
+            <a class="popover-item" href="visualizacao_arvore.html">
+              <span>Navegador de Dossiês GPS</span>
+              <span class="ext-arrow">↗</span>
+            </a>
+            <a class="popover-item" href="relatorio.html">
+              <span>Relatório Completo (PDF)</span>
+              <span class="ext-arrow">↗</span>
+            </a>
+            <div class="popover-divider"></div>
+            <div class="popover-credit">
+              Feito por <strong>Luca Bustamante Corradi</strong> ❤️
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Contextual center pill (Artifacts: Gallery/Table | Timeline: Stories/All events) -->
+      <div class="chrome-center">
+        <div id="artifactsSubTabs" class="segmented-pill hidden" role="tablist" aria-label="Modo de exibição do acervo">
+          <button class="seg-btn active" data-art-mode="gallery" role="tab" aria-selected="true">Galeria</button>
+          <button class="seg-btn" data-art-mode="table" role="tab" aria-selected="false">Tabela</button>
+        </div>
+        <div id="timelineSubTabs" class="segmented-pill hidden" role="tablist" aria-label="Modo da linha do tempo">
+          <button class="seg-btn active" data-tl-mode="stories" role="tab" aria-selected="true">Histórias</button>
+          <button class="seg-btn" data-tl-mode="events" role="tab" aria-selected="false">Todos os eventos</button>
+        </div>
+      </div>
+
+      <div class="chrome-right">
+        <button id="searchTriggerBtn" class="pill pill-search" type="button" aria-label="Buscar pessoas, lugares e documentos">
+          <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.8" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10.7 10.7L14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          <span class="search-label">Buscar</span>
+          <kbd class="kbd">⌘K</kbd>
+        </button>
+        <button id="heraldryInfoBtn" class="pill pill-icon" type="button" title="Heráldica, Casas e Créditos" aria-label="Heráldica, Casas e Créditos">
+          <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.2L13 4v4c0 3.1-2.1 5.3-5 6.2C5.1 13.3 3 11.1 3 8V4l5-1.8z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- ================================================================
+         MAIN VIEWPORT STAGE (5 VIEWS)
+         ================================================================ -->
+    <main class="stage-root">
+      <!-- 1. TREE VIEW (RADIAL FAN CHART + CLASSIC PEDIGREE) -->
+      <section id="view-tree" class="view active" aria-label="Árvore Genealógica">
+        <canvas id="fanCanvas" aria-label="Leque genealógico radial de 22 gerações"></canvas>
+        <div id="pedigreeContainer" class="pedigree-wrap hidden"></div>
+        <div id="fanTooltip" class="fan-tooltip hidden" role="status" aria-live="polite"></div>
+        <div class="subtle-credit" aria-hidden="false">Feito por <strong>Luca Bustamante Corradi</strong></div>
+      </section>
+
+      <!-- 2. ARTIFACTS VIEW (GALLERY + TABLE) -->
+      <section id="view-artifacts" class="view" aria-label="Artefatos e Documentos Primários">
+        <div id="artifactsGallery" class="artifacts-gallery-stage"></div>
+        <div id="artifactsTableWrap" class="artifacts-table-wrap hidden"></div>
+      </section>
+
+      <!-- 3. TIMELINE VIEW (STORIES + ALL EVENTS) -->
+      <section id="view-timeline" class="view" aria-label="Linha do Tempo">
+        <div id="timelineContent" class="timeline-shell"></div>
+      </section>
+
+      <!-- 4. PLACES VIEW (INTERACTIVE MAP) -->
+      <section id="view-places" class="view" aria-label="Mapa de Lugares Históricos">
+        <div id="placesMap" class="places-map-canvas"></div>
+      </section>
+
+      <!-- 5. SUMMARY VIEW (EDITORIAL MONOGRAPH) -->
+      <section id="view-summary" class="view" aria-label="Resumo Histórico Ilustrado">
+        <nav id="chapterTicks" class="chapter-ticks" aria-label="Índice de capítulos"></nav>
+        <article id="summaryArticle" class="summary-article"></article>
+      </section>
+    </main>
+
+    <!-- ================================================================
+         FLOATING BOTTOM CHROME
+         ================================================================ -->
+    <nav class="chrome-bottom" aria-label="Visualizações e controles">
+      <div class="segmented-pill main-tabs" id="mainNavTabs" role="tablist">
+        <button class="seg-btn active" data-view="tree" role="tab" aria-selected="true">Árvore</button>
+        <button class="seg-btn" data-view="artifacts" role="tab" aria-selected="false">Artefatos</button>
+        <button class="seg-btn" data-view="timeline" role="tab" aria-selected="false"><span class="hide-xs">Linha do </span>Tempo</button>
+        <button class="seg-btn" data-view="places" role="tab" aria-selected="false">Lugares</button>
+        <button class="seg-btn" data-view="summary" role="tab" aria-selected="false">Resumo</button>
+      </div>
+
+      <!-- Contextual Bottom-Right Controls -->
+      <div class="chrome-bottom-right">
+        <!-- Tree controls -->
+        <div id="ctrl-tree" class="ctrl-group">
+          <div class="popover-anchor">
+            <button id="depthPillBtn" class="pill pill-sm" type="button">
+              <span id="depthLabel">22 gerações</span>
+              <svg class="chev" viewBox="0 0 16 16"><path d="M4.5 6.5L8 10l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <div id="depthPopover" class="popover popover-up hidden">
+              <button class="popover-item" data-depth="5">5 gerações <small>Núcleo próximo</small></button>
+              <button class="popover-item" data-depth="9">9 gerações <small>Séculos XIX–XX</small></button>
+              <button class="popover-item" data-depth="15">15 gerações <small>Período colonial</small></button>
+              <button class="popover-item active" data-depth="23">22 gerações <small>Completo · 1364–2026</small></button>
+            </div>
+          </div>
+
+          <div class="popover-anchor">
+            <button id="chartTypeBtn" class="pill pill-sm" type="button">
+              <span id="chartTypeLabel">Leque</span>
+              <svg class="chev" viewBox="0 0 16 16"><path d="M4.5 6.5L8 10l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <div id="chartTypePopover" class="popover popover-up hidden">
+              <button class="popover-item active" data-chart="fan">Leque radial <small>230° proporcional</small></button>
+              <button class="popover-item" data-chart="pedigree">Pedigree clássico <small>Lista expansível</small></button>
+              <div class="popover-divider"></div>
+              <a class="popover-item" href="grafo_genealogico.html">Grafo por 7 Casas <span class="ext-arrow">↗</span></a>
+            </div>
+          </div>
+
+          <div class="zoom-pill" id="treeZoomGroup">
+            <button id="treeZoomOut" class="zoom-btn" type="button" aria-label="Diminuir zoom">−</button>
+            <span id="treeZoomPct" class="zoom-readout">100%</span>
+            <button id="treeZoomIn" class="zoom-btn" type="button" aria-label="Aumentar zoom">+</button>
+          </div>
+          <button id="treeFitBtn" class="pill pill-icon-sm" type="button" title="Enquadrar árvore" aria-label="Enquadrar árvore">
+            <svg class="ico-sm" viewBox="0 0 16 16"><path d="M2.5 6V2.5H6M10 2.5h3.5V6M13.5 10v3.5H10M6 13.5H2.5V10" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+
+        <!-- Artifacts controls -->
+        <div id="ctrl-artifacts" class="ctrl-group hidden">
+          <div class="zoom-pill">
+            <button id="artZoomOut" class="zoom-btn" type="button" aria-label="Diminuir miniaturas">−</button>
+            <span id="artZoomPct" class="zoom-readout">100%</span>
+            <button id="artZoomIn" class="zoom-btn" type="button" aria-label="Aumentar miniaturas">+</button>
+          </div>
+          <button id="artFitBtn" class="pill pill-icon-sm" type="button" title="Restaurar escala" aria-label="Restaurar escala">
+            <svg class="ico-sm" viewBox="0 0 16 16"><path d="M2.5 6V2.5H6M10 2.5h3.5V6M13.5 10v3.5H10M6 13.5H2.5V10" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+
+        <!-- Timeline controls -->
+        <div id="ctrl-timeline" class="ctrl-group hidden">
+          <div class="zoom-pill">
+            <button id="tlZoomOut" class="zoom-btn" type="button" aria-label="Diminuir escala">−</button>
+            <span id="tlZoomPct" class="zoom-readout">100%</span>
+            <button id="tlZoomIn" class="zoom-btn" type="button" aria-label="Aumentar escala">+</button>
+          </div>
+          <button id="tlTopBtn" class="pill pill-icon-sm" type="button" title="Voltar ao início (1364)" aria-label="Voltar ao início">
+            <svg class="ico-sm" viewBox="0 0 16 16"><path d="M8 12.5V3.5M4.5 7L8 3.5 11.5 7" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+
+        <!-- Places controls -->
+        <div id="ctrl-places" class="ctrl-group hidden">
+          <div class="popover-anchor">
+            <button id="eraPillBtn" class="pill pill-sm" type="button">
+              <span id="eraLabel">Todos os anos</span>
+              <svg class="chev" viewBox="0 0 16 16"><path d="M4.5 6.5L8 10l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <div id="eraPopover" class="popover popover-up hidden">
+              <button class="popover-item active" data-era="all">Todos os anos <small>1364–2026</small></button>
+              <button class="popover-item" data-era="1364-1699">1364–1699 <small>Origens europeias &amp; quinhentistas</small></button>
+              <button class="popover-item" data-era="1700-1799">1700–1799 <small>Minas Gerais colonial</small></button>
+              <button class="popover-item" data-era="1800-1899">1800–1899 <small>Império &amp; imigração</small></button>
+              <button class="popover-item" data-era="1900-2026">1900–2026 <small>Itaúna contemporânea</small></button>
+            </div>
+          </div>
+          <div class="zoom-pill">
+            <button id="mapZoomOut" class="zoom-btn" type="button" aria-label="Afastar mapa">−</button>
+            <span id="mapZoomReadout" class="zoom-readout">3x</span>
+            <button id="mapZoomIn" class="zoom-btn" type="button" aria-label="Aproximar mapa">+</button>
+          </div>
+          <button id="mapFitBtn" class="pill pill-icon-sm" type="button" title="Ver Atlântico completo" aria-label="Ver Atlântico completo">
+            <svg class="ico-sm" viewBox="0 0 16 16"><path d="M2.5 6V2.5H6M10 2.5h3.5V6M13.5 10v3.5H10M6 13.5H2.5V10" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+
+        <!-- Summary controls -->
+        <div id="ctrl-summary" class="ctrl-group hidden">
+          <div class="popover-anchor">
+            <button id="downloadsBtn" class="pill pill-sm" type="button">
+              <svg class="ico-sm" viewBox="0 0 16 16"><path d="M8 2.5v7.5m0 0l-3-3m3 3l3-3M3 13h10" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span>Downloads</span>
+              <svg class="chev" viewBox="0 0 16 16"><path d="M4.5 6.5L8 10l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <div id="downloadsPopover" class="popover popover-up hidden">
+              <a class="popover-item" href="00_master/arvore_mestra.ged" download>GEDCOM 5.5.1 <small>.ged</small></a>
+              <a class="popover-item" href="00_master/database.json" download>Banco de Dados <small>.json</small></a>
+              <a class="popover-item" href="RELATORIO_GENEALOGICO.md" download>Relatório Histórico <small>.md</small></a>
+              <div class="popover-divider"></div>
+              <button class="popover-item" id="printSummaryBtn" type="button">Imprimir / Salvar PDF</button>
+              <a class="popover-item" href="https://github.com/iron-corr/genealogia" target="_blank" rel="noopener">Repositório GitHub <span class="ext-arrow">↗</span></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- ================================================================
+         FLOATING RIGHT-HAND PERSON DRAWER
+         ================================================================ -->
+    <aside id="personDrawer" class="floating-drawer closed" aria-label="Detalhes da pessoa">
+      <div class="drawer-topbar">
+        <span class="drawer-eyebrow" id="personDrawerEyebrow">ANCESTRAL</span>
+        <button id="closePersonDrawer" class="icon-close" type="button" aria-label="Fechar ficha">×</button>
+      </div>
+      <div id="personDrawerBody" class="drawer-scroll"></div>
+    </aside>
+
+    <!-- ================================================================
+         FLOATING RIGHT-HAND PLACE DRAWER
+         ================================================================ -->
+    <aside id="placeDrawer" class="floating-drawer closed" aria-label="Detalhes do lugar">
+      <div class="drawer-topbar">
+        <span class="drawer-eyebrow" id="placeDrawerEyebrow">LUGAR HISTÓRICO</span>
+        <button id="closePlaceDrawer" class="icon-close" type="button" aria-label="Fechar lugar">×</button>
+      </div>
+      <div id="placeDrawerBody" class="drawer-scroll"></div>
+    </aside>
+
+    <!-- ================================================================
+         DARK ARCHIVAL ARTIFACT LIGHTBOX
+         ================================================================ -->
+    <div id="artifactLightbox" class="lightbox hidden" role="dialog" aria-modal="true" aria-label="Visualizador de artefato">
+      <div class="lb-top">
+        <div class="lb-date" id="lbDate">02/05/1888</div>
+        <div class="lb-top-actions">
+          <button id="lbToggleInfo" class="lb-circle active" type="button" title="Mostrar ou ocultar painel de análise" aria-label="Painel de análise">i</button>
+          <button id="lbClose" class="lb-circle" type="button" title="Fechar (Esc)" aria-label="Fechar">×</button>
+        </div>
+      </div>
+
+      <div class="lb-main">
+        <div class="lb-stage" id="lbStage">
+          <button id="lbPrev" class="lb-nav lb-prev" type="button" aria-label="Documento anterior">‹</button>
+          <div class="lb-img-wrap" id="lbImgWrap">
+            <img id="lbImg" src="" alt="" draggable="false" />
+          </div>
+          <button id="lbNext" class="lb-nav lb-next" type="button" aria-label="Próximo documento">›</button>
+
+          <div class="lb-caption-bar">
+            <div class="lb-caption-text">
+              <div class="lb-caption-title" id="lbCaptionTitle"></div>
+              <div class="lb-caption-sub" id="lbCaptionSub"></div>
+            </div>
+            <div class="lb-zoom-pill">
+              <button id="lbZoomOut" type="button" aria-label="Diminuir zoom">−</button>
+              <span id="lbZoomPct">100%</span>
+              <button id="lbZoomIn" type="button" aria-label="Aumentar zoom">+</button>
+            </div>
+          </div>
+        </div>
+
+        <aside id="lbSidebar" class="lb-sidebar">
+          <div id="lbSidebarContent" class="lb-sidebar-scroll"></div>
+        </aside>
+      </div>
     </div>
-  </header>
 
-  <section class="hero">
-    <div class="wrap">
-      <div class="eyebrow">Arquivo Histórico &amp; Genealogia Documental (Padrão GPS)</div>
-      <h1>História e Raízes das Famílias Corradi &amp; Bustamante</h1>
-      <p class="lead">
-        Uma jornada documentada de <strong>662 anos</strong> conectando Itaúna (MG) às montanhas dos
-        <em>XIII Comuni Cimbri</em> sob o Império Austríaco (Verona), às Astúrias medievais (1364),
-        à Antuérpia flamenga (1643) e aos solares portugueses do Minho, Porto e Ilha da Madeira.
-      </p>
-      <p style="margin:4px 0 10px;font-size:14px;color:var(--muted);">Pesquisa e site feitos por <strong style="color:var(--fg);">Luca Bustamante Corradi</strong></p>
-      <div class="flag-bar"><span class="flag-pill"><svg class="flag-svg" width="18" height="12" viewBox="0 0 24 16" role="img" aria-label="Espanha (Astúrias/Cantábria)"><title>Espanha (Astúrias/Cantábria)</title><rect width="24" height="4" y="0" fill="#aa151b"/><rect width="24" height="8" y="4" fill="#f1bf00"/><rect width="24" height="4" y="12" fill="#aa151b"/><rect x="5" y="6" width="3.2" height="4" rx="0.6" fill="#aa151b"/></svg> Espanha</span><span class="flag-pill"><svg class="flag-svg" width="18" height="12" viewBox="0 0 24 16" role="img" aria-label="Portugal (Minho/Porto/Lisboa/Madeira)"><title>Portugal (Minho/Porto/Lisboa/Madeira)</title><rect width="9.6" height="16" x="0" fill="#006600"/><rect width="14.4" height="16" x="9.6" fill="#ff0000"/><circle cx="9.6" cy="8" r="3.2" fill="#ffff00" stroke="#b45309" stroke-width="0.6"/><rect x="8.3" y="6.6" width="2.6" height="2.8" rx="0.5" fill="#fff" stroke="#cc0000" stroke-width="0.6"/></svg> Portugal</span><span class="flag-pill"><svg class="flag-svg" width="18" height="12" viewBox="0 0 24 16" role="img" aria-label="Flandres / Bélgica (Antuérpia)"><title>Flandres / Bélgica (Antuérpia)</title><rect width="8" height="16" x="0" fill="#111111"/><rect width="8" height="16" x="8" fill="#fae042"/><rect width="8" height="16" x="16" fill="#ed2939"/></svg> Bélgica</span><span class="flag-pill"><svg class="flag-svg" width="18" height="12" viewBox="0 0 24 16" role="img" aria-label="Império Austríaco (Lombardo-Vêneto / Tirol)"><title>Império Austríaco (Lombardo-Vêneto / Tirol)</title><rect width="24" height="5.33" y="0" fill="#ed2939"/><rect width="24" height="5.34" y="5.33" fill="#ffffff"/><rect width="24" height="5.33" y="10.67" fill="#ed2939"/></svg> Áustria (Imp.)</span><span class="flag-pill"><svg class="flag-svg" width="18" height="12" viewBox="0 0 24 16" role="img" aria-label="Itália (Vêneto / Gênova pós-1866)"><title>Itália (Vêneto / Gênova pós-1866)</title><rect width="8" height="16" x="0" fill="#009246"/><rect width="8" height="16" x="8" fill="#ffffff"/><rect width="8" height="16" x="16" fill="#ce2b37"/></svg> Itália</span><span class="flag-pill"><svg class="flag-svg" width="18" height="12" viewBox="0 0 24 16" role="img" aria-label="Brasil (SP / RJ / Minas Gerais)"><title>Brasil (SP / RJ / Minas Gerais)</title><rect width="24" height="16" fill="#009c3b"/><polygon points="12,2 22,8 12,14 2,8" fill="#ffdf00"/><circle cx="12" cy="8" r="3.4" fill="#002776"/><path d="M8.8,7.4 Q12,6.4 15.2,8.4" stroke="#fff" stroke-width="0.9" fill="none"/></svg> Brasil</span></div>
-      <div class="nav-links">
-        <a href="grafo_genealogico.html" class="btn primary">Explorar o Grafo &amp; Heráldica →</a>
-        <a href="visualizacao_arvore.html" class="btn">Abrir Navegador de Dossiês</a>
-        <a href="relatorio.html" class="btn">Ler Relatório Executivo</a>
-      </div>
-
-      <div class="stats">
-        <div class="stat"><div class="stat-v">249</div><div class="stat-l">Ancestrais mapeados (78 confirmados)</div></div>
-        <div class="stat"><div class="stat-v">22</div><div class="stat-l">Gerações documentadas (1364–2026)</div></div>
-        <div class="stat"><div class="stat-v">127</div><div class="stat-l">Núcleos familiares estruturados</div></div>
-        <div class="stat"><div class="stat-v">7</div><div class="stat-l">Grandes Casas ascendentes</div></div>
-        <div class="stat"><div class="stat-v">36</div><div class="stat-l">Fontes primárias e arquivísticas</div></div>
-        <div class="stat"><div class="stat-v">6</div><div class="stat-l">Países &amp; soberanias históricas</div></div>
+    <!-- ================================================================
+         COMMAND PALETTE SEARCH MODAL (⌘K)
+         ================================================================ -->
+    <div id="searchModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="Busca global">
+      <div class="search-dialog">
+        <div class="search-input-row">
+          <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.8" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10.7 10.7L14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          <input id="globalSearchInput" type="search" placeholder="Buscar por ancestral, cidade, documento ou ano..." autocomplete="off" />
+          <button id="closeSearchModal" class="kbd-btn" type="button">Esc</button>
+        </div>
+        <div id="searchResults" class="search-results"></div>
       </div>
     </div>
-  </section>
 
-  <section class="block">
-    <div class="wrap">
-      <h2>Explore o Acervo Familiar</h2>
-      <p class="sub">Escolha a melhor forma de navegar pela árvore no computador ou celular.</p>
-      <div class="cta-grid">
-        <a href="grafo_genealogico.html" class="cta-card">
-          <span class="tag">Visualização Principal</span>
-          <h3>Atlas &amp; Grafo Interativo por Casas</h3>
-          <p>Nós flutuantes divididos em 7 faixas ascendentes limpas, escudos heráldicos clicáveis, bandeirinhas por geração, mapa Europa ↔ Brasil (1364–2026) e mitos fundacionais.</p>
-          <span class="btn primary" style="align-self:flex-start;">Abrir Grafo Interativo →</span>
-        </a>
-        <a href="visualizacao_arvore.html" class="cta-card">
-          <span class="tag">Pesquisa &amp; Provas GPS</span>
-          <h3>Árvore Completa &amp; Dossiês</h3>
-          <p>Busque qualquer um dos 249 indivíduos por nome, geração, ramo ou cidade; consulte eventos, notas críticas, conflitos resolvidos e citações exatas de fontes.</p>
-          <span class="btn" style="align-self:flex-start;">Abrir Navegador de Fichas →</span>
-        </a>
-        <a href="relatorio.html" class="cta-card">
-          <span class="tag">Leitura &amp; Impressão PDF</span>
-          <h3>Relatório Histórico Narrativo</h3>
-          <p>A narrativa completa por ramo familiar: a chegada no Vapor <em>Tibet</em> (02/05/1888), o legado médico do Dr. Antônio Bustamante em Itaúna, os Fortes Bustamante (1364) e os Caldeira Brant.</p>
-          <span class="btn" style="align-self:flex-start;">Ler Relatório Completo →</span>
-        </a>
+    <!-- ================================================================
+         HERALDRY, HOUSES & CREDITS MODAL
+         ================================================================ -->
+    <div id="heraldryModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="Heráldica, Casas e Créditos">
+      <div class="heraldry-dialog">
+        <div class="drawer-topbar">
+          <span class="drawer-eyebrow">HERÁLDICA, CASAS &amp; CRÉDITOS GPS</span>
+          <button id="closeHeraldryModal" class="icon-close" type="button" aria-label="Fechar">×</button>
+        </div>
+        <div id="heraldryModalBody" class="heraldry-scroll"></div>
       </div>
     </div>
-  </section>
+  </div>
 
-  <section class="block" style="padding-top:8px;">
-    <div class="wrap">
-      <h2>As 7 Casas Ascendentes &amp; Heráldica</h2>
-      <p class="sub">Clique em qualquer Casa para abrir o grafo interativo com os brasões detalhados, mitos fundacionais e avaliação crítica GPS.</p>
-      <div class="houses-grid">
-        
-          <a href="grafo_genealogico.html" class="house-card" style="border-top:4px solid #1d4ed8;">
-            <div class="house-top">
-              <svg width="52" height="58" viewBox="0 0 64 72" style="flex-shrink:0;filter:drop-shadow(0 2px 4px rgba(0,0,0,0.2));"><defs><clipPath id="idx_sh_corradi"><path d="M8,6 H56 V34 C56,50 42,60 32,66 C22,60 8,50 8,34 Z"/></clipPath></defs><g clip-path="url(#idx_sh_corradi)">
-          <rect x="6" y="4" width="52" height="64" fill="#1e3a8a"/>
-          <path d="M12,10 H52 V14 H48 V20 H44 V14 H34 V20 H30 V14 H20 V20 H16 V14 H12 Z" fill="#dc2626"/>
-          <g fill="#facc15"><circle cx="25" cy="17" r="2.2"/><path d="M25,13 L27,18 L23,18 Z"/><circle cx="39" cy="17" r="2.2"/><path d="M39,13 L41,18 L37,18 Z"/></g>
-          <line x1="8" y1="22" x2="56" y2="22" stroke="#facc15" stroke-width="1"/>
-          <path d="M22,34 C22,30 17,30 17,34 C17,38 22,41 22,42 C22,41 27,38 27,34 C27,30 22,30 22,34 Z" fill="#dc2626" stroke="#fde047" stroke-width="0.7"/>
-          <path d="M35,56 L33,47 L28,44 L29,39 L26,36 L30,34 L33,29 C35,27 40,28 40,32 C40,34 38,36 39,39 L44,44 L47,36 C49,33 52,35 50,39 L46,48 L43,56 L39,55 L40,49 L37,49 L38,56 Z" fill="#facc15" stroke="#92400e" stroke-width="0.7"/>
-        </g><path d="M8,6 H56 V34 C56,50 42,60 32,66 C22,60 8,50 8,34 Z" fill="none" stroke="#b45309" stroke-width="2.4"/></svg>
-              <div>
-                <h3>Casa Corradi &amp; Corlaiti</h3>
-                <p class="muted xs">Roverè Veronese (XIII Comuni Cimbri / Áustria → Itália → MG)</p>
-                <div class="flag-row"><svg class="flag-svg" width="16" height="11" viewBox="0 0 24 16" role="img" aria-label="Império Austríaco (Lombardo-Vêneto / Tirol)"><title>Império Austríaco (Lombardo-Vêneto / Tirol)</title><rect width="24" height="5.33" y="0" fill="#ed2939"/><rect width="24" height="5.34" y="5.33" fill="#ffffff"/><rect width="24" height="5.33" y="10.67" fill="#ed2939"/></svg><svg class="flag-svg" width="16" height="11" viewBox="0 0 24 16" role="img" aria-label="Itália (Vêneto / Gênova pós-1866)"><title>Itália (Vêneto / Gênova pós-1866)</title><rect width="8" height="16" x="0" fill="#009246"/><rect width="8" height="16" x="8" fill="#ffffff"/><rect width="8" height="16" x="16" fill="#ce2b37"/></svg><svg class="flag-svg" width="16" height="11" viewBox="0 0 24 16" role="img" aria-label="Brasil (SP / RJ / Minas Gerais)"><title>Brasil (SP / RJ / Minas Gerais)</title><rect width="24" height="16" fill="#009c3b"/><polygon points="12,2 22,8 12,14 2,8" fill="#ffdf00"/><circle cx="12" cy="8" r="3.4" fill="#002776"/><path d="M8.8,7.4 Q12,6.4 15.2,8.4" stroke="#fff" stroke-width="0.9" fill="none"/></svg></div>
-              </div>
-            </div>
-            <p class="xs muted house-route">🇦🇹 Império Austríaco (Roverè Veronese / XIII Comuni Cimbri, c.1800–1866) → 🇮🇹 Reino da Itália (Verona / Gênova, 1866–1888) → 🇧🇷 Rio de Janeiro (Vapor Tibet, 02/05/1888) → Carandaí / Itabirito → Itaúna (MG)</p>
-          </a>
-        
-          <a href="grafo_genealogico.html" class="house-card" style="border-top:4px solid #475569;">
-            <div class="house-top">
-              <svg width="52" height="58" viewBox="0 0 64 72" style="flex-shrink:0;filter:drop-shadow(0 2px 4px rgba(0,0,0,0.2));"><defs><clipPath id="idx_sh_oliveira_nog"><path d="M8,6 H56 V34 C56,50 42,60 32,66 C22,60 8,50 8,34 Z"/></clipPath></defs><g clip-path="url(#idx_sh_oliveira_nog)">
-          <rect x="6" y="4" width="52" height="64" fill="#991b1b"/>
-          <path d="M32,46 C27,48 22,52 19,56 M32,46 C32,51 32,55 32,59 M32,46 C37,48 42,52 45,56" stroke="#d97706" stroke-width="2.5" stroke-linecap="round" fill="none"/>
-          <rect x="29.5" y="34" width="5" height="14" fill="#92400e"/>
-          <circle cx="32" cy="24" r="11" fill="#15803d" stroke="#bbf7d0" stroke-width="0.7"/>
-          <circle cx="22" cy="29" r="7.5" fill="#166534"/><circle cx="42" cy="29" r="7.5" fill="#166534"/>
-          <g fill="#facc15"><circle cx="26" cy="22" r="1.8"/><circle cx="35" cy="19" r="1.8"/><circle cx="39" cy="28" r="1.8"/><circle cx="23" cy="30" r="1.8"/><circle cx="32" cy="28" r="1.8"/></g>
-        </g><path d="M8,6 H56 V34 C56,50 42,60 32,66 C22,60 8,50 8,34 Z" fill="none" stroke="#b45309" stroke-width="2.4"/></svg>
-              <div>
-                <h3>Casa Oliveira &amp; Nogueira</h3>
-                <p class="muted xs">Raízes Luso-Mineiras em Itaúna (MG)</p>
-                <div class="flag-row"><svg class="flag-svg" width="16" height="11" viewBox="0 0 24 16" role="img" aria-label="Portugal (Minho/Porto/Lisboa/Madeira)"><title>Portugal (Minho/Porto/Lisboa/Madeira)</title><rect width="9.6" height="16" x="0" fill="#006600"/><rect width="14.4" height="16" x="9.6" fill="#ff0000"/><circle cx="9.6" cy="8" r="3.2" fill="#ffff00" stroke="#b45309" stroke-width="0.6"/><rect x="8.3" y="6.6" width="2.6" height="2.8" rx="0.5" fill="#fff" stroke="#cc0000" stroke-width="0.6"/></svg><svg class="flag-svg" width="16" height="11" viewBox="0 0 24 16" role="img" aria-label="Brasil (SP / RJ / Minas Gerais)"><title>Brasil (SP / RJ / Minas Gerais)</title><rect width="24" height="16" fill="#009c3b"/><polygon points="12,2 22,8 12,14 2,8" fill="#ffdf00"/><circle cx="12" cy="8" r="3.4" fill="#002776"/><path d="M8.8,7.4 Q12,6.4 15.2,8.4" stroke="#fff" stroke-width="0.9" fill="none"/></svg></div>
-              </div>
-            </div>
-            <p class="xs muted house-route">🇵🇹 Tradição luso-minhota → 🇧🇷 Sant&#x27;Ana de São João Acima / Itaúna (MG, séc. XIX–XXI)</p>
-          </a>
-        
-          <a href="grafo_genealogico.html" class="house-card" style="border-top:4px solid #15803d;">
-            <div class="house-top">
-              <svg width="52" height="58" viewBox="0 0 64 72" style="flex-shrink:0;filter:drop-shadow(0 2px 4px rgba(0,0,0,0.2));"><defs><clipPath id="idx_sh_faria"><path d="M8,6 H56 V34 C56,50 42,60 32,66 C22,60 8,50 8,34 Z"/></clipPath></defs><g clip-path="url(#idx_sh_faria)">
-          <rect x="6" y="4" width="52" height="64" fill="#b91c1c"/>
-          <g fill="#f8fafc" stroke="#475569" stroke-width="0.4">
-            <path d="M18,12 L20,17 L16,17 Z M15,16 H21 M18,17 L18,21"/>
-            <path d="M32,10 L34,15 L30,15 Z M29,14 H35 M32,15 L32,19"/>
-            <path d="M46,12 L48,17 L44,17 Z M43,16 H49 M46,17 L46,21"/>
-            <path d="M15,34 L17,39 L13,39 Z M12,38 H18 M15,39 L15,43"/>
-            <path d="M49,34 L51,39 L47,39 Z M46,38 H52 M49,39 L49,43"/>
-          </g>
-          <path d="M23,28 H27 V24 H30 V28 H34 V24 H37 V28 H41 V54 H23 Z" fill="#f1f5f9" stroke="#1e293b" stroke-width="1"/>
-          <path d="M29,54 V44 C29,41 35,41 35,44 V54 Z" fill="#1e293b"/>
-          <rect x="26.5" y="33" width="3" height="4.5" fill="#1e293b"/><rect x="34.5" y="33" width="3" height="4.5" fill="#1e293b"/>
-        </g><path d="M8,6 H56 V34 C56,50 42,60 32,66 C22,60 8,50 8,34 Z" fill="none" stroke="#b45309" stroke-width="2.4"/></svg>
-              <div>
-                <h3>Casa Faria Sodré &amp; Paulistas</h3>
-                <p class="muted xs">Braga &amp; Madeira (c.1470) → São Vicente → Pitangui → Itaúna</p>
-                <div class="flag-row"><svg class="flag-svg" width="16" height="11" viewBox="0 0 24 16" role="img" aria-label="Portugal (Minho/Porto/Lisboa/Madeira)"><title>Portugal (Minho/Porto/Lisboa/Madeira)</title><rect width="9.6" height="16" x="0" fill="#006600"/><rect width="14.4" height="16" x="9.6" fill="#ff0000"/><circle cx="9.6" cy="8" r="3.2" fill="#ffff00" stroke="#b45309" stroke-width="0.6"/><rect x="8.3" y="6.6" width="2.6" height="2.8" rx="0.5" fill="#fff" stroke="#cc0000" stroke-width="0.6"/></svg><svg class="flag-svg" width="16" height="11" viewBox="0 0 24 16" role="img" aria-label="Brasil (SP / RJ / Minas Gerais)"><title>Brasil (SP / RJ / Minas Gerais)</title><rect width="24" height="16" fill="#009c3b"/><polygon points="12,2 22,8 12,14 2,8" fill="#ffdf00"/><circle cx="12" cy="8" r="3.4" fill="#002776"/><path d="M8.8,7.4 Q12,6.4 15.2,8.4" stroke="#fff" stroke-width="0.9" fill="none"/></svg></div>
-              </div>
-            </div>
-            <p class="xs muted house-route">🇵🇹 Braga / Funchal (Madeira) / Abrantes (c.1470–1580) → 🇧🇷 São Vicente / Vila de São Paulo / Mogi (1560–1720) → Pitangui / Igaratinga → Itaúna (MG)</p>
-          </a>
-        
-          <a href="grafo_genealogico.html" class="house-card" style="border-top:4px solid #6d28d9;">
-            <div class="house-top">
-              <svg width="52" height="58" viewBox="0 0 64 72" style="flex-shrink:0;filter:drop-shadow(0 2px 4px rgba(0,0,0,0.2));"><defs><clipPath id="idx_sh_cabral"><path d="M8,6 H56 V34 C56,50 42,60 32,66 C22,60 8,50 8,34 Z"/></clipPath></defs><g clip-path="url(#idx_sh_cabral)">
-          <rect x="6" y="4" width="52" height="64" fill="#f1f5f9"/>
-          <g fill="#7e22ce" stroke="#4c1d95" stroke-width="0.6">
-            <path d="M18,26 C21,22 25,22 28,24 H42 C45,24 46,27 44,29 L45,35 H42 L41,30 H27 L25,35 H22 L23,29 L18,27 Z"/>
-            <path d="M20,23 C18,18 22,16 24,20" fill="none" stroke="#4c1d95" stroke-width="1.6"/>
-            <path d="M19,44 C22,40 26,40 29,42 H41 C44,42 45,45 43,47 L44,53 H41 L40,48 H28 L26,53 H23 L24,47 L19,45 Z"/>
-            <path d="M21,41 C19,36 23,34 25,38" fill="none" stroke="#4c1d95" stroke-width="1.6"/>
-          </g>
-        </g><path d="M8,6 H56 V34 C56,50 42,60 32,66 C22,60 8,50 8,34 Z" fill="none" stroke="#b45309" stroke-width="2.4"/></svg>
-              <div>
-                <h3>Casa Cabral &amp; Mattos Pimenta</h3>
-                <p class="muted xs">Campanhã / Porto (1645) → Campos (RJ) → Itaúna</p>
-                <div class="flag-row"><svg class="flag-svg" width="16" height="11" viewBox="0 0 24 16" role="img" aria-label="Portugal (Minho/Porto/Lisboa/Madeira)"><title>Portugal (Minho/Porto/Lisboa/Madeira)</title><rect width="9.6" height="16" x="0" fill="#006600"/><rect width="14.4" height="16" x="9.6" fill="#ff0000"/><circle cx="9.6" cy="8" r="3.2" fill="#ffff00" stroke="#b45309" stroke-width="0.6"/><rect x="8.3" y="6.6" width="2.6" height="2.8" rx="0.5" fill="#fff" stroke="#cc0000" stroke-width="0.6"/></svg><svg class="flag-svg" width="16" height="11" viewBox="0 0 24 16" role="img" aria-label="Brasil (SP / RJ / Minas Gerais)"><title>Brasil (SP / RJ / Minas Gerais)</title><rect width="24" height="16" fill="#009c3b"/><polygon points="12,2 22,8 12,14 2,8" fill="#ffdf00"/><circle cx="12" cy="8" r="3.4" fill="#002776"/><path d="M8.8,7.4 Q12,6.4 15.2,8.4" stroke="#fff" stroke-width="0.9" fill="none"/></svg></div>
-              </div>
-            </div>
-            <p class="xs muted house-route">🇵🇹 Campanhã / Porto (1645–1760) → 🇧🇷 Campos dos Goytacazes (RJ, séc. XVIII–XIX) → Itaúna (MG)</p>
-          </a>
-        
-          <a href="grafo_genealogico.html" class="house-card" style="border-top:4px solid #9f1239;">
-            <div class="house-top">
-              <svg width="52" height="58" viewBox="0 0 64 72" style="flex-shrink:0;filter:drop-shadow(0 2px 4px rgba(0,0,0,0.2));"><defs><clipPath id="idx_sh_bustamante"><path d="M8,6 H56 V34 C56,50 42,60 32,66 C22,60 8,50 8,34 Z"/></clipPath></defs><g clip-path="url(#idx_sh_bustamante)"><rect x="6" y="4" width="52" height="64" fill="#facc15"/><rect x="8" y="6" width="48" height="12" fill="#1d4ed8"/><path d="M32,8 L34.5,13 L29.5,13 Z M28,12.5 H36 M32,13 L32,16.5" fill="#facc15" stroke="#facc15" stroke-width="1"/><circle cx="20" cy="24" r="3.4" fill="#1d4ed8" stroke="#1e3a8a" stroke-width="0.6"/><circle cx="20" cy="33" r="3.4" fill="#1d4ed8" stroke="#1e3a8a" stroke-width="0.6"/><circle cx="20" cy="42" r="3.4" fill="#1d4ed8" stroke="#1e3a8a" stroke-width="0.6"/><circle cx="20" cy="51" r="3.4" fill="#1d4ed8" stroke="#1e3a8a" stroke-width="0.6"/><circle cx="32" cy="22" r="3.4" fill="#1d4ed8" stroke="#1e3a8a" stroke-width="0.6"/><circle cx="32" cy="31" r="3.4" fill="#1d4ed8" stroke="#1e3a8a" stroke-width="0.6"/><circle cx="32" cy="40" r="3.4" fill="#1d4ed8" stroke="#1e3a8a" stroke-width="0.6"/><circle cx="32" cy="49" r="3.4" fill="#1d4ed8" stroke="#1e3a8a" stroke-width="0.6"/><circle cx="32" cy="58" r="3.4" fill="#1d4ed8" stroke="#1e3a8a" stroke-width="0.6"/><circle cx="44" cy="24" r="3.4" fill="#1d4ed8" stroke="#1e3a8a" stroke-width="0.6"/><circle cx="44" cy="33" r="3.4" fill="#1d4ed8" stroke="#1e3a8a" stroke-width="0.6"/><circle cx="44" cy="42" r="3.4" fill="#1d4ed8" stroke="#1e3a8a" stroke-width="0.6"/><circle cx="44" cy="51" r="3.4" fill="#1d4ed8" stroke="#1e3a8a" stroke-width="0.6"/></g><path d="M8,6 H56 V34 C56,50 42,60 32,66 C22,60 8,50 8,34 Z" fill="none" stroke="#b45309" stroke-width="2.4"/></svg>
-              <div>
-                <h3>Casa Fortes Bustamante</h3>
-                <p class="muted xs">Astúrias / Cantábria (1364) → Portugal → Barbacena → Itaúna</p>
-                <div class="flag-row"><svg class="flag-svg" width="16" height="11" viewBox="0 0 24 16" role="img" aria-label="Espanha (Astúrias/Cantábria)"><title>Espanha (Astúrias/Cantábria)</title><rect width="24" height="4" y="0" fill="#aa151b"/><rect width="24" height="8" y="4" fill="#f1bf00"/><rect width="24" height="4" y="12" fill="#aa151b"/><rect x="5" y="6" width="3.2" height="4" rx="0.6" fill="#aa151b"/></svg><svg class="flag-svg" width="16" height="11" viewBox="0 0 24 16" role="img" aria-label="Portugal (Minho/Porto/Lisboa/Madeira)"><title>Portugal (Minho/Porto/Lisboa/Madeira)</title><rect width="9.6" height="16" x="0" fill="#006600"/><rect width="14.4" height="16" x="9.6" fill="#ff0000"/><circle cx="9.6" cy="8" r="3.2" fill="#ffff00" stroke="#b45309" stroke-width="0.6"/><rect x="8.3" y="6.6" width="2.6" height="2.8" rx="0.5" fill="#fff" stroke="#cc0000" stroke-width="0.6"/></svg><svg class="flag-svg" width="16" height="11" viewBox="0 0 24 16" role="img" aria-label="Brasil (SP / RJ / Minas Gerais)"><title>Brasil (SP / RJ / Minas Gerais)</title><rect width="24" height="16" fill="#009c3b"/><polygon points="12,2 22,8 12,14 2,8" fill="#ffdf00"/><circle cx="12" cy="8" r="3.4" fill="#002776"/><path d="M8.8,7.4 Q12,6.4 15.2,8.4" stroke="#fff" stroke-width="0.9" fill="none"/></svg></div>
-              </div>
-            </div>
-            <p class="xs muted house-route">🇪🇸 Astúrias &amp; Cantábria (Cangas del Narcea, Navia, Andés, 1364–1600) → 🇵🇹 Portugal (séc. XVII) → 🇧🇷 Barbacena / Borda do Campo (MG) → Itanhandu → Itaúna (Dr. Antônio Bustamante)</p>
-          </a>
-        
-          <a href="grafo_genealogico.html" class="house-card" style="border-top:4px solid #b45309;">
-            <div class="house-top">
-              <svg width="52" height="58" viewBox="0 0 64 72" style="flex-shrink:0;filter:drop-shadow(0 2px 4px rgba(0,0,0,0.2));"><defs><clipPath id="idx_sh_mendes_nog"><path d="M8,6 H56 V34 C56,50 42,60 32,66 C22,60 8,50 8,34 Z"/></clipPath></defs><g clip-path="url(#idx_sh_mendes_nog)"><rect x="6" y="4" width="52" height="64" fill="#facc15"/><g transform="rotate(4 32 32)"><rect x="-9.0" y="-16.0" width="7.5" height="7.5" fill="#15803d"/><rect x="-16.5" y="-9.0" width="7.5" height="7.5" fill="#f8fafc"/><rect x="-1.5" y="-8.5" width="7.5" height="7.5" fill="#f8fafc"/><rect x="-9.0" y="-1.5" width="7.5" height="7.5" fill="#15803d"/><rect x="6.0" y="-1.0" width="7.5" height="7.5" fill="#15803d"/><rect x="-1.5" y="6.0" width="7.5" height="7.5" fill="#f8fafc"/><rect x="13.5" y="6.5" width="7.5" height="7.5" fill="#f8fafc"/><rect x="6.0" y="13.5" width="7.5" height="7.5" fill="#15803d"/><rect x="21.0" y="14.0" width="7.5" height="7.5" fill="#15803d"/><rect x="13.5" y="21.0" width="7.5" height="7.5" fill="#f8fafc"/><rect x="28.5" y="21.5" width="7.5" height="7.5" fill="#f8fafc"/><rect x="21.0" y="28.5" width="7.5" height="7.5" fill="#15803d"/><rect x="36.0" y="29.0" width="7.5" height="7.5" fill="#15803d"/><rect x="28.5" y="36.0" width="7.5" height="7.5" fill="#f8fafc"/><rect x="43.5" y="36.5" width="7.5" height="7.5" fill="#f8fafc"/><rect x="36.0" y="43.5" width="7.5" height="7.5" fill="#15803d"/><rect x="51.0" y="44.0" width="7.5" height="7.5" fill="#15803d"/><rect x="43.5" y="51.0" width="7.5" height="7.5" fill="#f8fafc"/><rect x="58.5" y="51.5" width="7.5" height="7.5" fill="#f8fafc"/><rect x="51.0" y="58.5" width="7.5" height="7.5" fill="#15803d"/></g><line x1="8" y1="8" x2="56" y2="56" stroke="#dc2626" stroke-width="3.6"/></g><path d="M8,6 H56 V34 C56,50 42,60 32,66 C22,60 8,50 8,34 Z" fill="none" stroke="#b45309" stroke-width="2.4"/></svg>
-              <div>
-                <h3>Casa Nogueira de Faria / Mendes</h3>
-                <p class="muted xs">Tradição Minhota → Praça João Nogueira, Itaúna (MG)</p>
-                <div class="flag-row"><svg class="flag-svg" width="16" height="11" viewBox="0 0 24 16" role="img" aria-label="Portugal (Minho/Porto/Lisboa/Madeira)"><title>Portugal (Minho/Porto/Lisboa/Madeira)</title><rect width="9.6" height="16" x="0" fill="#006600"/><rect width="14.4" height="16" x="9.6" fill="#ff0000"/><circle cx="9.6" cy="8" r="3.2" fill="#ffff00" stroke="#b45309" stroke-width="0.6"/><rect x="8.3" y="6.6" width="2.6" height="2.8" rx="0.5" fill="#fff" stroke="#cc0000" stroke-width="0.6"/></svg><svg class="flag-svg" width="16" height="11" viewBox="0 0 24 16" role="img" aria-label="Brasil (SP / RJ / Minas Gerais)"><title>Brasil (SP / RJ / Minas Gerais)</title><rect width="24" height="16" fill="#009c3b"/><polygon points="12,2 22,8 12,14 2,8" fill="#ffdf00"/><circle cx="12" cy="8" r="3.4" fill="#002776"/><path d="M8.8,7.4 Q12,6.4 15.2,8.4" stroke="#fff" stroke-width="0.9" fill="none"/></svg></div>
-              </div>
-            </div>
-            <p class="xs muted house-route">🇵🇹 Tradição luso-minhota → 🇧🇷 Minas Gerais → Itaúna (Praça João Nogueira, séc. XIX–XXI)</p>
-          </a>
-        
-          <a href="grafo_genealogico.html" class="house-card" style="border-top:4px solid #0f766e;">
-            <div class="house-top">
-              <svg width="52" height="58" viewBox="0 0 64 72" style="flex-shrink:0;filter:drop-shadow(0 2px 4px rgba(0,0,0,0.2));"><defs><clipPath id="idx_sh_vilela"><path d="M8,6 H56 V34 C56,50 42,60 32,66 C22,60 8,50 8,34 Z"/></clipPath></defs><g clip-path="url(#idx_sh_vilela)"><rect x="6" y="4" width="52" height="64" fill="#facc15"/><polygon points="32,10 33.8,14 38,14 34.6,16.5 35.8,20.5 32,18 28.2,20.5 29.4,16.5 26,14 30.2,14" fill="#b91c1c"/><path d="M15,27 C15,22 27,22 27,27" fill="none" stroke="#111827" stroke-width="1.6"/><path d="M14,28 H28 C28,37 25,40 21,40 C17,40 14,37 14,28 Z" fill="#111827"/><line x1="16" y1="32" x2="26" y2="32" stroke="#facc15" stroke-width="1.2"/><path d="M37,27 C37,22 49,22 49,27" fill="none" stroke="#111827" stroke-width="1.6"/><path d="M36,28 H50 C50,37 47,40 43,40 C39,40 36,37 36,28 Z" fill="#111827"/><line x1="38" y1="32" x2="48" y2="32" stroke="#facc15" stroke-width="1.2"/><path d="M26,46 C26,41 38,41 38,46" fill="none" stroke="#111827" stroke-width="1.6"/><path d="M25,47 H39 C39,56 36,59 32,59 C28,59 25,56 25,47 Z" fill="#111827"/><line x1="27" y1="51" x2="37" y2="51" stroke="#facc15" stroke-width="1.2"/></g><path d="M8,6 H56 V34 C56,50 42,60 32,66 C22,60 8,50 8,34 Z" fill="none" stroke="#b45309" stroke-width="2.4"/></svg>
-              <div>
-                <h3>Casa Oliveira Vilela &amp; Caldeira Brant</h3>
-                <p class="muted xs">Antuérpia (1605) &amp; Braga → Ouro Preto → Itaguara → Itaúna</p>
-                <div class="flag-row"><svg class="flag-svg" width="16" height="11" viewBox="0 0 24 16" role="img" aria-label="Flandres / Bélgica (Antuérpia)"><title>Flandres / Bélgica (Antuérpia)</title><rect width="8" height="16" x="0" fill="#111111"/><rect width="8" height="16" x="8" fill="#fae042"/><rect width="8" height="16" x="16" fill="#ed2939"/></svg><svg class="flag-svg" width="16" height="11" viewBox="0 0 24 16" role="img" aria-label="Portugal (Minho/Porto/Lisboa/Madeira)"><title>Portugal (Minho/Porto/Lisboa/Madeira)</title><rect width="9.6" height="16" x="0" fill="#006600"/><rect width="14.4" height="16" x="9.6" fill="#ff0000"/><circle cx="9.6" cy="8" r="3.2" fill="#ffff00" stroke="#b45309" stroke-width="0.6"/><rect x="8.3" y="6.6" width="2.6" height="2.8" rx="0.5" fill="#fff" stroke="#cc0000" stroke-width="0.6"/></svg><svg class="flag-svg" width="16" height="11" viewBox="0 0 24 16" role="img" aria-label="Brasil (SP / RJ / Minas Gerais)"><title>Brasil (SP / RJ / Minas Gerais)</title><rect width="24" height="16" fill="#009c3b"/><polygon points="12,2 22,8 12,14 2,8" fill="#ffdf00"/><circle cx="12" cy="8" r="3.4" fill="#002776"/><path d="M8.8,7.4 Q12,6.4 15.2,8.4" stroke="#fff" stroke-width="0.9" fill="none"/></svg></div>
-              </div>
-            </div>
-            <p class="xs muted house-route">🇧🇪 Antuérpia / Flandres (1605–1660) &amp; 🇵🇹 Braga / Guimarães / Lisboa (1600–1730) → 🇧🇷 Congonhas / Ouro Preto / Pouso Alto → Itaguara → Itaúna (MG)</p>
-          </a>
-        
-      </div>
-
-      <div class="highlight-box">
-        <strong>🇦🇹 Destaque Histórico — A Raiz Austríaca dos Corradi:</strong>
-        A memória familiar de que os Corradi vieram da <strong>Áustria</strong> tem lastro geopolítico real:
-        <strong>Roverè Veronese</strong> (<em>Roverè di Velo</em>), onde nasceram Marcellino Corradi (*21/02/1857),
-        Maria Vereconda Corlaiti (*16/01/1860), seus pais (*1830–1835) e avós, foi o 1º dos <em>Tredici Comuni Cimbri</em>
-        (colônia germânica bávaro-tirolesa de 1287) e integrou o <strong>Império Austríaco (1815–1866)</strong>!
-        Em <strong>02/05/1888</strong> (11 dias antes da Lei Áurea), desembarcaram no Rio de Janeiro a bordo do <strong>Vapor <em>Tibet</em></strong>.
-      </div>
-    </div>
-  </section>
-
-  <section class="block" style="padding-top:8px;">
-    <div class="wrap">
-      <h2>Retratos &amp; Documentos Primários do Acervo</h2>
-      <p class="sub">Fotografias históricas verificadas e documento original de desembarque preservados no repositório.</p>
-      <div class="gallery">
-        <figure class="photo-card" style="margin:0;">
-          <img src="01_fontes_brutas/certidoes_e_registros/retratos_historicos/I005_glaucio_bustamante_crop.jpg" alt="Gláucio Nogueira Bustamante" />
-          <figcaption class="photo-cap">
-            <strong>Gláucio Nogueira Bustamante (I005)</strong>
-            <span>Itaúna, MG · Mapa da Diversidade Cultural (S012)</span>
-          </figcaption>
-        </figure>
-        <figure class="photo-card" style="margin:0;">
-          <img src="01_fontes_brutas/certidoes_e_registros/retratos_historicos/I181_dr_antonio_bustamante_1933_crop.jpg" alt="Dr. Antônio Bustamante da Costa" />
-          <figcaption class="photo-cap">
-            <strong>Dr. Antônio Bustamante da Costa (I181)</strong>
-            <span>Médico em Itaúna · Foto de 10/11/1933, ITA VOX (S033)</span>
-          </figcaption>
-        </figure>
-        <figure class="photo-card" style="margin:0;">
-          <img src="01_fontes_brutas/certidoes_e_registros/retratos_historicos/I192_major_antonio_luiz_1919_crop.jpg" alt="Major Antônio Luiz de Oliveira Vilela" />
-          <figcaption class="photo-cap">
-            <strong>Major Antônio Luiz de Oliveira Vilela (I192)</strong>
-            <span>Itaguara / Itaúna · Out/1919, SECULT-MG (S022)</span>
-          </figcaption>
-        </figure>
-        <figure class="photo-card" style="margin:0;">
-          <img src="01_fontes_brutas/imigracao_e_arquivos/acervo_familiar_imigracao_corradi/manifesto_bordo_marcellino_corradi_1888.png" alt="Manifesto do Vapor Tibet 1888" style="object-position:center;" />
-          <figcaption class="photo-cap">
-            <strong>Manifesto do Vapor <em>Tibet</em> (02/05/1888)</strong>
-            <span>Marcellino Corradi (31), Vereconda (28), Teresa, Virgílio e Orázio (S036)</span>
-          </figcaption>
-        </figure>
-      </div>
-    </div>
-  </section>
-
-  <footer>
-    <div class="wrap foot-row">
-      <div>
-        <strong>Arquivo Genealógico Corradi &amp; Bustamante</strong> · Metodologia <em>Genealogical Proof Standard (GPS)</em>:
-        distinção rigorosa entre fatos confirmados, evidências prováveis e mitos/hipóteses.
-        <div style="margin-top:6px;font-size:13.5px;color:var(--fg);">Feito por <strong>Luca Bustamante Corradi</strong> ❤️</div>
-      </div>
-      <div class="nav-links">
-        <a href="00_master/arvore_mestra.ged" download class="btn">GEDCOM 5.5.1 (.ged)</a>
-        <a href="00_master/database.json" class="btn">Banco JSON</a>
-        <a href="https://github.com/iron-corr/genealogia" target="_blank" rel="noopener" class="btn">Repositório GitHub</a>
-      </div>
-    </div>
-  </footer>
-
-  <script>
-    const btn = document.getElementById('themeBtn');
-    if (localStorage.getItem('theme') === 'dark') document.documentElement.classList.add('dark');
-    btn.addEventListener('click', () => {
-      document.documentElement.classList.toggle('dark');
-      localStorage.setItem('theme', document.documentElement.classList.contains('dark') ? 'dark' : 'light');
-    });
-  </script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="assets/family_data.js"></script>
+  <script src="assets/app.js"></script>
 </body>
 </html>
