@@ -73,6 +73,11 @@
           <button class="seg-btn active" data-tl-mode="stories" role="tab" aria-selected="true">Histórias</button>
           <button class="seg-btn" data-tl-mode="events" role="tab" aria-selected="false">Todos os eventos</button>
         </div>
+        <div id="narrativeSubTabs" class="segmented-pill hidden" role="tablist" aria-label="Escolher narrativa familiar">
+          <button class="seg-btn active" data-book-tab="hub" role="tab" aria-selected="true">Duas Histórias</button>
+          <button class="seg-btn" data-book-tab="paterna" role="tab" aria-selected="false">Lado do Pai</button>
+          <button class="seg-btn" data-book-tab="materna" role="tab" aria-selected="false">Lado da Mãe</button>
+        </div>
       </div>
 
       <div class="chrome-right">
@@ -122,8 +127,9 @@
         <aside id="journeyCard" class="journey-card hidden" aria-label="Jornada de vida no mapa"></aside>
       </section>
 
-      <!-- 5. SUMMARY VIEW (EDITORIAL MONOGRAPH) -->
-      <section id="view-summary" class="view" aria-label="Resumo Histórico Ilustrado">
+      <!-- 5. NARRATIVA VIEW (DUAL-BOOK EDITORIAL STORYTELLING) -->
+      <section id="view-summary" class="view" aria-label="Narrativas Familiares — Lado do Pai e Lado da Mãe">
+        <div id="readingProgress" class="reading-progress hidden" aria-hidden="true"></div>
         <nav id="chapterTicks" class="chapter-ticks" aria-label="Índice de capítulos"></nav>
         <article id="summaryArticle" class="summary-article"></article>
       </section>
@@ -138,7 +144,7 @@
         <button class="seg-btn" data-view="artifacts" role="tab" aria-selected="false">Artefatos</button>
         <button class="seg-btn" data-view="timeline" role="tab" aria-selected="false"><span class="hide-xs">Linha do </span>Tempo</button>
         <button class="seg-btn" data-view="places" role="tab" aria-selected="false">Lugares</button>
-        <button class="seg-btn" data-view="summary" role="tab" aria-selected="false">Resumo</button>
+        <button class="seg-btn" data-view="summary" role="tab" aria-selected="false">Narrativa</button>
       </div>
 
       <!-- Contextual Bottom-Right Controls -->

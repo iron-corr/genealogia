@@ -821,6 +821,291 @@ def build_summary_chapters() -> list[dict]:
     ]
 
 
+def build_narratives() -> dict:
+    """Duas narrativas literárias completas e enriquecidas historicamente: Lado do Pai e Lado da Mãe."""
+    return {
+        "paterna": {
+            "id": "paterna",
+            "book_number": "Livro I",
+            "side_label": "Lado do Pai",
+            "short_tab": "Lado do Pai",
+            "title": "Das Montanhas Cimbrias ao Ferro de Minas",
+            "subtitle": "A saga paterna de Alberto Corradi Junior (I001) — unindo os Alpes sob o Império Austríaco, o açúcar da Ilha da Madeira quinhentista, o ouro de Pitangui e o Norte Fluminense até Itaúna.",
+            "houses": "Corradi · Corlaiti · Nogueira · Faria Sodré · Cabral",
+            "span": "c. 1470 — 2026",
+            "reading_time": "~12 min de leitura",
+            "flags": ["🇦🇹", "🇮🇹", "🇵🇹", "🇧🇷"],
+            "accent": "#8c6239",
+            "accent_soft": "#efe6d8",
+            "teaser": (
+                "Começa em vilarejos alpinos de língua germânica acima de Verona — então súditos do Império Austríaco —, "
+                "cruza o Atlântico onze dias antes da Lei Áurea até o primeiro alto-forno da siderurgia brasileira e se "
+                "encontra em Minas com raízes madeirenses de 1470, inventários paulistas de 1597, a Revolta de Pitangui "
+                "e a imprensa carioca do Segundo Reinado."
+            ),
+            "chapters": [
+                {
+                    "id": "p1",
+                    "eyebrow": "Livro I · Capítulo 1 · 1287–1881",
+                    "title": "Os Cimbros sob a Águia Austríaca",
+                    "person_ids": ["I013", "I014", "I011", "I012"],
+                    "paragraphs": [
+                        "Durante gerações, repetiu-se nas conversas de família uma frase curiosa: os Corradi não teriam vindo apenas da Itália, mas da Áustria. À primeira vista, quando encontramos os registros de batismo da família na província de Verona, a memória oral pareceu um equívoco de mapa. Bastou, porém, recuar um passo na história europeia para descobrir que a memória da família estava rigorosamente certa.",
+                        "A aldeia de Roverè Veronese — então chamada Roverè di Velo — ergue-se nos Montes Lessini, nas encostas alpinas acima de Verona. Desde o ano de 1287, quando o bispo Bartolomeo della Scala concedeu terras a lenhadores e pastores vindos da Baviera e do Tirol, aquela região formava o núcleo dos Tredici Comuni Cimbri (os Treze Municípios Cimbros): uma ilha cultural e linguística alpina onde se falava o cimbro, um dialeto arcaico do alto-alemão antigo, isolado entre montanhas de pedra calcária.",
+                        "Mais do que isso: após a queda de Napoleão e o Congresso de Viena (1815), todo o Vêneto passou a integrar o Império Austríaco sob a coroa dos Habsburgo (o Reino Lombardo-Vêneto), condição que só terminaria em outubro de 1866, após a Terceira Guerra de Independência Italiana. Foi, portanto, como súditos do Imperador da Áustria que nasceram em Roverè Veronese Antônio Corradi (06/09/1830), Elena Tereza Dal Maso (31/01/1835), seu filho Marcellino Corradi (21/02/1857) e sua futura esposa Maria Vereconda Corlaiti (16/01/1860)."
+                    ],
+                    "quote": {
+                        "text": "Dal registro degli atti di Battesimo anno 1857 nº 9 risulta che Figlio di Antonio e di Dal Maso Teresa — Corradi Marcellino — nato il 21 febbraio 1857 in Roverè Veronese, fu battezzato il 22 febbraio 1857.",
+                        "attribution": "Extrato paroquial da Curia Vescovile di Verona (Parrocchia di Roverè Veronese, 1857)"
+                    },
+                    "curiosity": {
+                        "label": "Curiosidade Histórica · Por que 'da Áustria'?",
+                        "text": "Quem nascia em Verona ou no Vêneto antes de 1866 crescia vendo bandeiras imperiais de Viena, pagava impostos em florins austríacos e carregava documentos emitidos pelo Reino Lombardo-Vêneto. A memória familiar de 'origem austríaca' preservou intacta, por mais de um século, a fronteira geopolítica do dia em que Marcellino e Vereconda vieram ao mundo."
+                    },
+                    "citations": ["S004", "S019"],
+                    "figure": {
+                        "artifact_id": "ART10",
+                        "caption": "Capa da compilação familiar Genealogia da Família Corradi (2023), que preservou o extrato paroquial de batismo de Marcellino em Roverè Veronese."
+                    },
+                    "action": {"type": "journey", "pid": "I011", "label": "Seguir a jornada de Marcellino no mapa →"}
+                },
+                {
+                    "id": "p2",
+                    "eyebrow": "Livro I · Capítulo 2 · 1888–1968",
+                    "title": "Onze Dias Antes da Lei Áurea: o Vapor Tibet e o Berço da Siderurgia",
+                    "person_ids": ["I011", "I012", "I007", "I008", "I004"],
+                    "paragraphs": [
+                        "Na década de 1880, a crise agrária no norte da Itália desencadeou a Grande Emigrazione: milhares de famílias camponesas desceram os Alpes rumo ao porto de Gênova carregando ferramentas, retratos e cartas de parentes já estabelecidos na América. Em maio de 1888, o Vapor francês Tibet cruzou o Atlântico com famílias vênetas a bordo — entre elas, nas linhas 42 a 46 do manifesto original de passageiros, Marcellino Corradi (31 anos, profissão contadino), sua esposa registrada foneticamente pelo escrivão francês como 'Benardina' (28 anos) e três crianças pequenas: Teresa (5 anos), Virgílio (3½ anos — faltavam exatamente dezesseis dias para completar quatro!) e Orázio (1 ano).",
+                        "O navio atracou no Porto do Rio de Janeiro em 2 de maio de 1888. Imagine o Brasil naquela semana: faltavam exatamente onze dias para a Princesa Isabel assinar a Lei Áurea (13 de maio de 1888). O Rio fervilhava de comícios abolicionistas, jornais em edição extraordinária e trens partindo da Corte pela Estrada de Ferro Dom Pedro II (depois Central do Brasil) rumo às serras de Minas Gerais.",
+                        "A travessia de Marcellino abre um dos achados mais instigantes da pesquisa (Conflito Documental C012): a tradição oral reunida em 2023 (S004) situava a chegada do casal logo após o casamento de outubro de 1881, mas o manifesto contemporâneo do Vapor Tibet prova que os cinco cruzaram o oceano juntos em 02/05/1888 — conferindo ao mês as idades de todos os cinco passageiros! Quatro anos depois, em 6 de maio de 1892, já em Minas Gerais, nasceria o filho brasileiro que continuaria a nossa linha direta: Antônio Marcelino Corradi (I007).",
+                        "O ofício trazido das montanhas de pedra dos Lessini encontrou destino perfeito em Minas Gerais. Marcellino trabalhou como pedreiro e mestre de cantaria nas obras ferroviárias da E.F. Dom Pedro II em Carandaí e na histórica Usina Esperança, em Itabira do Campo (atual Itabirito) — inaugurada exatamente em 1888 como o primeiro alto-forno moderno bem-sucedido da siderurgia brasileira! Do ferro de Itabirito a família seguiu para Itaúna, onde Antônio Marcelino casou-se com Iracema de Oliveira (1900–1936), pais de Alberto Corradi (I004)."
+                    ],
+                    "curiosity": {
+                        "label": "Curiosidade de Época · A Usina Esperança (1888)",
+                        "text": "Quando Marcellino assentava pedras e fornos em Itabira do Campo, a Usina Esperança fundia o primeiro ferro-gusa contínuo em alto-forno do Brasil — a semente da indústria siderúrgica que décadas mais tarde definiria a economia de Itaúna e do oeste mineiro."
+                    },
+                    "citations": ["S036", "S004"],
+                    "figure": {
+                        "artifact_id": "ART01",
+                        "caption": "Folha original do manifesto do Vapor Tibet (02/05/1888, linhas 42–46). Clique na imagem para explorar cada linha manuscrita com transcrição interativa."
+                    },
+                    "map_illustration": "corradi_route",
+                    "action": {"type": "artifact_line", "art": "ART01", "line": "42", "label": "Abrir linha 42 do manuscrito com lupa →"}
+                },
+                {
+                    "id": "p3",
+                    "eyebrow": "Livro I · Capítulo 3 · c. 1470–1627",
+                    "title": "O 'Ouro Branco' da Ilha da Madeira e o Inventário no Meio do Sertão",
+                    "person_ids": ["I125", "I101", "I102"],
+                    "paragraphs": [
+                        "Se o lado paterno do seu pai nos leva aos Alpes do século XIX, o lado materno dele — através da sua avó Wanda Nogueira de Mattos Corradi (I003) — recua de uma só vez quatro séculos adentro, até o nascimento do mundo atlântico.",
+                        "Por volta de 1470 — quase trinta anos antes de Pedro Álvares Cabral avistar o Monte Pascoal — nasce no Funchal, na Ilha da Madeira, o nosso ancestral Paulo Rodrigues (I125). A Madeira de 1470 era o coração econômico do Atlântico português: seus engenhos produziam o 'ouro branco' — o açúcar refinado que abastecia cortes de Flandres, Gênova e Veneza e que serviu de laboratório agrícola para a futura colonização do Brasil.",
+                        "Duas gerações depois, esse tronco atlântico desembarca na Capitania de São Vicente e na recém-fundada Vila de São Paulo de Piratininga. Ali encontramos João do Prado (I101, nascido cerca de 1540 na praça fortificada de Olivença, no Alentejo), que exerceu o cargo de Juiz Ordinário em São Paulo, e sua esposa Felipa Vicente (I102, falecida em 1627). Ao lado dos troncos Leme, Bueno, Preto e Moraes de Antas, eles pertencem à primeira geração de povoadores da planície paulista."
+                    ],
+                    "curiosity": {
+                        "label": "Curiosidade Histórica · Um Inventário Lavrado no Meio da Mata (1597)",
+                        "text": "João do Prado faleceu em 13 de fevereiro de 1597 durante uma expedição armada ao sertão, no arraial do Capitão-Mor João Pereira de Sousa Botafogo. Como exigia a lei das Ordenações, seus bens foram arrolados duas vezes: primeiro no próprio acampamento no mato e depois na Vila de São Paulo (SAESP vol. 1, fl. 77) — um dos inventários mais antigos ainda existentes no Brasil, onde até um chapéu de feltro, uma cunha de ferro ou um gibão de algodão tinham valor declarado em réis."
+                    },
+                    "citations": ["S008", "S018", "S013"]
+                },
+                {
+                    "id": "p4",
+                    "eyebrow": "Livro I · Capítulo 4 · 1683–1957",
+                    "title": "A Sétima Vila do Ouro, a Revolta de Pitangui e Sant'Ana de São João Acima",
+                    "person_ids": ["I064", "I055", "I042", "I028"],
+                    "paragraphs": [
+                        "Com a descoberta das grandes jazidas de ouro nas Gerais no final do século XVII, os descendentes paulistas de João do Prado subiram a serra rumo ao oeste mineiro. Entre eles estava Miguel de Faria Sodré (I064), nascido em São Sebastião (litoral de São Paulo) por volta de 1683 e estabelecido em Pitangui — conhecida historicamente como a 'Sétima Vila do Ouro' de Minas Gerais, reduto orgulhoso dos bandeirantes paulistas após a Guerra dos Emboabas.",
+                        "Em 1720, Miguel de Faria Sodré ocupou o cargo de Juiz Ordinário de Pitangui — justamente no ano dramático da Revolta de Pitangui (1719–1720), quando moradores da vila se insurgiram contra a cobrança de impostos e contra as tropas enviadas pelo governador Conde de Assumar! Sobrevivendo a esse período turbulento, Miguel faleceu em Pitangui em 1754, deixando sua descendência espalhada por Igaratinga e pelo povoado vizinho de Sant'Ana de São João Acima — o futuro município de Itaúna.",
+                        "No século XIX, o ramo já estava solidamente fincado na vida cívica itaunense: Flávio José de Faria (I042, c. 1842–1926) foi vereador em Itaúna e teve seu nome registrado nas páginas do jornal oitocentista Liberal Mineiro (1882–1889), passando o bastão ao filho Serjobes Augusto de Faria (I028, 1885–1957)."
+                    ],
+                    "curiosity": {
+                        "label": "Curiosidade de Lugar · De 'Sant'Ana de São João Acima' a 'Itaúna'",
+                        "text": "Até a emancipação em 16 de setembro de 1901, a cidade onde quase toda a família se radicou chamava-se Sant'Ana de São João Acima (por ficar às margens do rio São João). Ao tornar-se município, recebeu o nome tupi Itaúna — 'pedra preta' — em homenagem às rochas escuras da região."
+                    },
+                    "citations": ["S008", "S028", "S032"]
+                },
+                {
+                    "id": "p5",
+                    "eyebrow": "Livro I · Capítulo 5 · 1827–1921",
+                    "title": "Do Douro à Imprensa de D. Pedro II e à Igreja de Campos",
+                    "person_ids": ["I030", "I031", "I029"],
+                    "paragraphs": [
+                        "Antes de chegar definitivamente a Itaúna, a árvore materna do seu pai faz um desvio surpreendente pelo Vale do Douro português e pela planície açucareira do Norte Fluminense. Em 16 de janeiro de 1827, nasce na freguesia de São João de Ovil (Concelho de Baião, Distrito do Porto) Joaquim Pereira Barbosa Cabral (I030). Atravessando o Atlântico ainda jovem, casou-se com a campista Generosa Emiliana de Mattos (I031, nascida cerca de 1841 em Guarus, Campos dos Goytacazes).",
+                        "Em 11 de março de 1877 — em pleno Império de D. Pedro II, quando o catolicismo era religião oficial de Estado e o protestantismo apenas começava a lançar raízes no interior do Brasil —, Joaquim e Generosa assinaram a ata como membros cofundadores da Igreja Evangélica Presbiteriana de Campos dos Goytacazes.",
+                        "A vida pública e comercial de Joaquim foi intensa: pesquisas na Hemeroteca Digital da Biblioteca Nacional revelaram quinze ocorrências de seu nome na grande imprensa do Rio de Janeiro entre 1872 e 1899 — incluindo Gazeta de Campos, Jornal do Commercio, O Paiz, Gazeta de Noticias, Revista de Engenharia e O Fluminense. Da família nasceu em Niterói (02/01/1884) Aureslina Pereira de Mattos (I029), que acompanhou a mudança para Minas Gerais (Abadia de Martinho Campos e Itaúna) e se casou com Serjobes Augusto de Faria."
+                    ],
+                    "curiosity": {
+                        "label": "Curiosidade Biográfica · A Última Viagem a Portugal (1908)",
+                        "text": "Já octogenário, depois de construir toda a família entre o Rio de Janeiro e Minas Gerais, Joaquim Pereira Barbosa Cabral embarcou de volta a Portugal para rever a irmã Margarida — e faleceu em sua terra natal em março de 1908. Generosa permaneceu em Itaúna até 1921, ao lado dos filhos e netos."
+                    },
+                    "citations": ["S009", "S011", "S028", "S030"],
+                    "action": {"type": "journey", "pid": "I030", "label": "Ver a rota Portugal → Campos → Itaúna →"}
+                },
+                {
+                    "id": "p6",
+                    "eyebrow": "Livro I · Capítulo 6 · 1912–1994",
+                    "title": "A Rua Irdevan Nogueira e o Encontro em Sant'Ana",
+                    "person_ids": ["I027", "I025", "I026", "I003", "I004", "I001"],
+                    "paragraphs": [
+                        "Na Itaúna do século XX, todos esses rios — o alpino-austríaco dos Corradi, o paulista-madeirense dos Faria Sodré e o portuense-fluminense dos Cabral — convergiram no mesmo mapa de ruas. Da união de Irdevan Nogueira (I025, 1912–2000, filho de Olímpio Nogueira de Sousa, hoje homenageado com a Rua Irdevan Nogueira em Itaúna) com Maura de Faria Matos Nogueira (I026, 1913–1981) nasceu Wanda Nogueira de Mattos Corradi (I003).",
+                        "Em 4 de janeiro de 1958, na Matriz de Sant'Ana de Itaúna (Livro 07, fl. 36v, registro 1), Alberto Corradi (I004, neto do imigrante Marcellino) casou-se com Wanda. Do casal nasceu em 21 de novembro de 1964 Alberto Corradi Junior (I001). Trinta anos mais tarde, em 23 de julho de 1994, sob as mesmas torres de Sant'Ana, a história paterna encontraria o grande rio do Livro II: o casamento com Gláucia Oliveira Bustamante Corradi (I002)."
+                    ],
+                    "citations": ["S002", "S003", "S004", "S007"]
+                }
+            ]
+        },
+        "materna": {
+            "id": "materna",
+            "book_number": "Livro II",
+            "side_label": "Lado da Mãe",
+            "short_tab": "Lado da Mãe",
+            "title": "Das Astúrias e de Antuérpia ao Milionário do Bem",
+            "subtitle": "A saga materna de Gláucia Oliveira Bustamante Corradi (I002) — vinte e duas gerações (1364–2026) entre mosteiros medievais espanhóis, Flandres, o Juiz de Fora, Guimarães Rosa e Itaúna.",
+            "houses": "Fortes Bustamante · Fuertes · Nogueira · Oliveira Vilela · Caldeira Brant",
+            "span": "1364 — 2026",
+            "reading_time": "~14 min de leitura",
+            "flags": ["🇪🇸", "🇧🇪", "🇵🇹", "🇧🇷"],
+            "accent": "#4f7090",
+            "accent_soft": "#e3ebf3",
+            "teaser": (
+                "Começa com um pergaminho medieval nas montanhas das Astúrias em 1364, passa pelo mito de Carlos Magno, "
+                "por um cônsul flamenco de Antuérpia que traduziu o próprio sobrenome para português, pelo magistrado "
+                "que batizou Juiz de Fora, pelo personagem real do Sagarana de Guimarães Rosa e pelo médico poeta "
+                "lembrado em Itaúna como 'o milionário do Bem'."
+            ),
+            "chapters": [
+                {
+                    "id": "m1",
+                    "eyebrow": "Livro II · Capítulo 1 · 1364–1678",
+                    "title": "O Pergaminho de 1364 e a Lenda de Carlos Magno",
+                    "person_ids": ["I163", "I164", "I142", "I143", "I138"],
+                    "paragraphs": [
+                        "Para encontrar o primeiro registro escrito da linhagem da sua mãe, é preciso voltar 662 anos no tempo — para uma Europa ainda marcada pela Guerra dos Cem Anos e pelas cicatrizes recentes da Peste Negra. Em 10 de agosto de 1364, nas montanhas verdes de Cangas del Narcea, nas Astúrias (Reino de Castela), Gonzalo Fuertes de Cangas (I163) e sua esposa Inês González (I164) firmaram uma escritura de doação de bens ao poderoso Monastério beneditino de San Juan de Corias — hoje conhecido como o 'Escorial das Astúrias'.",
+                        "Ali está a Geração −22 da família: o marco documental mais antigo de toda a nossa árvore. A partir de Gonzalo e Inês, onze gerações ininterruptas da casa fidalga dos Fuertes de Sierra / Fuertes de Cangas mantiveram o solar asturiano entre Cangas, Tineo e Navia, atravessando toda a Idade Média tardia e o Renascimento até cruzar a fronteira para Portugal no século XVII, onde se uniram ao sobrenome Bustamante (Luiz de Bustamante I142 × Jerônima de Esparsa I143)."
+                    ],
+                    "curiosity": {
+                        "label": "Mito vs. Documento (GPS · H008) · E Dom Rodrigo, sobrinho de Carlos Magno?",
+                        "text": "Uma tradição oral antiga contava que o sobrenome Bustamante remontaria a 'Dom Rodrigo de Bustamante, sobrinho de Carlos Magno' no século VIII. Como demonstram a historiografia medieval (Georges Duby) e a própria monografia da família (S005, pp. 16–19), essas genealogias carolíngias eram mitos de prestígio criados séculos depois pelas casas nobres ibéricas — sem lastro documental no século VIII. A história real, porém, não precisa de lenda: chegar documentalmente a 10 de agosto de 1364 pela varonia Fuertes de Cangas já coloca a família entre as árvores mais profundas documentáveis no Brasil."
+                    },
+                    "citations": ["S005"],
+                    "figure": {
+                        "artifact_id": "ART12",
+                        "caption": "Capa da monografia histórica A Família Fortes Bustamante (244 páginas, S005), reunindo o Processo De Genere e os brasões das casas Fuertes e Bustamante."
+                    }
+                },
+                {
+                    "id": "m2",
+                    "eyebrow": "Livro II · Capítulo 2 · 1678–1741",
+                    "title": "O Bacharel de Coimbra que Batizou Juiz de Fora",
+                    "person_ids": ["I136", "I134", "I138", "I139"],
+                    "paragraphs": [
+                        "Nascido em 2 de maio de 1678 na Vila de Ourém (Santarém, Portugal), o Dr. Luiz Fortes de Bustamante e Sá (I136) formou-se bacharel em Direito pela Universidade de Coimbra no ano de 1700 — justamente na virada de século em que notícias fabulosas de ouro descoberto nas Gerais incendiavam Lisboa.",
+                        "Em 1711, o rei D. João V assinou a carta régia (hoje preservada na Torre do Tombo: ANTT, Mercês de D. João V, lv. 5, f. 14) nomeando-o Juiz de Fora da cidade de São Sebastião do Rio de Janeiro. Ele desembarcou no Rio num momento eletrizante: 1711 foi o próprio ano em que a esquadra do corsário francês René Duguay-Trouin invadiu a Baía de Guanabara e tomou a cidade de assalto!",
+                        "Em 1713, Dr. Luiz recebeu da Coroa a concessão da 'Sesmaria do Juiz de Fora', às margens do Caminho Novo — a estrada aberta para ligar as Minas do Ouro diretamente ao porto do Rio de Janeiro sem precisar passar por São Paulo. A fazenda e a paragem do Juiz de Fora prosperaram tanto que batizaram definitivamente a cidade mineira de Juiz de Fora. Décadas depois, ele ainda viveria em São João del-Rei, onde faleceu em 7 de outubro de 1741, deixando em Minas o filho José Fortes de Bustamante e Sá (I134) e a longa linhagem que se enraizaria nos sertões da Serra da Mantiqueira (Barbacena, Pouso Alto e Itanhandu)."
+                    ],
+                    "curiosity": {
+                        "label": "Curiosidade Histórica · Por que o cargo se chamava 'Juiz de Fora'?",
+                        "text": "Na administração portuguesa, os juízes locais muitas vezes cediam a pressões de parentes e fazendeiros poderosos. Por isso a Coroa enviava magistrados formados em Coimbra que vinham 'de fora' da terra, sem vínculos locais, para representar a justiça real com independência. Da sesmaria de um desses magistrados — nosso ancestral Dr. Luiz — nasceu o nome de uma das maiores cidades de Minas Gerais."
+                    },
+                    "citations": ["S005", "S014", "S024", "S031"],
+                    "figure": {
+                        "artifact_id": "ART14",
+                        "caption": "Estudo da Revista do Arquivo Público Mineiro sobre as famílias fundadoras dos sertões da Mantiqueira, Borda do Campo e Pouso Alto."
+                    },
+                    "map_illustration": "bustamante_route",
+                    "action": {"type": "journey", "pid": "I136", "label": "Seguir a rota Ourém → Rio → São João del-Rei →"}
+                },
+                {
+                    "id": "m3",
+                    "eyebrow": "Livro II · Capítulo 3 · 1643–1730",
+                    "title": "De Antuérpia a São João del-Rei: Como 'Keteler' Virou 'Caldeira'",
+                    "person_ids": ["I240", "I234", "I225"],
+                    "paragraphs": [
+                        "Se mudarmos agora para o ramo da sua avó materna, Maria da Conceição Oliveira Bustamante (I006), o mapa dá um salto inesperado até o Mar do Norte. Em 10 de março de 1643, na próspera cidade portuária de Antuérpia, em Flandres (atual Bélgica), nasce Jan van Brabant (I240), filho de Paul van Brabant e Cornélia Keteler — conforme registra o Inventário da Coleção Família Caldeira Brant no Arquivo Público Mineiro (p. 4).",
+                        "Enviado a Lisboa como cônsul flamenco, Jan decidiu naturalizar-se português. Ao adaptar o próprio nome à nova pátria, fez uma tradução genial e literal: em neerlandês, o sobrenome materno 'Keteler' significa caldeireiro — e virou 'Caldeira'! Assim nasceu em Portugal o nome João Caldeira Brant (também registrado como Hans van Brant).",
+                        "Seu filho nascido em Lisboa por volta de 1673, o Mestre de Campo Ambrósio Caldeira Brant (I234), tornou-se um dos personagens mais poderosos das Minas Gerais setecentistas: comandou a guarnição emboaba no Rio das Mortes durante a Guerra dos Emboabas (1708–1709), hospedou os governadores da capitania, foi eleito em 8 de dezembro de 1713 um dos dois primeiros Juízes Ordinários da Vila de São João del-Rei — cedendo seu próprio sobrado como sede do Senado da Câmara por seis anos! —, construiu a Capela de N. Sra. da Conceição e originou o célebre tronco mineiro do qual sairia o Marquês de Barbacena."
+                    ],
+                    "curiosity": {
+                        "label": "Rigor GPS (Conflito C011) · Transparência Documental",
+                        "text": "A origem flamenga de Jan van Brabant e a biografia de Ambrósio Caldeira Brant estão 100% confirmadas em arquivos oficiais (APM e Arquivo Nacional). Já o elo intermediário que liga nossa ancestral Jacinta Maria da Assunção (I225) como filha de Ambrósio aparece em árvores indexadas (S023), mas ainda aguarda batismo paroquial direto — por isso o mantemos honestamente marcado como [PROVÁVEL]."
+                    },
+                    "citations": ["S026", "S023"],
+                    "figure": {
+                        "artifact_id": "ART13",
+                        "caption": "Página 4 do Inventário da Coleção Família Caldeira Brant (Arquivo Público Mineiro), detalhando o nascimento de Jan van Brabant em Antuérpia em 10/03/1643."
+                    },
+                    "action": {"type": "journey", "pid": "I240", "label": "Ver a travessia Antuérpia → Lisboa no mapa →"}
+                },
+                {
+                    "id": "m4",
+                    "eyebrow": "Livro II · Capítulo 4 · 1725–1936",
+                    "title": "O Testamento de 28 Páginas e o Major Anacleto do Sagarana",
+                    "person_ids": ["I214", "I215", "I192", "I190", "I006"],
+                    "paragraphs": [
+                        "Ainda pelo lado materno de Gláucia, dois homens separados por um século e meio oferecem retratos vivíssimos de Minas Gerais — um no papel de cartório do Brasil colonial, o outro nas páginas da maior literatura brasileira.",
+                        "O primeiro é o Tenente-Coronel Antônio Vilela Frazão (I214), nascido em 30 de outubro de 1725 na freguesia de São Martinho de Frazão (Paços de Ferreira, Distrito do Porto). Ao morrer octogenário em Minas Gerais (1813), deixou um testamento monumental de 28 páginas (preservado no Projeto Compartilhar e na Casa dos Contos do APM): nele descreve a Fazenda Engenho do Bom Jardim da Mata do Jacaré (na Vila de São Bento do Tamanduá), uma casa de negócio em Candeias, lavras de ouro no Rio Paraopeba, produção anual de 400 barris de aguardente e 100 arrobas de açúcar, e registra minuciosamente os 497$071 réis investidos para custear os estudos sacerdotais do neto Manoel Luís.",
+                        "Cem anos depois, seu descendente em Itaguara (então distrito de Itaúna), o Major Antônio Luiz de Oliveira Vilela (I192, 1863–1936) — avô da sua avó Maria da Conceição (I006) — era o chefe político local que marcou profundamente a imaginação de um jovem médico e escritor que passou por aquelas bandas: João Guimarães Rosa. Major Antônio Luiz serviu de inspiração real para o personagem Major Anacleto no célebre conto 'A volta do marido pródigo', de Sagarana (1946)! Seu retrato de estúdio de outubro de 1919 e as fotografias de sua residência em Itaguara são hoje peças oficiais do Museu Casa Guimarães Rosa (SECULT-MG)."
+                    ],
+                    "curiosity": {
+                        "label": "Curiosidade Literária · Da Política de Itaguara para a Literatura Mundial",
+                        "text": "No conto 'A volta do marido pródigo' (Sagarana), Guimarães Rosa recria a atmosfera das pequenas vilas do centro-oeste mineiro com o humor e a autoridade patriarcal do Major Anacleto — eternizando na ficção o perfil real do tetravô Major Antônio Luiz, retratado de chapéu e terno em outubro de 1919."
+                    },
+                    "citations": ["S022", "S025", "S023"],
+                    "figure": {
+                        "artifact_id": "ART08",
+                        "caption": "Major Antônio Luiz de Oliveira Vilela em outubro de 1919 — fotografia oficial do Dossiê Sagarana no Museu Casa Guimarães Rosa (SECULT-MG)."
+                    }
+                },
+                {
+                    "id": "m5",
+                    "eyebrow": "Livro II · Capítulo 5 · 1910–1943",
+                    "title": "O Médico Poeta, o América-RJ e o 'Milionário do Bem'",
+                    "person_ids": ["I184", "I181", "I182", "I246", "I005", "I183"],
+                    "paragraphs": [
+                        "Depois de dois séculos nos sertões da Mantiqueira — onde o casamento entre os primos Ignácio Fortes Bustamante e Maria Onolasca em Pouso Alto e Itanhandu criou uma dupla ascendência até 1364 —, a linhagem chega a Itaúna na figura inesquecível do seu bisavô: o Dr. Antônio Bustamante da Costa (I181, nascido em Itanhandu por volta de 1910).",
+                        "Sobrevivente da poliomielite, Antônio chegou a Itaúna com o apoio do grande amigo Orlando Gomide (com quem posou para a fotografia de 10 de novembro de 1933). Apesar da sequela física, irradiava uma presença magnética: clínico do Hospital de Itaúna ao lado dos Drs. Antônio Augusto Lima Coutinho e Dorinato Lima, orador brilhante, poeta e apaixonado por futebol. Em Itaúna conheceu e se casou com Raimunda Mendes Nogueira — conhecida por toda a vida como 'Nenzú' (I182) —, filha única entre os filhos do líder cívico João Nogueira de Faria (membro do 2º Conselho Consultivo de Itaúna em 1932, hoje Praça João Nogueira) e irmã de José Mendes Nogueira ('Zé Nogueira', fundador do Grupo J. Mendes) e do médico Dr. Walter Mendes Nogueira.",
+                        "Como Presidente do Esporte Clube de Itaúna, protagonizou o maior evento esportivo da cidade até então: usou todo o seu prestígio para trazer o elenco profissional do América Football Club do Rio de Janeiro para um amistoso em Itaúna, com banda de música, baile no Club Itaunense e reportagem em cores na revista nacional O Sport Ilustrado. Na medicina preventiva, estava décadas à frente do seu tempo: pedia aos amigos que abandonassem cigarro e álcool, fizessem exercícios respiratórios pela manhã e comessem frutas ('Tomate é uma maravilha. Banana é melhor do que carne').",
+                        "Em outubro de 1943 — auge da 2ª Guerra Mundial, com o Brasil mobilizado no conflito —, Dr. Bustamante ajudou a fundar em Itaúna a Escola de Enfermagem da Cruz Vermelha Brasileira (inaugurada em 08/10/1943). Na manhã de 9 de outubro, ao ouvir boatos preconceituosos de que escolas de enfermagem seriam 'imorais' para moças de família, chegou cedo ao hospital e anunciou que acabara de matricular a própria esposa, Nenzú, na turma inaugural. No dia seguinte, 10 de outubro de 1943, faleceu subitamente aos 33 anos — apenas três meses após o nascimento da filha Maria Nenzu. À beira do túmulo, o Dr. Lima Coutinho batizou a instituição de 'Escola de Enfermagem Dr. Bustamante da Costa' e deixou sua definição definitiva: 'não o milionário de pecúnia, mas o milionário do Bem'."
+                    ],
+                    "quote": {
+                        "text": "Não existe talento desperdiçado, meu caro. Aquele nosso amigo bambuiense cumpre a sua missão: de passarinho... Deve ser uma cousa maravilhosa... simplesmente cantar. Assim como ele.",
+                        "attribution": "Dr. Antônio Bustamante da Costa em Bambuí (MG), ao ouvir um senhor idoso cantar árias italianas de ouvido na praça (crônica de Rubem de Lima Coutinho, ITA VOX, 1987)"
+                    },
+                    "curiosity": {
+                        "label": "Verso de Amor & Humor Inquebrável",
+                        "text": "Quando lhe perguntaram por que dedicara a Itaúna o poema 'Os Verdes Quintais da Minha Terra', respondeu em rima: 'Sim, minha cidade é Itanhandú / Mas, aqui, é terra da Nenzú.' E sobre as sequelas da pólio, sorria aos jovens jogadores do clube: 'Que me importam os meus pés se posso correr e marcar meus gols com os seus?'"
+                    },
+                    "citations": ["S033", "S034", "S035", "S003", "S005"],
+                    "figure": {
+                        "artifact_id": "ART02",
+                        "caption": "Dr. Antônio Bustamante (à esquerda) e Orlando Gomide em 10/11/1933 — clique para abrir a foto com os rostos marcados e a anotação manuscrita da família."
+                    },
+                    "action": {"type": "artifact_line", "art": "ART02", "line": "f1", "label": "Abrir foto interativa com rostos marcados →"}
+                },
+                {
+                    "id": "m6",
+                    "eyebrow": "Livro II · Capítulo 6 · 1943–2026",
+                    "title": "A Convergência dos Dois Rios (e um Mistério de 400 Anos)",
+                    "person_ids": ["I005", "I006", "I002", "I001", "I170", "I177"],
+                    "paragraphs": [
+                        "O legado do Dr. Antônio e de Nenzú continuou no filho Gláucio Nogueira Bustamante (I005), que ao casar-se com Maria da Conceição Oliveira Bustamante (I006) uniu em Itaúna a linha medieval dos Fortes Bustamante à linhagem dos Oliveira Vilela e Caldeira Brant. Desse lar nasceu Gláucia Oliveira Bustamante Corradi (I002).",
+                        "Em 23 de julho de 1994, na Matriz de Sant'Ana de Itaúna, o casamento de Alberto Corradi Junior (I001) e Gláucia (I002) fechou um arco de 662 anos — costurando no mesmo fio histórico as Astúrias de 1364, a Ilha da Madeira de 1470, a São Paulo de 1597, a Antuérpia de 1643, o Juiz de Fora de 1713, o Porto de 1725, os Alpes austríacos de 1857, o Vapor Tibet de 1888 e a Itaúna do século XX."
+                    ],
+                    "curiosity": {
+                        "label": "Mistério GPS em Aberto (H009 & H007) · Os Dois Lados Já Tinham se Cruzado no Séc. XVI?",
+                        "text": "Há uma pista fascinante ainda sob verificação documental (H009, Provável): pelo ramo materno dos Fortes Bustamante em Pouso Alto (Felipa Gaga do Prado, I170), as fontes indexadas sugerem descendência do mesmo casal quinhentista de São Paulo — João do Prado (I101) e Felipa Vicente (I102) — que já está no Livro I do lado do seu pai! Além disso, uma petição original de 23/04/1619 (SAESP vol. 5, H007, Hipótese) cita parentesco do tronco Lázaro de Torres com a família de Francisco Ramalho Tamarutaca, neto de João Ramalho e Bartira (filha do cacique Tibiriçá)."
+                    },
+                    "citations": ["S002", "S012", "S015", "S017"],
+                    "figure": {
+                        "artifact_id": "ART09",
+                        "caption": "Gláucio Nogueira Bustamante (I005) — registro preservado no Mapa da Diversidade Cultural de Itaúna (S012)."
+                    }
+                }
+            ]
+        }
+    }
+
+
 def build_payload(db: dict) -> dict:
     inds = {i["id"]: i for i in db["individuals"]}
     families = db["families"]
@@ -1100,6 +1385,7 @@ def build_payload(db: dict) -> dict:
         "all_events": all_events_out,
         "places": places_out,
         "chapters": build_summary_chapters(),
+        "narratives": build_narratives(),
     }
 
 

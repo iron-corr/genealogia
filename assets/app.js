@@ -148,6 +148,7 @@
 
     document.getElementById('artifactsSubTabs').classList.toggle('hidden', v !== 'artifacts');
     document.getElementById('timelineSubTabs').classList.toggle('hidden', v !== 'timeline');
+    document.getElementById('narrativeSubTabs').classList.toggle('hidden', v !== 'summary');
     document.querySelector('.subtle-credit').classList.toggle('hidden', v !== 'tree');
 
     if (v !== 'places') closePlaceDrawer();
@@ -1733,23 +1734,121 @@
       </figure>`;
   }
 
+  state.narrativeBook = 'hub'; // 'hub' | 'paterna' | 'materna'
+  let narrativeScrollBound = false;
+
+  function openNarrativeBook(bookKey, chapterId = null) {
+    state.narrativeBook = (bookKey === 'paterna' || bookKey === 'materna') ? bookKey : 'hub';
+    document.querySelectorAll('#narrativeSubTabs [data-book-tab]').forEach(b => {
+      const act = b.dataset.bookTab === state.narrativeBook;
+      b.classList.toggle('active', act);
+      b.setAttribute('aria-selected', String(act));
+    });
+    renderSummary();
+    const scroller = document.getElementById('view-summary');
+    if (chapterId) {
+      setTimeout(() => {
+        const sec = document.getElementById(`sec-${chapterId}`);
+        if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 60);
+    } else if (scroller) {
+      scroller.scrollTop = 0;
+    }
+  }
+
   function renderSummary() {
-    if (summaryRendered) return;
-    summaryRendered = true;
     const ticks = document.getElementById('chapterTicks');
     const art = document.getElementById('summaryArticle');
+    const prog = document.getElementById('readingProgress');
+    const scroller = document.getElementById('view-summary');
+    const books = DATA.narratives || {};
 
-    ticks.innerHTML = DATA.chapters.map((ch, idx) =>
+    if (!narrativeScrollBound && scroller) {
+      narrativeScrollBound = true;
+      scroller.addEventListener('scroll', () => {
+        if (state.narrativeBook === 'hub') return;
+        const bk = books[state.narrativeBook];
+        if (!bk) return;
+        const maxScroll = Math.max(1, scroller.scrollHeight - scroller.clientHeight);
+        const pct = Math.min(100, Math.max(0, (scroller.scrollTop / maxScroll) * 100));
+        if (prog) prog.style.width = `${pct.toFixed(1)}%`;
+        let activeId = bk.chapters[0]?.id;
+        for (const ch of bk.chapters) {
+          const sec = document.getElementById(`sec-${ch.id}`);
+          if (sec && sec.getBoundingClientRect().top <= 190) activeId = ch.id;
+        }
+        document.querySelectorAll('.chapter-tick').forEach(t => t.classList.toggle('active', t.dataset.scrollCh === activeId));
+      }, { passive: true });
+    }
+
+    // 1. TWO-BOOK SELECTION HUB ("Duas Histórias, Uma Família")
+    if (state.narrativeBook === 'hub' || !books[state.narrativeBook]) {
+      ticks.innerHTML = '';
+      if (prog) { prog.classList.add('hidden'); prog.style.width = '0%'; }
+      art.className = 'narrative-hub';
+      const list = [books.paterna, books.materna].filter(Boolean);
+      art.innerHTML = `
+        <header class="narrative-hub-head">
+          <div class="chapter-eyebrow" style="margin-bottom:10px;">Narrativas Familiares · 1364–2026</div>
+          <h1>Duas Histórias, Uma Família</h1>
+          <p>Escolha qual linhagem deseja percorrer: duas narrativas completas, enriquecidas com história de época, curiosidades, citações reais e documentos originais do acervo.</p>
+        </header>
+        <div class="books-grid">
+          ${list.map(bk => `
+            <article class="book-cover-card" data-open-book="${esc(bk.id)}" role="button" tabindex="0">
+              <div>
+                <div class="book-badge-row">
+                  <span class="book-num-pill" style="background:${bk.accent_soft};color:${bk.accent};">${esc(bk.book_number)} · ${esc(bk.side_label)}</span>
+                  <span class="book-span">${esc(bk.span)}</span>
+                </div>
+                <h2 class="book-title">${esc(bk.title)}</h2>
+                <div class="book-houses">${esc(bk.houses)}</div>
+                <p class="book-teaser">${esc(bk.teaser)}</p>
+              </div>
+              <div class="book-cover-foot">
+                <div class="book-meta-mini">
+                  <span>${(bk.flags || []).join(' ')}</span>
+                  <span>·</span>
+                  <span>${bk.chapters.length} capítulos</span>
+                  <span>·</span>
+                  <span>${esc(bk.reading_time)}</span>
+                </div>
+                <span class="book-cta">Ler narrativa →</span>
+              </div>
+            </article>
+          `).join('')}
+        </div>
+        <footer class="narrative-hub-foot">
+          <div>Todas as datas, pessoas e documentos seguem o <strong>Genealogical Proof Standard (GPS)</strong>, distinguindo fatos confirmados de mitos e hipóteses.</div>
+          <div style="margin-top:8px;">Pesquisa e curadoria por <strong style="color:var(--ink);">Luca Bustamante Corradi</strong> ❤️</div>
+        </footer>
+      `;
+      return;
+    }
+
+    // 2. FULL LITERARY BOOK VIEW (LIVRO I — LADO DO PAI | LIVRO II — LADO DA MÃE)
+    const bk = books[state.narrativeBook];
+    const otherKey = state.narrativeBook === 'paterna' ? 'materna' : 'paterna';
+    const otherBk = books[otherKey];
+
+    art.className = 'summary-article';
+    if (prog) { prog.classList.remove('hidden'); prog.style.width = '0%'; prog.style.background = bk.accent || 'var(--ochre)'; }
+
+    ticks.innerHTML = bk.chapters.map((ch, idx) =>
       `<button class="chapter-tick ${idx === 0 ? 'active' : ''}" data-scroll-ch="${esc(ch.id)}" title="${esc(ch.title)}" aria-label="${esc(ch.title)}"></button>`
     ).join('');
 
     art.innerHTML = `
       <header class="summary-hero">
-        <h1>Famílias Corradi &amp; Bustamante</h1>
-        <p class="summary-sub">662 anos de história documentada entre a Europa e Minas Gerais · 1364–2026</p>
-        <p class="summary-byline">Pesquisa, arquitetura documental GPS e site por <strong>Luca Bustamante Corradi</strong></p>
+        <div style="margin-bottom:14px;">
+          <button class="chapter-action-btn" data-open-book="hub" type="button">← Ver as duas narrativas</button>
+        </div>
+        <div class="chapter-eyebrow" style="color:${bk.accent};">${esc(bk.book_number)} · ${esc(bk.side_label)} · ${esc(bk.span)}</div>
+        <h1>${esc(bk.title)}</h1>
+        <p class="summary-sub">${esc(bk.subtitle)}</p>
+        <p class="summary-byline">${(bk.flags || []).join(' ')} · ${bk.chapters.length} capítulos (${esc(bk.reading_time)}) · Por <strong>Luca Bustamante Corradi</strong></p>
       </header>
-      ${DATA.chapters.map(ch => {
+      ${bk.chapters.map(ch => {
         const figArt = ch.figure ? artifactsById[ch.figure.artifact_id] : null;
         const cites = (ch.citations || []).map(cid => `<sup class="cite-sup" data-show-source="${esc(cid)}" title="${esc(sourcesById[cid]?.title || cid)}">[${esc(cid)}]</sup>`).join('');
         const peopleHtml = (ch.person_ids || []).map(pid => peopleById[pid]).filter(Boolean).map(p => `
@@ -1757,16 +1856,36 @@
             <span class="chip-avatar">${p.portrait ? `<img src="${esc(p.portrait)}" alt="" />` : esc(initials(p.name))}</span>
             <span>${esc(shortName(p.name))}</span>
           </button>`).join('');
+
+        let actionHtml = '';
+        if (ch.action) {
+          if (ch.action.type === 'journey') {
+            actionHtml = `<div class="story-action-row"><button class="story-action-btn" data-story-journey="${esc(ch.action.pid)}" type="button">🗺 ${esc(ch.action.label)}</button></div>`;
+          } else if (ch.action.type === 'artifact_line') {
+            actionHtml = `<div class="story-action-row"><button class="story-action-btn" data-story-art="${esc(ch.action.art)}" data-story-line="${esc(ch.action.line)}" type="button">🔍 ${esc(ch.action.label)}</button></div>`;
+          }
+        }
+
         return `
           <section class="summary-chapter" id="sec-${esc(ch.id)}">
-            <div class="chapter-eyebrow">${esc(ch.eyebrow)}</div>
+            <div class="chapter-eyebrow" style="color:${bk.accent};">${esc(ch.eyebrow)}</div>
             <h2>${esc(ch.title)}</h2>
             <div class="chapter-meta-bar">
               ${peopleHtml}
-              <button class="chapter-action-btn" data-share-ch="${esc(ch.id)}" type="button">↗ Compartilhar</button>
-              <button class="chapter-action-btn" data-note-ch="${esc(ch.id)}" type="button">✎ Anotar</button>
+              <button class="chapter-action-btn" data-share-ch="${esc(ch.id)}" data-share-book="${esc(bk.id)}" type="button">↗ Compartilhar</button>
+              <button class="chapter-action-btn" data-note-ch="${esc(ch.id)}" data-note-book="${esc(bk.id)}" type="button">✎ Anotar</button>
             </div>
             ${ch.paragraphs.map((para, i) => `<p>${esc(para)}${i === ch.paragraphs.length - 1 ? cites : ''}</p>`).join('')}
+            ${ch.quote ? `
+              <div class="story-quote">
+                <blockquote>“${esc(ch.quote.text)}”</blockquote>
+                <cite>— ${esc(ch.quote.attribution)}</cite>
+              </div>` : ''}
+            ${ch.curiosity ? `
+              <aside class="story-curiosity">
+                <div class="story-curiosity-label">✦ ${esc(ch.curiosity.label)}</div>
+                <p>${esc(ch.curiosity.text)}</p>
+              </aside>` : ''}
             ${figArt ? `
               <figure class="summary-figure">
                 <div class="summary-figure-frame" data-open-artifact="${esc(figArt.id)}">
@@ -1775,8 +1894,18 @@
                 <figcaption>${esc(ch.figure.caption)}</figcaption>
               </figure>` : ''}
             ${ch.map_illustration ? engravedMapSVG(ch.map_illustration) : ''}
+            ${actionHtml}
           </section>`;
       }).join('')}
+      ${otherBk ? `
+        <div class="book-nav-banner">
+          <div>
+            <div style="font-size:11.5px;font-weight:600;text-transform:uppercase;letter-spacing:0.05em;color:${otherBk.accent};">Continue a leitura · ${esc(otherBk.book_number)} (${esc(otherBk.side_label)})</div>
+            <h3>${esc(otherBk.title)}</h3>
+            <div style="font-size:12.5px;color:var(--ink-3);margin-top:3px;">${esc(otherBk.houses)} · ${esc(otherBk.span)}</div>
+          </div>
+          <button class="btn-solid" style="padding:0 18px;" data-open-book="${esc(otherBk.id)}" type="button">Ler ${esc(otherBk.side_label)} →</button>
+        </div>` : ''}
       <footer class="summary-colophon">
         <div><strong>Arquivo Histórico Familiar Corradi &amp; Bustamante</strong></div>
         <div style="margin-top:6px;font-size:13.5px;color:var(--ink-3);">
@@ -1785,18 +1914,12 @@
         <div style="margin-top:10px;">Feito por <strong>Luca Bustamante Corradi</strong> ❤️</div>
       </footer>
     `;
-
-    // Track active chapter tick on scroll
-    const scroller = document.getElementById('view-summary');
-    scroller.addEventListener('scroll', () => {
-      let activeId = DATA.chapters[0].id;
-      for (const ch of DATA.chapters) {
-        const sec = document.getElementById(`sec-${ch.id}`);
-        if (sec && sec.getBoundingClientRect().top <= 180) activeId = ch.id;
-      }
-      document.querySelectorAll('.chapter-tick').forEach(t => t.classList.toggle('active', t.dataset.scrollCh === activeId));
-    }, { passive: true });
   }
+
+  document.getElementById('narrativeSubTabs').addEventListener('click', e => {
+    const b = e.target.closest('[data-book-tab]');
+    if (b) openNarrativeBook(b.dataset.bookTab);
+  });
 
   document.getElementById('chapterTicks').addEventListener('click', e => {
     const b = e.target.closest('[data-scroll-ch]');
@@ -1920,15 +2043,32 @@
       }
       return;
     }
+    const ob = e.target.closest('[data-open-book]');
+    if (ob) {
+      openNarrativeBook(ob.dataset.openBook);
+      return;
+    }
+    const sj = e.target.closest('[data-story-journey]');
+    if (sj) {
+      startJourney(sj.dataset.storyJourney);
+      return;
+    }
+    const sa = e.target.closest('[data-story-art]');
+    if (sa) {
+      openLightboxById(sa.dataset.storyArt, sa.dataset.storyLine || null);
+      return;
+    }
     const sc = e.target.closest('[data-share-ch]');
     if (sc) {
-      copyShareLink(`#view=summary&ch=${sc.dataset.shareCh}`, 'Link deste capítulo copiado!');
+      const bk = sc.dataset.shareBook || state.narrativeBook || 'paterna';
+      copyShareLink(`#view=narrativa&book=${bk}&ch=${sc.dataset.shareCh}`, 'Link deste capítulo copiado!');
       return;
     }
     const nc = e.target.closest('[data-note-ch]');
     if (nc) {
-      const ch = DATA.chapters.find(c => c.id === nc.dataset.noteCh);
-      if (ch) openNotesDrawer({ targetType: 'Capítulo', targetId: ch.id, targetLabel: `${ch.title} (${ch.id})` });
+      const bk = DATA.narratives?.[nc.dataset.noteBook || state.narrativeBook];
+      const ch = bk?.chapters.find(c => c.id === nc.dataset.noteCh) || DATA.chapters.find(c => c.id === nc.dataset.noteCh);
+      if (ch) openNotesDrawer({ targetType: 'Narrativa', targetId: ch.id, targetLabel: `${ch.title} (${ch.id})` });
     }
   });
 
@@ -2336,15 +2476,17 @@
     } else if (params.get('place') && placesById[params.get('place')]) {
       jumpToPlace(params.get('place'));
     } else if (params.get('view')) {
-      const v = params.get('view');
+      const rawV = params.get('view');
+      const v = rawV === 'narrativa' ? 'summary' : rawV;
       if (['tree', 'artifacts', 'timeline', 'places', 'summary'].includes(v)) {
-        switchView(v);
+        const bk = params.get('book');
         const ch = params.get('ch');
-        if (v === 'summary' && ch) {
-          setTimeout(() => {
-            const sec = document.getElementById(`sec-${ch}`);
-            if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
-          }, 120);
+        if (v === 'summary') {
+          state.narrativeBook = (bk === 'paterna' || bk === 'materna') ? bk : (ch?.startsWith('m') ? 'materna' : ch?.startsWith('p') ? 'paterna' : 'hub');
+        }
+        switchView(v);
+        if (v === 'summary') {
+          openNarrativeBook(state.narrativeBook, ch);
         }
       }
     }
