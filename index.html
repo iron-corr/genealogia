@@ -81,6 +81,12 @@
           <span class="search-label">Buscar</span>
           <kbd class="kbd">⌘K</kbd>
         </button>
+        <button id="textSizeBtn" class="pill pill-aa" type="button" title="Aumentar tamanho da letra (acessibilidade)" aria-label="Tamanho da letra">Aa</button>
+        <button id="notesTriggerBtn" class="pill pill-notes" type="button" title="Anotações e correções da família para o Luca" aria-label="Notas da família">
+          <span>✎</span>
+          <span class="notes-label">Notas</span>
+          <span id="notesCountBadge" class="notes-badge hidden">0</span>
+        </button>
         <button id="heraldryInfoBtn" class="pill pill-icon" type="button" title="Heráldica, Casas e Créditos" aria-label="Heráldica, Casas e Créditos">
           <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.2L13 4v4c0 3.1-2.1 5.3-5 6.2C5.1 13.3 3 11.1 3 8V4l5-1.8z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
         </button>
@@ -110,9 +116,10 @@
         <div id="timelineContent" class="timeline-shell"></div>
       </section>
 
-      <!-- 4. PLACES VIEW (INTERACTIVE MAP) -->
+      <!-- 4. PLACES VIEW (INTERACTIVE MAP + LIFE-JOURNEY STEPPER) -->
       <section id="view-places" class="view" aria-label="Mapa de Lugares Históricos">
         <div id="placesMap" class="places-map-canvas"></div>
+        <aside id="journeyCard" class="journey-card hidden" aria-label="Jornada de vida no mapa"></aside>
       </section>
 
       <!-- 5. SUMMARY VIEW (EDITORIAL MONOGRAPH) -->
@@ -201,6 +208,22 @@
         <!-- Places controls -->
         <div id="ctrl-places" class="ctrl-group hidden">
           <div class="popover-anchor">
+            <button id="journeysPillBtn" class="pill pill-sm" type="button">
+              <span id="journeysLabel">Jornadas</span>
+              <svg class="chev" viewBox="0 0 16 16"><path d="M4.5 6.5L8 10l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <div id="journeysPopover" class="popover popover-up hidden">
+              <div class="popover-section-label">Rotas de Vida Documentadas</div>
+              <button class="popover-item" data-journey="I011"><span><strong>Marcellino Corradi</strong> <small>Roverè Veronese → Rio → Itaúna</small></span></button>
+              <button class="popover-item" data-journey="I136"><span><strong>Dr. Luiz Fortes Bustamante</strong> <small>Ourém → Rio → São João del-Rei</small></span></button>
+              <button class="popover-item" data-journey="I214"><span><strong>Antônio Vilela Frazão</strong> <small>Frazão (Porto) → Tamanduá → MG</small></span></button>
+              <button class="popover-item" data-journey="I030"><span><strong>Joaquim P. Barbosa Cabral</strong> <small>Baião (Porto) → Campos → Itaúna</small></span></button>
+              <button class="popover-item" data-journey="I240"><span><strong>Hans van Brant</strong> <small>Antuérpia (1643) → Lisboa</small></span></button>
+              <button class="popover-item" data-journey="I181"><span><strong>Dr. Antônio Bustamante</strong> <small>Itanhandu → Itaúna (1933–1943)</small></span></button>
+            </div>
+          </div>
+
+          <div class="popover-anchor">
             <button id="eraPillBtn" class="pill pill-sm" type="button">
               <span id="eraLabel">Todos os anos</span>
               <svg class="chev" viewBox="0 0 16 16"><path d="M4.5 6.5L8 10l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -267,12 +290,14 @@
     </aside>
 
     <!-- ================================================================
-         DARK ARCHIVAL ARTIFACT LIGHTBOX
+         DARK ARCHIVAL ARTIFACT LIGHTBOX (WITH HANDWRITING & FACE OVERLAYS + PINS)
          ================================================================ -->
     <div id="artifactLightbox" class="lightbox hidden" role="dialog" aria-modal="true" aria-label="Visualizador de artefato">
       <div class="lb-top">
         <div class="lb-date" id="lbDate">02/05/1888</div>
         <div class="lb-top-actions">
+          <button id="lbToggleOverlay" class="lb-pill-btn active" type="button" title="Mostrar ou ocultar linhas e rostos identificados">Aa Linhas</button>
+          <button id="lbPinModeBtn" class="lb-pill-btn" type="button" title="Clique em qualquer ponto da imagem para deixar uma anotação para o Luca">✎ Anotar</button>
           <button id="lbToggleInfo" class="lb-circle active" type="button" title="Mostrar ou ocultar painel de análise" aria-label="Painel de análise">i</button>
           <button id="lbClose" class="lb-circle" type="button" title="Fechar (Esc)" aria-label="Fechar">×</button>
         </div>
@@ -282,7 +307,12 @@
         <div class="lb-stage" id="lbStage">
           <button id="lbPrev" class="lb-nav lb-prev" type="button" aria-label="Documento anterior">‹</button>
           <div class="lb-img-wrap" id="lbImgWrap">
-            <img id="lbImg" src="" alt="" draggable="false" />
+            <div class="lb-img-frame" id="lbImgFrame">
+              <img id="lbImg" src="" alt="" draggable="false" />
+              <div id="lbOverlayLayer" class="lb-overlay-layer"></div>
+              <div id="lbPinsLayer" class="lb-pins-layer"></div>
+              <div id="lbInlinePopover" class="lb-inline-popover hidden"></div>
+            </div>
           </div>
           <button id="lbNext" class="lb-nav lb-next" type="button" aria-label="Próximo documento">›</button>
 
@@ -304,6 +334,20 @@
         </aside>
       </div>
     </div>
+
+    <!-- ================================================================
+         FLOATING FAMILY NOTES DRAWER ("NOTAS PARA O LUCA")
+         ================================================================ -->
+    <aside id="notesDrawer" class="floating-drawer closed" aria-label="Anotações e correções da família">
+      <div class="drawer-topbar">
+        <span class="drawer-eyebrow">✎ NOTAS &amp; CORREÇÕES PARA O LUCA</span>
+        <button id="closeNotesDrawer" class="icon-close" type="button" aria-label="Fechar notas">×</button>
+      </div>
+      <div id="notesDrawerBody" class="drawer-scroll"></div>
+    </aside>
+
+    <!-- Toast notification -->
+    <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 
     <!-- ================================================================
          COMMAND PALETTE SEARCH MODAL (⌘K)

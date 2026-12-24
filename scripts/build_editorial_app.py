@@ -229,6 +229,16 @@ def build_artifacts() -> list[dict]:
                 "Nº 45 \" Virgilio, 3 1/2, \", \", \"\n"
                 "Nº 46 \" Orazio, 1, \", \", \""
             ),
+            "regions": [
+                {"id": "h0", "kind": "line", "line": "Cab.", "x": 4, "y": 16, "w": 92, "h": 7, "text": "Nº d'Ordre | NOMS ET PRÉNOMS | AGE | PROFESSION | PATRIE | DEST.", "status": "Cabeçalho impresso (francês)", "note": "Formulário de bordo de navio sob bandeira francesa (Vapor Tibet)."},
+                {"id": "41", "kind": "line", "line": "41", "x": 4, "y": 25.2, "w": 92, "h": 3.1, "text": "Cumerlato Figli Giacomo · 1 ano · Contadino · Italie · Rio", "status": "Conferido no original", "note": "Linha imediatamente acima dos Corradi; família vizinha de viagem."},
+                {"id": "42", "kind": "line", "line": "42", "x": 4, "y": 28.4, "w": 92, "h": 3.1, "text": "Corradi Marcellino · 31 anos · Casado (C) · Contadino · Italie · Rio", "status": "Conferido no original", "person_id": "I011", "note": "Nascido em 21/02/1857 em Roverè Veronese — exatamente 31 anos e 2 meses em 02/05/1888."},
+                {"id": "43", "kind": "line", "line": "43", "x": 4, "y": 31.6, "w": 92, "h": 3.1, "text": "Moglie Benardina · 28 anos · Casada (C) [Maria Vereconda Corlaiti]", "status": "Grafia fonética confirmada", "person_id": "I012", "note": "'Benardina' é adaptação fonética do escrivão para Vereconda (*16/01/1860 — 28 anos e 3 meses em 02/05/1888)."},
+                {"id": "44", "kind": "line", "line": "44", "x": 4, "y": 34.7, "w": 92, "h": 3.1, "text": "Figli Teresa · 5 anos [Thereza Corradi di Iório, *20/07/1882]", "status": "Conferido no original", "note": "5 anos e 9 meses na data do desembarque no Rio de Janeiro."},
+                {"id": "45", "kind": "line", "line": "45", "x": 4, "y": 37.8, "w": 92, "h": 3.1, "text": "\" Virgilio · 3½ anos [Virgílio Corradi, *18/05/1884]", "status": "Conferido no original", "note": "3 anos e 11 meses — faltavam apenas 16 dias para completar 4 anos!"},
+                {"id": "46", "kind": "line", "line": "46", "x": 4, "y": 40.9, "w": 92, "h": 3.1, "text": "\" Orazio · 1 ano [Horácio Corradi, *14/02/1887]", "status": "Conferido no original", "note": "1 ano e 2 meses em 02/05/1888. Antônio Marcelino (I007) ainda não havia nascido (*1892)."},
+                {"id": "53", "kind": "line", "line": "53–59", "x": 4, "y": 61.8, "w": 92, "h": 19.2, "text": "Cumerlato Antonio (48), Moglie Teresa (44), Giovanni (11), Giuseppe (9), Luigi (7), Ettore (4), Giovanna (2)", "status": "Prova cruzada (Vapor Tibet)", "note": "Família indexada no registro oficial do Vapor Tibet (Gênova → Rio de Janeiro, 02/05/1888), comprovando o navio e a data exata desta folha."},
+            ],
         },
         {
             "id": "ART02",
@@ -263,6 +273,12 @@ def build_artifacts() -> list[dict]:
                 "proferido pelo Dr. Coutinho, na ocasião do sepultamento de Bustamante da Costa.\""
             ),
             "original_text": "Recorte original de jornal impresso (ITA VOX, 07–14/10/1986, p. 06), com anotação manuscrita à tinta azul: 'FALECIDO 10/10/1943'.",
+            "regions": [
+                {"id": "f1", "kind": "face", "line": "Rosto 1", "x": 19.5, "y": 9, "w": 22, "h": 21, "text": "Dr. Antônio Bustamante da Costa (c.1910–1943)", "status": "Identificado na legenda", "person_id": "I181", "note": "Bisavô materno. Médico em Itaúna, poeta e presidente do Esporte Clube de Itaúna."},
+                {"id": "f2", "kind": "face", "line": "Rosto 2", "x": 61.5, "y": 8, "w": 22, "h": 21, "text": "Orlando Gomide", "status": "Identificado na legenda", "note": "Grande amigo que contribuiu decisivamente na vinda do Dr. Bustamante para Itaúna."},
+                {"id": "cap", "kind": "line", "line": "Legenda", "x": 9, "y": 45.8, "w": 57, "h": 8.2, "text": "ACIMA, À ESQUERDA, DR. BUSTAMANTE. AO SEU LADO, ORLANDO GOMIDE... FOTO TIRADA EM 10/11/1933.", "status": "Conferido no original", "note": "Data exata da fotografia preservada no recorte."},
+                {"id": "marg", "kind": "line", "line": "Manuscrito", "x": 75, "y": 74.5, "w": 18, "h": 7, "text": "FALECIDO 10/10/1943", "status": "Anotação manuscrita da família", "person_id": "I181", "note": "Anotação à tinta azul à margem do recorte, conferindo com o Cemitério Central de Itaúna."},
+            ],
         },
         {
             "id": "ART03",
@@ -708,6 +724,7 @@ def build_summary_chapters() -> list[dict]:
             "id": "ch1",
             "eyebrow": "Corradi & Corlaiti • Capítulo 1 • 1815–1892",
             "title": "Dos Montes Lessini ao Vapor Tibet",
+            "person_ids": ["I011", "I012", "I007", "I004", "I001"],
             "paragraphs": [
                 "Na memória da família Corradi, os antepassados teriam vindo da Áustria. O cruzamento entre os registros paroquiais de Verona e a geopolítica europeia do século XIX revela por que essa memória estava certa: Roverè Veronese (antiga Roverè di Velo), onde nasceram Marcellino Corradi (21/02/1857) e Maria Vereconda Corlaiti (16/01/1860), foi o primeiro dos XIII Comuni Cimbri — colônia germânica alpina fundada em 1287 — e pertencia ao Império Austríaco (Reino Lombardo-Vêneto) até 1866.",
                 "Em 2 de maio de 1888, onze dias antes da assinatura da Lei Áurea, o manifesto de bordo do Vapor francês Tibet, partido de Gênova rumo ao Porto do Rio de Janeiro, registrou nas linhas 42 a 46 a chegada de Marcellino (31 anos, contadino), sua esposa grafada foneticamente como 'Benardina' (28) e os três filhos mais velhos: Teresa (5), Virgílio (3½) e Orázio (1). Todas as cinco idades conferem ao mês com as datas familiares.",
@@ -724,6 +741,7 @@ def build_summary_chapters() -> list[dict]:
             "id": "ch2",
             "eyebrow": "Fortes Bustamante & Fuertes • Capítulo 2 • 1364–1943",
             "title": "Das Astúrias ao 'Milionário do Bem' em Itaúna",
+            "person_ids": ["I181", "I182", "I136", "I142", "I163"],
             "paragraphs": [
                 "Pelo ramo paterno de Gláucia Oliveira Bustamante Corradi (I002), a árvore recua vinte e duas gerações contínuas até 10 de agosto de 1364, quando Gonzalo Fuertes de Cangas e Inês González figuram em escritura ligada ao Monastério de San Juan de Corias, nas Astúrias (Asturias Ilustrada, 1760). Onze gerações depois, o bacharel Dr. Luiz Fortes de Bustamante e Sá (1678–1741), natural de Ourém, torna-se Juiz de Fora do Rio de Janeiro (carta régia na Torre do Tombo) e primeiro sesmeiro da 'Sesmaria do Juiz de Fora' em 1713.",
                 "Nota metodológica GPS: a lenda oral que ligava o sobrenome Bustamante a um suposto 'Dom Rodrigo, sobrinho de Carlos Magno' no século VIII é expressamente refutada pela historiografia (S005, pp. 16–19, apoiada em Georges Duby). O sobrenome Bustamante entra na documentação verificável em Portugal no século XVII (Luiz de Bustamante × Jerônima de Esparsa), enquanto a raiz medieval de 1364 pertence à varonia asturiana Fuertes de Cangas.",
@@ -740,6 +758,7 @@ def build_summary_chapters() -> list[dict]:
             "id": "ch3",
             "eyebrow": "Nogueira de Faria & Mendes • Capítulo 3 • 1886–2017",
             "title": "A Casa de João Nogueira em Itaúna",
+            "person_ids": ["I005", "I182", "I183", "I246", "I247"],
             "paragraphs": [
                 "O cruzamento dos recortes do jornal ITA VOX (1987), dos registros do Cemitério Central de Itaúna (Lote 01/50/03), de 18 fontes no FamilySearch e de atas da Câmara Municipal resolveu o Conflito C010 e revelou a ascendência materna de Gláucio Nogueira Bustamante (I005).",
                 "Sua mãe, Raimunda Mendes Nogueira — conhecida por toda a vida como 'Nenzú', apelido que legou à filha Maria Nenzu — era filha única entre irmãos do líder cívico João Nogueira de Faria (1886–1950, membro do 2º Conselho Consultivo de Itaúna em 1932 e hoje homenageado com a Praça João Nogueira) e de Maria da Conceição Mendes. Entre os irmãos de Nenzú destacaram-se José Mendes Nogueira ('Zé Nogueira', 1924–2017, fundador do Grupo J. Mendes) e o médico Dr. Walter Mendes Nogueira (1926–1989)."
@@ -754,6 +773,7 @@ def build_summary_chapters() -> list[dict]:
             "id": "ch4",
             "eyebrow": "Oliveira Vilela & Caldeira Brant • Capítulo 4 • 1605–1936",
             "title": "De Antuérpia e do Porto ao Sagarana",
+            "person_ids": ["I006", "I190", "I192", "I214", "I234", "I240"],
             "paragraphs": [
                 "Pelo lado materno de Gláucia (Maria da Conceição Oliveira Bustamante, I006), a família encontra um dos capítulos mais singulares da literatura e da história mineira. Seu avô, o Major Antônio Luiz de Oliveira Vilela (1863–1936), chefe político de Itaguara, foi a inspiração direta de João Guimarães Rosa para o personagem Major Anacleto no conto 'A volta do marido pródigo', de Sagarana.",
                 "Recuando ao século XVIII, o Ten.-Cel. Antônio Vilela Frazão (*1725 em Frazão, Porto) legou um testamento de 28 páginas (1811/1813) descrevendo sua Fazenda Engenho do Bom Jardim da Mata do Jacaré, lavras de ouro no Paraopeba e o custeio dos estudos sacerdotais do neto.",
@@ -769,6 +789,7 @@ def build_summary_chapters() -> list[dict]:
             "id": "ch5",
             "eyebrow": "Faria Sodré & Troncos Paulistas • Capítulo 5 • 1470–1915",
             "title": "Da Ilha da Madeira a Pitangui e São Vicente",
+            "person_ids": ["I003", "I026", "I042", "I064", "I101", "I125"],
             "paragraphs": [
                 "A linhagem materna de Wanda Nogueira de Mattos Corradi (I003) atravessa Minas Gerais e São Paulo rumo aos primórdios da colonização atlântica. Passando por Flávio José de Faria (citado no Liberal Mineiro de 1882–1889) e pelo núcleo colonial de Miguel de Faria Sodré em Pitangui e Igaratinga, a árvore atinge a São Paulo quinhentista.",
                 "Nos inventários e testamentos do Arquivo do Estado de São Paulo (SAESP) surgem João do Prado (natural de Olivença, inventário de 1597), Felipa Vicente (†1627) e os troncos Leme, Bueno, Preto e Moraes de Antas — recuando ainda mais até Paulo Rodrigues no Funchal, Ilha da Madeira (c. 1470)."
@@ -779,6 +800,7 @@ def build_summary_chapters() -> list[dict]:
             "id": "ch6",
             "eyebrow": "Cabral & Mattos Pimenta • Capítulo 6 • 1746–1901",
             "title": "Do Porto a Campos dos Goytacazes",
+            "person_ids": ["I029", "I030", "I031"],
             "paragraphs": [
                 "Pela avó materna de Wanda (Almerinda de Mattos Faria), a pesquisa cruza Minas rumo ao Norte Fluminense. Joaquim Pereira Barbosa Cabral (nascido em São João de Ovil, Baião, Porto) e Maria Cândida de Mattos Pimenta (de raízes em Marco de Canaveses desde 1746) foram cofundadores da Igreja Presbiteriana de Campos dos Goytacazes em 11 de março de 1877.",
                 "A Hemeroteca Digital da Biblioteca Nacional confirmou quinze menções a Joaquim na imprensa do Rio de Janeiro entre 1872 e 1899 (Gazeta de Campos, Jornal do Commercio, O Paiz e O Fluminense) — silenciando exatamente após seu falecimento em janeiro de 1901."
@@ -789,6 +811,7 @@ def build_summary_chapters() -> list[dict]:
             "id": "ch7",
             "eyebrow": "Fronteiras da Pesquisa • Capítulo 7 • Padrão GPS",
             "title": "Convergências, Hipóteses e Próximos Cartórios",
+            "person_ids": ["I008", "I025", "I027", "I170", "I177"],
             "paragraphs": [
                 "Seguindo o Genealogical Proof Standard (GPS), toda hipótese ainda sem certidão primária permanece estritamente separada da árvore confirmada. Entre elas está a possível convergência dos ramos Corradi (I001) e Bustamante (I002) na São Paulo do século XVI via João do Prado e Felipa Vicente (H009, Provável), e a pista paleográfica de 1619 mencionando parentesco com a descendência de João Ramalho e Bartira (H007, Hipótese).",
                 "No plano recente (Geração −3 em Itaúna), duas frentes cartorárias permanecem abertas para futuras atualizações: o ramo Oliveira de Iracema de Oliveira Corradi (1900–1936, BW-005) e o ramo Nogueira de Olímpio Nogueira de Sousa (c. 1877–1963, BW-006)."

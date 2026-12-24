@@ -81,8 +81,9 @@
     return '';
   };
   const shortName = name => {
-    const parts = String(name || '').replace(/["“”]/g, '').trim().split(/\s+/);
+    const parts = String(name || '').replace(/\(.*?\)/g, '').replace(/["“”]/g, '').trim().split(/\s+/).filter(Boolean);
     if (parts.length <= 2) return parts.join(' ');
+    if (/^(Dr\.|Dra\.|Major|Ten\.-Cel\.|Pe\.|D\.)$/i.test(parts[0])) return `${parts[0]} ${parts[1]}`;
     return `${parts[0]} ${parts[parts.length - 1]}`;
   };
   const genLabel = gen => {
@@ -900,18 +901,29 @@
         </div>` : '<p class="bio-copy">Ainda não há fotografias ou digitalizações vinculadas diretamente a este ancestral. Veja o acervo completo na aba <strong>Artefatos</strong>.</p>';
     }
 
+    const jStops = buildJourneyStops(p.id);
+    const relPhrase = relationshipPhrase(p, paths);
+
     personDrawerBody.innerHTML = `
       <div class="drawer-profile-head">
         <div class="drawer-avatar">${avatarHtml}</div>
         <div style="min-width:0;">
           <h2 class="drawer-name">${esc(p.name)}</h2>
-          <div class="drawer-sub">${esc(genLabel(p.gen))}${life ? ` • ${esc(life)}` : ''}</div>
+          <div class="drawer-sub">${esc(relPhrase)}${life ? ` • ${esc(life)}` : ''}</div>
         </div>
       </div>
 
       <div class="drawer-actions">
         <button class="btn-solid" id="btnShowInTree" type="button">Mostrar na árvore</button>
-        <button class="btn-outline" id="btnSetAsRoot" type="button">Centralizar raiz</button>
+        ${jStops.length >= 2
+          ? `<button class="btn-outline" id="btnFollowJourney" type="button">Seguir jornada (${jStops.length})</button>`
+          : `<button class="btn-outline" id="btnSetAsRoot" type="button">Centralizar raiz</button>`}
+      </div>
+
+      <div style="display:flex;gap:6px;margin:-6px 0 12px;flex-wrap:wrap;">
+        ${jStops.length >= 2 ? `<button class="chapter-action-btn" id="btnSetAsRoot" type="button">◎ Centralizar raiz</button>` : ''}
+        <button class="chapter-action-btn" id="btnSharePerson" type="button">↗ Compartilhar link</button>
+        <button class="chapter-action-btn" id="btnNotePerson" type="button">✎ Sugerir correção</button>
       </div>
 
       <div class="drawer-subtabs" role="tablist">
@@ -929,6 +941,13 @@
     const st = e.target.closest('[data-subtab]');
     if (st) { state.personSubTab = st.dataset.subtab; renderPersonDrawer(); return; }
     if (e.target.closest('#btnShowInTree')) { focusPersonInFan(state.selectedPersonId); return; }
+    if (e.target.closest('#btnFollowJourney')) { startJourney(state.selectedPersonId); return; }
+    if (e.target.closest('#btnSharePerson')) { copyShareLink(`#person=${state.selectedPersonId}`, 'Link desta pessoa copiado!'); return; }
+    if (e.target.closest('#btnNotePerson')) {
+      const p = peopleById[state.selectedPersonId];
+      if (p) openNotesDrawer({ targetType: 'Pessoa', targetId: p.id, targetLabel: `${p.name} (${p.id})` });
+      return;
+    }
     if (e.target.closest('#btnSetAsRoot')) {
       state.rootId = state.selectedPersonId;
       layoutFan();
@@ -1034,17 +1053,100 @@
   // Dark Archival Lightbox
   const lb = document.getElementById('artifactLightbox');
   const lbImg = document.getElementById('lbImg');
+  const lbImgFrame = document.getElementById('lbImgFrame');
+  const lbOverlayLayer = document.getElementById('lbOverlayLayer');
+  const lbPinsLayer = document.getElementById('lbPinsLayer');
+  const lbInlinePopover = document.getElementById('lbInlinePopover');
   const lbSidebar = document.getElementById('lbSidebar');
 
-  function openLightboxById(artId) {
+  state.lbOverlayOn = true;
+  state.lbPinMode = false;
+  state.lbActiveRegionIdx = -1;
+  state.lbLineFilter = '';
+
+  function openLightboxById(artId, focusRegionId = null) {
     const idx = DATA.artifacts.findIndex(a => a.id === artId);
     state.lbIndex = idx >= 0 ? idx : 0;
     state.lbZoom = 1;
     state.lbShowParsed = false;
+    state.lbPinMode = false;
+    state.lbLineFilter = '';
+    const art = DATA.artifacts[state.lbIndex];
+    state.lbActiveRegionIdx = focusRegionId && art?.regions
+      ? art.regions.findIndex(r => r.id === String(focusRegionId) || r.line === String(focusRegionId))
+      : -1;
     lb.classList.remove('hidden');
     renderLightbox();
   }
-  function closeLightbox() { lb.classList.add('hidden'); }
+  function closeLightbox() {
+    lb.classList.add('hidden');
+    state.lbPinMode = false;
+    state.lbActiveRegionIdx = -1;
+  }
+
+  function renderLightboxOverlays() {
+    const a = DATA.artifacts[state.lbIndex];
+    const regions = (a && a.regions) || [];
+    const ovBtn = document.getElementById('lbToggleOverlay');
+    if (ovBtn) {
+      ovBtn.classList.toggle('hidden', regions.length === 0);
+      ovBtn.classList.toggle('active', state.lbOverlayOn);
+    }
+    const pinBtn = document.getElementById('lbPinModeBtn');
+    if (pinBtn) pinBtn.classList.toggle('pin-active', state.lbPinMode);
+    lbImgFrame.classList.toggle('pin-cursor', state.lbPinMode);
+
+    if (!state.lbOverlayOn || !regions.length) {
+      lbOverlayLayer.innerHTML = '';
+      lbInlinePopover.classList.add('hidden');
+    } else {
+      lbOverlayLayer.innerHTML = regions.map((r, i) => {
+        const isFace = r.kind === 'face';
+        const act = i === state.lbActiveRegionIdx ? 'active' : '';
+        return `<button type="button" class="lb-overlay-box ${isFace ? 'face-box' : ''} ${act}" data-region-idx="${i}"
+          style="left:${r.x}%;top:${r.y}%;width:${r.w}%;height:${r.h}%;"
+          title="${esc(r.text)}" aria-label="${esc(r.text)}">
+          ${isFace ? `<span class="lb-face-tag-pill">${esc(shortName(r.text))}</span>` : ''}
+        </button>`;
+      }).join('');
+
+      if (state.lbActiveRegionIdx >= 0 && regions[state.lbActiveRegionIdx]) {
+        const r = regions[state.lbActiveRegionIdx];
+        const popTop = Math.min(76, Math.max(4, r.y + r.h + 2));
+        const popLeft = Math.min(54, Math.max(4, r.x));
+        lbInlinePopover.style.top = `${popTop}%`;
+        lbInlinePopover.style.left = `${popLeft}%`;
+        lbInlinePopover.innerHTML = `
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+            <div class="lb-pop-status">✓ ${esc(r.status || 'Conferido')} · ${esc(r.line)}</div>
+            <button type="button" class="lb-pop-btn" id="lbClosePop" style="padding:1px 6px;">×</button>
+          </div>
+          <div class="lb-pop-text">${esc(r.text)}</div>
+          ${r.note ? `<div class="lb-pop-note">${esc(r.note)}</div>` : ''}
+          <div class="lb-pop-actions">
+            <div style="display:flex;gap:4px;">
+              <button type="button" class="lb-pop-btn" id="lbPopPrev">‹</button>
+              <span style="font-size:11px;color:var(--ink-3);align-self:center;">${state.lbActiveRegionIdx + 1}/${regions.length}</span>
+              <button type="button" class="lb-pop-btn" id="lbPopNext">›</button>
+            </div>
+            <div style="display:flex;gap:4px;">
+              ${r.person_id ? `<button type="button" class="lb-pop-btn" data-lb-person="${esc(r.person_id)}">Ver perfil →</button>` : ''}
+              <button type="button" class="lb-pop-btn" id="lbCopyLineLink">🔗 Link</button>
+            </div>
+          </div>`;
+        lbInlinePopover.classList.remove('hidden');
+      } else {
+        lbInlinePopover.classList.add('hidden');
+      }
+    }
+
+    // Render saved family pins on this artifact
+    const pins = loadFamilyNotes().filter(n => n.targetId === a?.id && typeof n.xPct === 'number');
+    lbPinsLayer.innerHTML = pins.map((n, idx) => `
+      <button type="button" class="lb-pin-marker" data-open-notes="1"
+        style="left:${n.xPct}%;top:${n.yPct}%;" title="${esc(n.author ? `${n.author}: ` : '')}${esc(n.text)}">${idx + 1}</button>
+    `).join('');
+  }
 
   function renderLightbox() {
     const a = DATA.artifacts[state.lbIndex];
@@ -1052,14 +1154,39 @@
     document.getElementById('lbDate').textContent = `${a.date}  ·  ${state.lbIndex + 1} / ${DATA.artifacts.length}`;
     lbImg.src = a.image;
     lbImg.alt = a.title;
-    lbImg.style.transform = `scale(${state.lbZoom})`;
+    lbImgFrame.style.transform = `scale(${state.lbZoom})`;
     document.getElementById('lbZoomPct').textContent = `${Math.round(state.lbZoom * 100)}%`;
     document.getElementById('lbCaptionTitle').textContent = a.title;
-    document.getElementById('lbCaptionSub').textContent = a.subtitle;
+    document.getElementById('lbCaptionSub').textContent = state.lbPinMode
+      ? 'Modo anotação ativo — clique em qualquer ponto da imagem para deixar um recado ao Luca'
+      : a.subtitle;
 
     const peopleChips = (a.person_ids || []).map(pid => peopleById[pid]).filter(Boolean).map(p =>
       `<button class="lb-evidence-chip" style="width:auto;display:inline-flex;align-items:center;gap:6px;padding:5px 10px;margin:0 6px 6px 0;" data-lb-person="${esc(p.id)}">${esc(p.name)}</button>`
     ).join('');
+
+    const regions = a.regions || [];
+    const q = state.lbLineFilter.trim().toLowerCase();
+    const filteredRegions = regions.map((r, i) => ({ r, i })).filter(({ r }) =>
+      !q || `${r.line} ${r.text} ${r.note || ''}`.toLowerCase().includes(q)
+    );
+
+    const regionsHtml = regions.length ? `
+      <div style="margin-top:14px;font-size:11px;text-transform:uppercase;letter-spacing:0.06em;color:rgba(242,239,233,0.52);">
+        Leitura interativa na imagem (${regions.length})
+      </div>
+      <input id="lbLineSearch" class="lb-line-search" type="search" value="${esc(state.lbLineFilter)}" placeholder="Buscar nome ou linha nesta imagem..." />
+      <div>
+        ${filteredRegions.map(({ r, i }) => `
+          <button type="button" class="lb-line-row ${i === state.lbActiveRegionIdx ? 'active' : ''}" data-region-idx="${i}">
+            <span class="lb-line-num">${esc(r.line)}</span>
+            <div>
+              <div style="font-size:12.5px;line-height:1.35;">${esc(r.text)}</div>
+              <div style="font-size:11px;color:rgba(242,239,233,0.55);margin-top:2px;">${esc(r.status || '')}</div>
+            </div>
+          </button>
+        `).join('')}
+      </div>` : '';
 
     const content = state.lbShowParsed ? `
       <button id="lbBackOverview" class="lb-evidence-chip" style="margin-bottom:14px;">← Voltar ao resumo do documento</button>
@@ -1081,38 +1208,120 @@
       <button id="lbOpenParsed" class="lb-evidence-chip" style="margin-top:10px;border-color:rgba(255,255,255,0.26);font-weight:500;">
         ¶ Ler transcrição completa e análise paleográfica →
       </button>
+      ${regionsHtml}
       ${peopleChips ? `<div style="margin-top:18px;font-size:11px;text-transform:uppercase;letter-spacing:0.06em;color:rgba(242,239,233,0.48);margin-bottom:8px;">Pessoas citadas</div><div>${peopleChips}</div>` : ''}
     `;
     document.getElementById('lbSidebarContent').innerHTML = content;
+    renderLightboxOverlays();
+
+    const sInp = document.getElementById('lbLineSearch');
+    if (sInp) {
+      sInp.addEventListener('input', e => {
+        const pos = e.target.selectionStart;
+        state.lbLineFilter = e.target.value;
+        renderLightbox();
+        const again = document.getElementById('lbLineSearch');
+        if (again) { again.focus(); again.setSelectionRange(pos, pos); }
+      });
+    }
   }
 
   document.getElementById('lbClose').addEventListener('click', closeLightbox);
   document.getElementById('lbPrev').addEventListener('click', () => {
     state.lbIndex = (state.lbIndex - 1 + DATA.artifacts.length) % DATA.artifacts.length;
-    state.lbZoom = 1; state.lbShowParsed = false; renderLightbox();
+    state.lbZoom = 1; state.lbShowParsed = false; state.lbActiveRegionIdx = -1; state.lbLineFilter = '';
+    renderLightbox();
   });
   document.getElementById('lbNext').addEventListener('click', () => {
     state.lbIndex = (state.lbIndex + 1) % DATA.artifacts.length;
-    state.lbZoom = 1; state.lbShowParsed = false; renderLightbox();
+    state.lbZoom = 1; state.lbShowParsed = false; state.lbActiveRegionIdx = -1; state.lbLineFilter = '';
+    renderLightbox();
   });
   document.getElementById('lbZoomIn').addEventListener('click', () => {
     state.lbZoom = Math.min(3, +(state.lbZoom + 0.25).toFixed(2));
-    lbImg.style.transform = `scale(${state.lbZoom})`;
+    lbImgFrame.style.transform = `scale(${state.lbZoom})`;
     document.getElementById('lbZoomPct').textContent = `${Math.round(state.lbZoom * 100)}%`;
   });
   document.getElementById('lbZoomOut').addEventListener('click', () => {
     state.lbZoom = Math.max(0.5, +(state.lbZoom - 0.25).toFixed(2));
-    lbImg.style.transform = `scale(${state.lbZoom})`;
+    lbImgFrame.style.transform = `scale(${state.lbZoom})`;
     document.getElementById('lbZoomPct').textContent = `${Math.round(state.lbZoom * 100)}%`;
+  });
+  document.getElementById('lbToggleOverlay').addEventListener('click', () => {
+    state.lbOverlayOn = !state.lbOverlayOn;
+    renderLightboxOverlays();
+  });
+  document.getElementById('lbPinModeBtn').addEventListener('click', () => {
+    state.lbPinMode = !state.lbPinMode;
+    renderLightbox();
+    if (state.lbPinMode) showToast('Clique em qualquer ponto da imagem para fixar uma nota');
   });
   document.getElementById('lbToggleInfo').addEventListener('click', e => {
     state.lbInfoOpen = !state.lbInfoOpen;
     lbSidebar.classList.toggle('collapsed', !state.lbInfoOpen);
     e.currentTarget.classList.toggle('active', state.lbInfoOpen);
   });
+
+  // Click on Lightbox image frame: either drop a coordinate pin OR select an overlay region
+  lbImgFrame.addEventListener('click', e => {
+    if (e.target.closest('#lbInlinePopover')) return;
+    if (e.target.closest('[data-open-notes]')) { closeLightbox(); openNotesDrawer(); return; }
+    if (state.lbPinMode) {
+      const rect = lbImg.getBoundingClientRect();
+      const xPct = +(((e.clientX - rect.left) / rect.width) * 100).toFixed(1);
+      const yPct = +(((e.clientY - rect.top) / rect.height) * 100).toFixed(1);
+      if (xPct >= 0 && xPct <= 100 && yPct >= 0 && yPct <= 100) {
+        const a = DATA.artifacts[state.lbIndex];
+        state.lbPinMode = false;
+        closeLightbox();
+        openNotesDrawer({
+          targetType: 'Documento',
+          targetId: a.id,
+          targetLabel: `${a.title} (esq. ${xPct}%, topo ${yPct}%)`,
+          xPct,
+          yPct,
+        });
+      }
+      return;
+    }
+    const box = e.target.closest('[data-region-idx]');
+    if (box) {
+      state.lbActiveRegionIdx = Number(box.dataset.regionIdx);
+      renderLightbox();
+    }
+  });
+
+  lbInlinePopover.addEventListener('click', e => {
+    const a = DATA.artifacts[state.lbIndex];
+    const regions = (a && a.regions) || [];
+    if (e.target.closest('#lbClosePop')) { state.lbActiveRegionIdx = -1; renderLightbox(); return; }
+    if (e.target.closest('#lbPopPrev') && regions.length) {
+      state.lbActiveRegionIdx = (state.lbActiveRegionIdx - 1 + regions.length) % regions.length;
+      renderLightbox(); return;
+    }
+    if (e.target.closest('#lbPopNext') && regions.length) {
+      state.lbActiveRegionIdx = (state.lbActiveRegionIdx + 1) % regions.length;
+      renderLightbox(); return;
+    }
+    if (e.target.closest('#lbCopyLineLink') && regions[state.lbActiveRegionIdx]) {
+      const r = regions[state.lbActiveRegionIdx];
+      copyShareLink(`#art=${a.id}&line=${r.id}`, `Link da linha ${r.line} copiado!`);
+      return;
+    }
+    const lp = e.target.closest('[data-lb-person]');
+    if (lp) { closeLightbox(); openPersonDrawer(lp.dataset.lbPerson); }
+  });
+
   document.getElementById('lbSidebarContent').addEventListener('click', e => {
     if (e.target.closest('#lbOpenParsed')) { state.lbShowParsed = true; renderLightbox(); return; }
     if (e.target.closest('#lbBackOverview')) { state.lbShowParsed = false; renderLightbox(); return; }
+    const rb = e.target.closest('[data-region-idx]');
+    if (rb) {
+      state.lbOverlayOn = true;
+      state.lbActiveRegionIdx = Number(rb.dataset.regionIdx);
+      renderLightbox();
+      return;
+    }
     const pv = e.target.closest('[data-parse-view]');
     if (pv) {
       const a = DATA.artifacts[state.lbIndex];
@@ -1267,6 +1476,7 @@
   function renderMapMarkers() {
     if (!map || !markerLayer) return;
     markerLayer.clearLayers();
+    if (state.activeJourney) return;
     const z = map.getZoom();
     // Filter places by era
     const activePlaces = DATA.places.map(pl => {
@@ -1542,10 +1752,20 @@
       ${DATA.chapters.map(ch => {
         const figArt = ch.figure ? artifactsById[ch.figure.artifact_id] : null;
         const cites = (ch.citations || []).map(cid => `<sup class="cite-sup" data-show-source="${esc(cid)}" title="${esc(sourcesById[cid]?.title || cid)}">[${esc(cid)}]</sup>`).join('');
+        const peopleHtml = (ch.person_ids || []).map(pid => peopleById[pid]).filter(Boolean).map(p => `
+          <button class="person-chip" data-open-person="${esc(p.id)}">
+            <span class="chip-avatar">${p.portrait ? `<img src="${esc(p.portrait)}" alt="" />` : esc(initials(p.name))}</span>
+            <span>${esc(shortName(p.name))}</span>
+          </button>`).join('');
         return `
           <section class="summary-chapter" id="sec-${esc(ch.id)}">
             <div class="chapter-eyebrow">${esc(ch.eyebrow)}</div>
             <h2>${esc(ch.title)}</h2>
+            <div class="chapter-meta-bar">
+              ${peopleHtml}
+              <button class="chapter-action-btn" data-share-ch="${esc(ch.id)}" type="button">↗ Compartilhar</button>
+              <button class="chapter-action-btn" data-note-ch="${esc(ch.id)}" type="button">✎ Anotar</button>
+            </div>
             ${ch.paragraphs.map((para, i) => `<p>${esc(para)}${i === ch.paragraphs.length - 1 ? cites : ''}</p>`).join('')}
             ${figArt ? `
               <figure class="summary-figure">
@@ -1698,8 +1918,437 @@
         document.querySelectorAll('#artifactsSubTabs .seg-btn').forEach(el => el.classList.toggle('active', el.dataset.artMode === 'table'));
         switchView('artifacts');
       }
+      return;
+    }
+    const sc = e.target.closest('[data-share-ch]');
+    if (sc) {
+      copyShareLink(`#view=summary&ch=${sc.dataset.shareCh}`, 'Link deste capítulo copiado!');
+      return;
+    }
+    const nc = e.target.closest('[data-note-ch]');
+    if (nc) {
+      const ch = DATA.chapters.find(c => c.id === nc.dataset.noteCh);
+      if (ch) openNotesDrawer({ targetType: 'Capítulo', targetId: ch.id, targetLabel: `${ch.title} (${ch.id})` });
     }
   });
+
+  // =========================================================================
+  // TOAST, SHARE LINKS & PLAIN-LANGUAGE RELATIONSHIP PHRASES
+  // =========================================================================
+  let toastTimer = null;
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    if (!t) return;
+    t.textContent = msg;
+    t.classList.remove('hidden');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.classList.add('hidden'), 2600);
+  }
+
+  function copyShareLink(hashStr, feedbackMsg = 'Link copiado!') {
+    const base = window.location.href.split('#')[0];
+    const url = `${base}${hashStr}`;
+    try { window.history.replaceState(null, '', hashStr); } catch (_) {}
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(() => showToast(feedbackMsg)).catch(() => showToast(feedbackMsg));
+    } else {
+      showToast(feedbackMsg);
+    }
+  }
+
+  function relationshipPhrase(p, paths) {
+    if (!p) return '';
+    if (p.id === 'I001') return 'Geração 0 · Lado Corradi';
+    if (p.id === 'I002') return 'Geração 0 · Lado Bustamante';
+    const fem = p.sex === 'F';
+    const side = paths && paths.length
+      ? (paths.some(c => c[0] === 'I001') && paths.some(c => c[0] === 'I002')
+          ? 'ambos os lados'
+          : (paths[0][0] === 'I001' ? 'lado Corradi' : 'lado Bustamante'))
+      : '';
+    const g = Math.abs(p.gen || 0);
+    let base = genLabel(p.gen);
+    if (g === 1) base = fem ? 'Mãe (Gen −1)' : 'Pai (Gen −1)';
+    else if (g === 2) base = fem ? 'Avó (Gen −2)' : 'Avô (Gen −2)';
+    else if (g === 3) base = fem ? 'Bisavó (Gen −3)' : 'Bisavô (Gen −3)';
+    else if (g === 4) base = fem ? 'Trisavó (Gen −4)' : 'Trisavô (Gen −4)';
+    else if (g === 5) base = fem ? 'Tetravó (Gen −5)' : 'Tetravô (Gen −5)';
+    else if (g > 5) base = fem ? `${g - 1}ª avó (Gen −${g})` : `${g - 1}º avô (Gen −${g})`;
+    return side ? `${base} · ${side}` : base;
+  }
+
+  // =========================================================================
+  // LARGE TEXT ACCESSIBILITY TOGGLE (Aa)
+  // =========================================================================
+  const TEXT_MODES = ['', 'text-lg', 'text-xl'];
+  const TEXT_LABELS = ['Letra normal', 'Letra grande ativada', 'Letra extra grande ativada'];
+  let textModeIdx = Number(localStorage.getItem('cb_text_size') || 0) % 3;
+
+  function applyTextSize(announce = false) {
+    document.documentElement.classList.remove('text-lg', 'text-xl');
+    if (TEXT_MODES[textModeIdx]) document.documentElement.classList.add(TEXT_MODES[textModeIdx]);
+    const btn = document.getElementById('textSizeBtn');
+    if (btn) btn.classList.toggle('active', textModeIdx > 0);
+    if (announce) showToast(TEXT_LABELS[textModeIdx]);
+  }
+  document.getElementById('textSizeBtn').addEventListener('click', () => {
+    textModeIdx = (textModeIdx + 1) % 3;
+    try { localStorage.setItem('cb_text_size', String(textModeIdx)); } catch (_) {}
+    applyTextSize(true);
+  });
+
+  // =========================================================================
+  // FAMILY NOTES & COORDINATE-PINNED CORRECTIONS ("NOTAS PARA O LUCA")
+  // =========================================================================
+  const NOTES_KEY = 'cb_family_notes_v1';
+  const notesDrawer = document.getElementById('notesDrawer');
+  const notesDrawerBody = document.getElementById('notesDrawerBody');
+  let pendingNoteTarget = null;
+
+  function loadFamilyNotes() {
+    try { return JSON.parse(localStorage.getItem(NOTES_KEY) || '[]'); } catch (_) { return []; }
+  }
+  function saveFamilyNotes(arr) {
+    try { localStorage.setItem(NOTES_KEY, JSON.stringify(arr)); } catch (_) {}
+    updateNotesBadge();
+  }
+  function updateNotesBadge() {
+    const n = loadFamilyNotes().length;
+    const badge = document.getElementById('notesCountBadge');
+    if (!badge) return;
+    badge.textContent = String(n);
+    badge.classList.toggle('hidden', n === 0);
+  }
+
+  function formatNotesBatchText() {
+    const notes = loadFamilyNotes();
+    const lines = ['📌 Anotações e correções da família — Árvore Corradi & Bustamante', ''];
+    notes.forEach((n, idx) => {
+      const coord = typeof n.xPct === 'number' ? ` [pin x:${n.xPct}%, y:${n.yPct}%]` : '';
+      lines.push(`${idx + 1}. [${n.targetType}: ${n.targetLabel}]${coord}`);
+      lines.push(`   "${n.text}"${n.author ? ` — ${n.author}` : ''}`);
+    });
+    return lines.join('\n');
+  }
+
+  function openNotesDrawer(target = null) {
+    closeAllPopovers();
+    closePersonDrawer();
+    closePlaceDrawer();
+    pendingNoteTarget = target;
+    notesDrawer.classList.remove('closed');
+    renderNotesDrawer();
+  }
+  function closeNotesDrawer() {
+    notesDrawer.classList.add('closed');
+    pendingNoteTarget = null;
+  }
+
+  function renderNotesDrawer() {
+    const notes = loadFamilyNotes();
+    const t = pendingNoteTarget || { targetType: 'Geral', targetId: 'SITE', targetLabel: 'Árvore Corradi & Bustamante' };
+    const savedAuthor = localStorage.getItem('cb_note_author') || '';
+
+    notesDrawerBody.innerHTML = `
+      <p class="bio-copy" style="margin-bottom:12px;">
+        Viu alguém em uma foto, lembrou de uma história ou notou alguma data para corrigir?
+        Salve aqui (ou use <strong>✎ Anotar</strong> sobre qualquer foto/documento) e envie tudo junto para o <strong>Luca</strong>.
+      </p>
+      <div class="note-composer">
+        <div style="font-size:11.5px;font-weight:600;color:var(--ochre);">
+          📍 ${esc(t.targetType)}: ${esc(t.targetLabel)}
+        </div>
+        <input id="noteAuthorInput" type="text" value="${esc(savedAuthor)}" placeholder="Seu nome (ex.: Tio Vittório, Gláucia...)" />
+        <textarea id="noteTextInput" rows="3" placeholder="O que você lembra ou gostaria de corrigir?"></textarea>
+        <div style="display:flex;gap:8px;margin-top:8px;">
+          <button id="saveNoteBtn" class="btn-solid" style="flex:1;height:34px;" type="button">Salvar anotação</button>
+        </div>
+      </div>
+
+      <div class="drawer-section-title">
+        <span>Para enviar ao Luca</span>
+        <span class="muted">${notes.length} ${notes.length === 1 ? 'nota' : 'notas'}</span>
+      </div>
+
+      ${notes.length ? `
+        <div style="display:flex;gap:6px;margin-bottom:12px;">
+          <button id="copyAllNotesBtn" class="btn-solid" style="flex:1;height:34px;" type="button">Copiar tudo</button>
+          <a id="waNotesBtn" class="btn-outline" style="flex:1;height:34px;" target="_blank" rel="noopener"
+            href="https://wa.me/?text=${encodeURIComponent(formatNotesBatchText())}">WhatsApp ↗</a>
+        </div>
+        ${notes.map((n, i) => `
+          <div class="note-card">
+            <div class="note-card-head">
+              <span><strong>${esc(n.targetType)}</strong> · ${esc(n.targetLabel)}</span>
+              <button type="button" data-del-note="${i}" style="border:none;background:none;color:var(--ink-3);cursor:pointer;">remover</button>
+            </div>
+            <div>${esc(n.text)}</div>
+            ${n.author ? `<div style="margin-top:4px;font-size:11.5px;color:var(--ink-3);">— ${esc(n.author)}</div>` : ''}
+          </div>
+        `).join('')}
+        <button id="clearAllNotesBtn" class="chapter-action-btn" type="button" style="margin-top:6px;">Limpar todas as notas</button>
+      ` : '<p class="bio-copy">Nenhuma nota salva ainda. Experimente abrir um documento em <strong>Artefatos</strong> e clicar em <strong>✎ Anotar</strong> para marcar um ponto exato da foto!</p>'}
+    `;
+  }
+
+  document.getElementById('notesTriggerBtn').addEventListener('click', () => openNotesDrawer());
+  document.getElementById('closeNotesDrawer').addEventListener('click', closeNotesDrawer);
+  notesDrawerBody.addEventListener('click', e => {
+    if (e.target.closest('#saveNoteBtn')) {
+      const txt = (document.getElementById('noteTextInput')?.value || '').trim();
+      const author = (document.getElementById('noteAuthorInput')?.value || '').trim();
+      if (!txt) { showToast('Escreva sua anotação antes de salvar.'); return; }
+      try { localStorage.setItem('cb_note_author', author); } catch (_) {}
+      const t = pendingNoteTarget || { targetType: 'Geral', targetId: 'SITE', targetLabel: 'Árvore Corradi & Bustamante' };
+      const notes = loadFamilyNotes();
+      notes.unshift({ ...t, text: txt, author, ts: new Date().toISOString() });
+      saveFamilyNotes(notes);
+      pendingNoteTarget = null;
+      renderNotesDrawer();
+      showToast('Anotação salva! Clique em "Copiar tudo" quando quiser enviar ao Luca.');
+      return;
+    }
+    if (e.target.closest('#copyAllNotesBtn')) {
+      const text = formatNotesBatchText();
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast('Todas as notas copiadas para enviar ao Luca!'));
+      } else {
+        showToast('Notas prontas!');
+      }
+      return;
+    }
+    if (e.target.closest('#clearAllNotesBtn')) {
+      saveFamilyNotes([]);
+      renderNotesDrawer();
+      showToast('Notas limpas.');
+      return;
+    }
+    const del = e.target.closest('[data-del-note]');
+    if (del) {
+      const notes = loadFamilyNotes();
+      notes.splice(Number(del.dataset.delNote), 1);
+      saveFamilyNotes(notes);
+      renderNotesDrawer();
+    }
+  });
+
+  // =========================================================================
+  // LIFE-JOURNEY MAP MODE (CURVED ROUTE ARCS + STEPPER CARD)
+  // =========================================================================
+  let journeyLayer = null;
+  state.activeJourney = null; // { pid, stops, stepIdx }
+  const journeyCard = document.getElementById('journeyCard');
+
+  function buildJourneyStops(pid) {
+    const p = peopleById[pid];
+    if (!p || !p.events) return [];
+    const raw = [];
+    const seen = new Set();
+    const sorted = [...p.events].sort((a, b) => (a.year || 9999) - (b.year || 9999));
+    for (const ev of sorted) {
+      const pl = ev.place_id ? placesById[ev.place_id] : null;
+      if (!pl || seen.has(pl.id)) continue;
+      seen.add(pl.id);
+      raw.push({
+        placeId: pl.id,
+        placeName: pl.name,
+        region: pl.region,
+        lat: pl.lat,
+        lng: pl.lng,
+        year: ev.date || (ev.year ? String(ev.year) : 's/d'),
+        type: EVENT_LABELS[ev.type] || ev.type,
+        desc: ev.desc || `${EVENT_LABELS[ev.type] || ev.type} registrado em ${pl.name}.`,
+      });
+    }
+    return raw;
+  }
+
+  function curvedArcPoints(a, b, steps = 28) {
+    const midLat = (a.lat + b.lat) / 2;
+    const midLng = (a.lng + b.lng) / 2;
+    const dx = b.lng - a.lng, dy = b.lat - a.lat;
+    const dist = Math.hypot(dx, dy);
+    const lift = Math.min(9, dist * 0.16);
+    const ctrlLat = midLat + lift;
+    const ctrlLng = midLng - dx * 0.04;
+    const pts = [];
+    for (let i = 0; i <= steps; i++) {
+      const t = i / steps;
+      const lat = (1 - t) * (1 - t) * a.lat + 2 * (1 - t) * t * ctrlLat + t * t * b.lat;
+      const lng = (1 - t) * (1 - t) * a.lng + 2 * (1 - t) * t * ctrlLng + t * t * b.lng;
+      pts.push([lat, lng]);
+    }
+    return pts;
+  }
+
+  function renderJourneyOnMap() {
+    if (!map) return;
+    if (journeyLayer) { map.removeLayer(journeyLayer); journeyLayer = null; }
+    if (!state.activeJourney) return;
+    const { stops, stepIdx } = state.activeJourney;
+    journeyLayer = L.layerGroup().addTo(map);
+
+    for (let i = 0; i < stops.length - 1; i++) {
+      const pts = curvedArcPoints(stops[i], stops[i + 1]);
+      L.polyline(pts, {
+        color: '#8c6239',
+        weight: i < stepIdx ? 2.6 : 2,
+        opacity: i < stepIdx ? 0.92 : 0.55,
+        dashArray: i < stepIdx ? null : '5 6',
+      }).addTo(journeyLayer);
+    }
+
+    stops.forEach((st, idx) => {
+      const isAct = idx === stepIdx;
+      const icon = L.divIcon({
+        className: 'leaflet-custom-div',
+        html: `<div class="journey-stop-marker ${isAct ? 'active' : ''}">
+          <div class="journey-stop-bubble">${idx + 1}</div>
+          <div class="place-badge-label">${esc(st.placeName)}</div>
+        </div>`,
+        iconSize: [120, 48],
+        iconAnchor: [60, 18],
+      });
+      const mk = L.marker([st.lat, st.lng], { icon, zIndexOffset: isAct ? 500 : 100 }).addTo(journeyLayer);
+      mk.on('click', () => { state.activeJourney.stepIdx = idx; updateJourneyStep(); });
+    });
+  }
+
+  function renderJourneyCard() {
+    if (!state.activeJourney) {
+      journeyCard.classList.add('hidden');
+      document.getElementById('journeysLabel').textContent = 'Jornadas';
+      return;
+    }
+    const { pid, stops, stepIdx } = state.activeJourney;
+    const p = peopleById[pid];
+    const st = stops[stepIdx];
+    const avatarHtml = p.portrait ? `<img src="${esc(p.portrait)}" alt="" />` : esc(initials(p.name));
+    document.getElementById('journeysLabel').textContent = shortName(p.name);
+
+    journeyCard.innerHTML = `
+      <div class="journey-head">
+        <div class="journey-person">
+          <span class="chip-avatar" style="width:28px;height:28px;font-size:11px;">${avatarHtml}</span>
+          <div style="min-width:0;">
+            <div style="font-weight:600;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(p.name)}</div>
+            <div style="font-size:11px;color:var(--ink-3);">Etapa ${stepIdx + 1} de ${stops.length} · ${esc(st.type)}</div>
+          </div>
+        </div>
+        <button id="closeJourneyBtn" class="icon-close" type="button" aria-label="Fechar jornada">×</button>
+      </div>
+      <div class="journey-year">${esc(st.year)}</div>
+      <div class="journey-place">${esc(st.placeName)}</div>
+      <p class="journey-desc">${esc(st.desc)}</p>
+      <div style="display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap;">
+        <button class="chapter-action-btn" data-open-person="${esc(p.id)}" type="button">Ler perfil →</button>
+        <button class="chapter-action-btn" id="shareJourneyBtn" type="button">↗ Compartilhar rota</button>
+      </div>
+      <div class="journey-footer">
+        <button id="journeyPrevBtn" class="btn-outline" style="height:32px;padding:0 12px;" type="button" ${stepIdx === 0 ? 'disabled' : ''}>‹</button>
+        <div class="journey-dots">
+          ${stops.map((_, i) => `<button type="button" class="journey-dot ${i === stepIdx ? 'active' : ''}" data-j-dot="${i}" aria-label="Etapa ${i + 1}"></button>`).join('')}
+        </div>
+        <button id="journeyNextBtn" class="btn-solid" style="height:32px;padding:0 14px;" type="button">${stepIdx < stops.length - 1 ? 'Próximo ›' : 'Rever ↺'}</button>
+      </div>
+      <div class="journey-caveat">As linhas conectam locais documentados; a rota exata pode variar.</div>
+    `;
+    journeyCard.classList.remove('hidden');
+  }
+
+  function updateJourneyStep() {
+    if (!state.activeJourney || !map) return;
+    const st = state.activeJourney.stops[state.activeJourney.stepIdx];
+    renderJourneyOnMap();
+    renderJourneyCard();
+    map.flyTo([st.lat, st.lng], Math.max(map.getZoom(), 6), { duration: 0.75 });
+  }
+
+  function startJourney(pid) {
+    const stops = buildJourneyStops(pid);
+    if (stops.length < 2) { showToast('Este ancestral tem apenas um lugar documentado.'); return; }
+    closeAllPopovers();
+    closePersonDrawer();
+    closePlaceDrawer();
+    state.activeJourney = { pid, stops, stepIdx: 0 };
+    if (state.view !== 'places') switchView('places');
+    setTimeout(() => {
+      if (!map) return;
+      renderMapMarkers();
+      renderJourneyOnMap();
+      renderJourneyCard();
+      const bounds = L.latLngBounds(stops.map(s => [s.lat, s.lng]));
+      map.flyToBounds(bounds.pad(0.32), { maxZoom: 7, duration: 0.8 });
+    }, 140);
+  }
+
+  function stopJourney() {
+    state.activeJourney = null;
+    if (journeyLayer && map) { map.removeLayer(journeyLayer); journeyLayer = null; }
+    renderJourneyCard();
+    renderMapMarkers();
+  }
+
+  bindPopover('journeysPillBtn', 'journeysPopover');
+  document.getElementById('journeysPopover').addEventListener('click', e => {
+    const b = e.target.closest('[data-journey]');
+    if (b) startJourney(b.dataset.journey);
+  });
+  journeyCard.addEventListener('click', e => {
+    if (e.target.closest('#closeJourneyBtn')) { stopJourney(); return; }
+    if (e.target.closest('#shareJourneyBtn') && state.activeJourney) {
+      copyShareLink(`#journey=${state.activeJourney.pid}`, 'Link desta jornada copiado!');
+      return;
+    }
+    if (e.target.closest('#journeyPrevBtn') && state.activeJourney && state.activeJourney.stepIdx > 0) {
+      state.activeJourney.stepIdx -= 1;
+      updateJourneyStep();
+      return;
+    }
+    if (e.target.closest('#journeyNextBtn') && state.activeJourney) {
+      state.activeJourney.stepIdx = (state.activeJourney.stepIdx + 1) % state.activeJourney.stops.length;
+      updateJourneyStep();
+      return;
+    }
+    const dot = e.target.closest('[data-j-dot]');
+    if (dot && state.activeJourney) {
+      state.activeJourney.stepIdx = Number(dot.dataset.jDot);
+      updateJourneyStep();
+    }
+  });
+
+  // =========================================================================
+  // DEEP-LINK HASH ROUTER (#person=I181 | #art=ART01&line=42 | #view=summary&ch=ch2 | #journey=I011 | #place=itauna)
+  // =========================================================================
+  function applyHashRoute() {
+    const raw = (window.location.hash || '').replace(/^#/, '');
+    if (!raw) return;
+    const params = new URLSearchParams(raw);
+    if (params.get('person') && peopleById[params.get('person')]) {
+      const pid = params.get('person');
+      openPersonDrawer(pid);
+      focusPersonInFan(pid);
+    } else if (params.get('art') && artifactsById[params.get('art')]) {
+      switchView('artifacts');
+      openLightboxById(params.get('art'), params.get('line'));
+    } else if (params.get('journey') && peopleById[params.get('journey')]) {
+      startJourney(params.get('journey'));
+    } else if (params.get('place') && placesById[params.get('place')]) {
+      jumpToPlace(params.get('place'));
+    } else if (params.get('view')) {
+      const v = params.get('view');
+      if (['tree', 'artifacts', 'timeline', 'places', 'summary'].includes(v)) {
+        switchView(v);
+        const ch = params.get('ch');
+        if (v === 'summary' && ch) {
+          setTimeout(() => {
+            const sec = document.getElementById(`sec-${ch}`);
+            if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }, 120);
+        }
+      }
+    }
+  }
 
   window.addEventListener('keydown', e => {
     if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
@@ -1710,7 +2359,7 @@
       if (!lb.classList.contains('hidden')) closeLightbox();
       else if (!searchModal.classList.contains('hidden')) closeSearchModal();
       else if (!heraldryModal.classList.contains('hidden')) heraldryModal.classList.add('hidden');
-      else { closePersonDrawer(); closePlaceDrawer(); closeAllPopovers(); }
+      else { closePersonDrawer(); closePlaceDrawer(); closeNotesDrawer(); closeAllPopovers(); }
     } else if (!lb.classList.contains('hidden')) {
       if (e.key === 'ArrowLeft') document.getElementById('lbPrev').click();
       if (e.key === 'ArrowRight') document.getElementById('lbNext').click();
@@ -1729,7 +2378,11 @@
   // =========================================================================
   // BOOTSTRAP
   // =========================================================================
+  applyTextSize(false);
+  updateNotesBadge();
   layoutFan();
   resizeFan();
   fitFan(false);
+  applyHashRoute();
+  window.addEventListener('hashchange', applyHashRoute);
 })();
